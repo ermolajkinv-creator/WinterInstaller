@@ -114,10 +114,11 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             card.setOnClickListener(v->details(a));
         }
         if(items.isEmpty()){
-            boolean locked=mods && query.isEmpty() && lib.token.isEmpty();
+            boolean locked=mods && query.isEmpty() && lib.account.isEmpty();
             String message=locked?"Для просмотра модов подключи GitHub с доступом к репозиторию.":"Ничего не найдено";
             TextView empty=label(message,16,muted,false);pad(empty,8,24);rows.addView(empty);
             if(locked)rows.addView(action("Подключить GitHub",soft,ink,this::auth));
+            else if(mods&&query.isEmpty())rows.addView(action("Проверить доступ GitHub",soft,ink,this::githubAccess));
         }
     }
     private AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);}
@@ -137,33 +138,55 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     }
     private void settings(){
         String theme=new String[]{"Как в системе","Светлая","Тёмная"}[lib.prefs.getInt("theme",0)];
-        String access=lib.token.isEmpty()?"Подключить GitHub":"Отключить GitHub";
+        String access=lib.account.isEmpty()?"Подключить GitHub":"GitHub · @"+lib.account;
         dialog().setTitle("Настройки").setItems(new String[]{"Тема · "+theme,"Обновить каталог",access,"Добавить APK с телефона","Стиль · "+STYLES[style]},(d,n)->{
             if(n==4)dialog().setTitle("Стиль").setSingleChoiceItems(STYLES,style,(w,i)->{lib.prefs.edit().putInt("style",i).apply();w.dismiss();build();}).show();
             if(n==3){if(lib.busy){say("Дождись завершения текущей операции");return;}startActivityForResult(startInLastFolder(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)),IMPORT);}
             if(n==0)dialog().setTitle("Тема").setSingleChoiceItems(new String[]{"Как в системе","Светлая","Тёмная"},lib.prefs.getInt("theme",0),(w,i)->{lib.prefs.edit().putInt("theme",i).apply();w.dismiss();build();}).show();
             if(n==1){if(lib.busy)say("Дождись завершения текущей операции");else lib.refresh();}
-            if(n==2){if(lib.busy)say("Дождись завершения текущей операции");else if(!lib.token.isEmpty())lib.disconnect();else auth();}
+            if(n==2){if(lib.busy)say("Дождись завершения текущей операции");else if(!lib.account.isEmpty())githubAccess();else auth();}
         }).show();
+    }
+    private void githubAccess(){
+        if(lib.busy){say("Дождись завершения текущей операции");return;}
+        dialog().setTitle("GitHub · @"+lib.account)
+            .setMessage(lib.accessInfo+"\n\nВ настройках токена выбери нужные репозитории и выдай Contents: Read-only.")
+            .setPositiveButton("Добавить по ссылке",(d,i)->repositoryDialog())
+            .setNeutralButton("Настроить токен",(d,i)->tokenSettings())
+            .setNegativeButton("Отключить",(d,i)->lib.disconnect()).show();
+    }
+    private void tokenSettings(){
+        try{
+            startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/settings/personal-access-tokens")));
+        }catch(ActivityNotFoundException e){say("Браузер недоступен");}
+    }
+    private void repositoryDialog(){
+        EditText link=new EditText(this);
+        link.setSingleLine(true);link.setHint("Ссылка или название репозитория");
+        link.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        dialog().setTitle("Добавить репозиторий").setView(link)
+            .setMessage("Вставь ссылку на закрытый репозиторий аккаунта "+Item.OWNER+". GitHub проверит доступ токена.")
+            .setPositiveButton("Проверить",(d,i)->lib.addRepository(link.getText().toString()))
+            .setNegativeButton("Отмена",null).show();
     }
     private void auth(){
         if(lib.busy){say("Дождись завершения текущей операции");return;}
         EditText token=new EditText(this);token.setSingleLine(true);token.setHint("Fine-grained token");token.setInputType(129);
         token.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        AlertDialog d=dialog().setTitle("Доступ к закрытым релизам").setMessage("Для загрузки из приложения нужен токен GitHub с доступом Contents: Read-only к выбранным репозиториям. Токен хранится в памяти до выхода из процесса. Можно также открыть релиз в браузере.")
-          .setView(token).setNegativeButton("Отмена",null).setPositiveButton("Подключить",(w,i)->{lib.token=token.getText().toString().trim();token.setText("");if(!lib.token.isEmpty()&&!lib.busy)lib.refresh();}).create();
+        AlertDialog d=dialog().setTitle("Доступ к закрытым релизам").setMessage("В настройках fine-grained токена выбери владельца репозиториев и нужные репозитории в Repository access. Достаточно Contents: Read-only. Токен хранится в памяти до выхода из процесса.")
+          .setView(token).setNeutralButton("Настроить токен",(w,i)->tokenSettings()).setNegativeButton("Отмена",null).setPositiveButton("Подключить",(w,i)->{String value=token.getText().toString().trim();token.setText("");if(value.isEmpty())say("Введи токен GitHub");else lib.connectAccount(value);}).create();
         d.show();d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
     private void pick(List<Item> list){
         if(lib.busy){say("Дождись завершения текущей операции");return;}if(list.isEmpty())return;
-        if(list.size()==1&&lib.token.isEmpty()&&list.get(0).isPrivate()){
+        if(list.size()==1&&lib.account.isEmpty()&&list.get(0).isPrivate()){
             Item a=list.get(0);dialog().setTitle("Закрытый релиз").setMessage("Войди в GitHub в браузере или подключи токен для загрузки здесь.")
               .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("В браузере",(d,n)->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.url())));}catch(Exception e){say("Браузер недоступен");}}).show();return;
         }
         if(list.size()>1){
             long bytes=0;boolean needsAccess=false;for(Item a:list){bytes+=a.size;needsAccess|=a.isPrivate();}
             String text="Файлов: "+list.size()+". Общий размер: "+android.text.format.Formatter.formatFileSize(this,bytes)+".";
-            if(needsAccess&&lib.token.isEmpty()){
+            if(needsAccess&&lib.account.isEmpty()){
                 dialog().setTitle("Скачать список").setMessage(text+" Для закрытых релизов нужен доступ GitHub.")
                   .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("Отмена",null).show();return;
             }

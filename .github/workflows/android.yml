@@ -1,5 +1,8 @@
 name: Public Android build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -14,7 +17,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - run: |
-          ./gradlew :app:assembleDebug :app:assembleRelease
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
           python3 tools/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
           python3 tools/verify_apk.py app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Enable KVM

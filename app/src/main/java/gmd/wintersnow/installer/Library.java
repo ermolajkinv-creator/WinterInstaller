@@ -26,7 +26,11 @@ final class Library {
     private final ExecutorService queue=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     final Map<String,Item> entries=new LinkedHashMap<>();
-    volatile String token="", status="";
+    private volatile String token="";
+    String account="";
+    String accessInfo="";
+    private final Set<String> linkedRepositories=new LinkedHashSet<>();
+    volatile String status="";
     volatile boolean busy, downloading, cancelRequested;
     void cancelDownload(){if(downloading)cancelRequested=true;}
     Listener listener;
@@ -68,7 +72,7 @@ final class Library {
     }
     boolean offline(Item a){return a.repo.equals("device");}
     void disconnect(){
-        token="";
+        token="";account="";accessInfo="";linkedRepositories.clear();
         entries.values().removeIf(Item::isPrivate);
         status="GitHub отключён";
         changed(true);
@@ -112,42 +116,75 @@ final class Library {
         return "https".equals(u.getProtocol()) && (u.getPort()==-1 || u.getPort()==443) && u.getUserInfo()==null &&
             (h.equals("api.github.com")||h.equals("github.com")||h.endsWith(".githubusercontent.com"));
     }
-    private HttpsURLConnection connect(String path, String accept)throws IOException{
+    static final class GitHubError extends IOException {
+        final int code;
+        GitHubError(int code,boolean limited){
+            super(limited?"GitHub временно ограничил число запросов. Попробуй позже."
+                :code==401?"GitHub отклонил токен. Проверь срок действия или создай новый."
+                :code==404?"GitHub не нашёл репозиторий или токен не даёт к нему доступа."
+                :code==403?"GitHub запретил запрос. Проверь выбранные репозитории и Contents: Read-only."
+                :"Ответ GitHub "+code);
+            this.code=code;
+        }
+    }
+    private HttpsURLConnection connect(String path,String accept,String credential)throws IOException{
         URL u=new URL("https://api.github.com/"+path);
         for(int i=0;i<6 && allowed(u);i++){
             HttpsURLConnection c=(HttpsURLConnection)u.openConnection();
             c.setUseCaches(false);c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(30000);
             c.setRequestProperty("User-Agent","WinterInstaller/1.0");c.setRequestProperty("Accept",accept);
-            String current=token;
-            if(u.getHost().equals("api.github.com")&&!current.isEmpty())c.setRequestProperty("Authorization","Bearer "+current);
+            if(u.getHost().equals("api.github.com")&&!credential.isEmpty())c.setRequestProperty("Authorization","Bearer "+credential);
             int code;
             try {code=c.getResponseCode();}catch(IOException e){c.disconnect();throw e;}
             if(code==200)return c;
-            String location=c.getHeaderField("Location");c.disconnect();
+            String location=c.getHeaderField("Location");
+            boolean limited=code==429 || (code==403 && ("0".equals(c.getHeaderField("X-RateLimit-Remaining")) || c.getHeaderField("Retry-After")!=null));
+            c.disconnect();
             if(code>=300&&code<400&&location!=null){u=new URL(u,location);continue;}
-            if(code==401||code==403||code==404)throw new IOException("GitHub ограничил доступ ("+code+"). Проверь доступ к репозиторию в настройках.");
-            throw new IOException("Ответ GitHub "+code);
+            throw new GitHubError(code,limited);
         }
         throw new IOException("Недоступный адрес загрузки");
     }
 
-    private JSONArray fetchArray(String path)throws IOException,JSONException {
-        HttpsURLConnection c=connect(path,"application/vnd.github+json");
-        try(InputStream in=c.getInputStream()){return new JSONArray(read(in));}
+    private String fetchJson(String path,String credential)throws IOException {
+        HttpsURLConnection c=connect(path,"application/vnd.github+json",credential);
+        try(InputStream in=c.getInputStream()){return read(in);}
         finally{c.disconnect();}
     }
-    private void discoverPrivate(Set<String> repositories)throws IOException,JSONException {
-        for(int page=1;;page++){
-            JSONArray result=fetchArray("user/repos?visibility=private&affiliation=owner,collaborator,organization_member&per_page=100&page="+page);
-            for(JSONObject repo:list(result)){
-                String name=repo.getString("name");
-                if(repo.getBoolean("private") && name.matches("[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}") &&
-                   Item.OWNER.equalsIgnoreCase(repo.getJSONObject("owner").getString("login"))){
-                    repositories.add(name);
-                }
+    private static String failure(Exception e){
+        if(e instanceof GitHubError)return e.getMessage();
+        if(e instanceof JSONException)return "GitHub вернул неожиданные данные.";
+        if(e instanceof java.net.UnknownHostException||e instanceof java.net.SocketTimeoutException
+            || e instanceof javax.net.ssl.SSLException)return "Нет соединения с GitHub. Проверь сеть и повтори.";
+        return e.getMessage()==null?"Ошибка при обращении к GitHub.":e.getMessage();
+    }
+    void connectAccount(String candidate){
+        if(busy||candidate.isEmpty())return;
+        busy=true;report("Проверяем токен в GitHub…");
+        queue.execute(()->{
+            try{
+                String login=PrivateCatalog.login(path->fetchJson(path,candidate));
+                main.post(()->{token=candidate;account=login;busy=false;refresh();});
+            }catch(Exception e){
+                main.post(()->{busy=false;status=failure(e);changed(true);});
             }
-            if(result.length()<100)break;
-        }
+        });
+    }
+    void addRepository(String input){
+        if(busy||token.isEmpty())return;
+        busy=true;report("Проверяем доступ к репозиторию…");
+        queue.execute(()->{
+            try{
+                String name=PrivateCatalog.checkLink(path->fetchJson(path,token),input);
+                main.post(()->{linkedRepositories.add(name);busy=false;refresh();});
+            }catch(Exception e){
+                main.post(()->{
+                    busy=false;
+                    if(e instanceof GitHubError && ((GitHubError)e).code==401)disconnect();
+                    status=failure(e);changed(true);
+                });
+            }
+        });
     }
     private static String keyFor(String repo,String tag,String file){
         if(Item.INSTALLER.equals(repo)){
@@ -164,7 +201,7 @@ final class Library {
     }
     private boolean newerInstaller(String tag){
         try{
-            String prefix="winter-installer-v";
+            String prefix=tag.startsWith("winter-installer-v")?"winter-installer-v":"v";
             if(!tag.startsWith(prefix))return false;
             String[] next=tag.substring(prefix.length()).split("\\.");
             String[] current=app.getPackageManager().getPackageInfo(app.getPackageName(),0).versionName.split("\\.");
@@ -181,14 +218,18 @@ final class Library {
             Map<String,JSONObject> fresh=new HashMap<>();int ok=0;
             Set<String> repositories=new LinkedHashSet<>(Arrays.asList(Item.GAMES,Item.INSTALLER));
             String accessError="";
+            boolean rejected=false;
             if(!token.isEmpty()){
-                try{discoverPrivate(repositories);}
-                catch(Exception e){accessError=" Проверь доступ токена к репозиториям GitHub.";}
+                repositories.addAll(linkedRepositories);
+                try{repositories.addAll(PrivateCatalog.discover(path->fetchJson(path,token)));}
+                catch(Exception e){accessError=failure(e);rejected=e instanceof GitHubError && ((GitHubError)e).code==401;}
             }
             Set<String> loaded=new HashSet<>();
             for(String repo:repositories){
                 try {
-                    JSONArray rels=fetchArray("repos/"+Item.OWNER+"/"+repo+"/releases?per_page=100");
+                    boolean isPublic=Item.publicRepository(repo);
+                    if(!isPublic && rejected)continue;
+                    JSONArray rels=new JSONArray(fetchJson("repos/"+Item.OWNER+"/"+repo+"/releases?per_page=100",isPublic?"":token));
                     for(JSONObject rel:list(rels)){
                         if(rel.optBoolean("draft"))continue;
                         String tag=rel.getString("tag_name"),date=rel.getString("published_at");
@@ -204,12 +245,26 @@ final class Library {
                         }
                     }
                     loaded.add(repo);ok++;
-                }catch(Exception e){ /* Keep previous snapshot for unavailable repositories. */ }
+                }catch(Exception e){
+                    if(!Item.publicRepository(repo)){
+                        accessError=repo+" · "+failure(e);
+                        if(e instanceof GitHubError && ((GitHubError)e).code==401)rejected=true;
+                    }else if(accessError.isEmpty())accessError=failure(e);
+                }
             }
             final int count=ok, total=repositories.size();
-            final String accessMessage=accessError;
+            int readable=0;
+            for(String repo:loaded)if(!Item.publicRepository(repo))readable++;
+            final boolean expired=rejected;
+            final String accessMessage;
+            if(token.isEmpty())accessMessage=accessError;
+            else if(rejected)accessMessage="GitHub отклонил токен. Подключи его заново.";
+            else if(!accessError.isEmpty())accessMessage=accessError;
+            else if(readable==0)accessMessage="@"+account+" · Закрытые репозитории не найдены. Проверь Repository access у токена или добавь ссылку в настройках GitHub приложения.";
+            else accessMessage="@"+account+" · Доступно закрытых репозиториев: "+readable+".";
             main.post(()->{
                 try{
+                    if(expired)disconnect();
                     Map<String,JSONObject> cache=new HashMap<>();
                     for(JSONObject j:list(new JSONArray(prefs.getString("catalog","[]")))){
                         Item a=new Item(j);
@@ -218,11 +273,13 @@ final class Library {
                     entries.values().removeIf(a->a.isPrivate() ||
                         (Item.publicRepository(a.repo) && loaded.contains(a.repo) && !fresh.containsKey(a.key)));
                     for(JSONObject j:fresh.values()){
-                        Item a=new Item(j);Item old=entries.get(a.key);
+                        Item a=new Item(j);if(expired&&a.isPrivate())continue;
+                        Item old=entries.get(a.key);
                         if(old==null||old.date.compareTo(a.date)<=0){entries.put(a.key,a);if(Item.publicRepository(a.repo) && !a.mod())cache.put(a.key,j);}
                     }
                     prefs.edit().putString("catalog",new JSONArray(cache.values()).toString()).apply();
-                    status="Проверено репозиториев: "+count+" из "+total+"."+accessMessage;
+                    accessInfo=token.isEmpty()?"":accessMessage;
+                    status=accessMessage.isEmpty()?"Проверено репозиториев: "+count+" из "+total+".":accessMessage;
                 }catch(JSONException e){status="Ошибка обновления каталога";}
                 busy=false;if(listener!=null)listener.changed(true);
             });
@@ -252,7 +309,7 @@ final class Library {
                 try {
                     String mime=a.file.endsWith(".apk")?"application/vnd.android.package-archive":"application/octet-stream";
                     if(a.isPrivate()&&token.isEmpty())throw new IOException("Подключи аккаунт с доступом к релизу");
-                    if(!offline(a))conn=connect("repos/"+Item.OWNER+"/"+a.repo+"/releases/assets/"+a.id,"application/octet-stream");
+                    if(!offline(a))conn=connect("repos/"+Item.OWNER+"/"+a.repo+"/releases/assets/"+a.id,"application/octet-stream",a.isPrivate()?token:"");
                     try(InputStream in=a.repo.equals("device")?app.getContentResolver().openInputStream(Uri.parse(prefs.getString("uri."+a.key,""))):conn.getInputStream()){
                         if(in==null)throw new IOException("Исходный файл недоступен");
                         output=DocumentsContract.createDocument(app.getContentResolver(),parent,mime,a.file);
