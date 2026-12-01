@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '8.9.2' }
+
+android {
+    namespace 'gmd.wintersnow.installer'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'gmd.wintersnow.installer'
+        minSdk 28
+        targetSdk 35
+        versionCode 3
+        versionName '1.1.0'
+    }
+}

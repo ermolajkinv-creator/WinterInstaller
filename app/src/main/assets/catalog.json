@@ -1,0 +1,24 @@
+[
+  {
+    "key": "Phone Case Simulator",
+    "title": "Phone Case Simulator",
+    "repo": "PhoneCaseSimulator",
+    "tag": "classic-winter-v1",
+    "file": "PhoneCaseSimulator-Classic.apk",
+    "size": 825013,
+    "sha": "bcacaa7bce66ed4b7eb724360e9097c1171b297b4c60c692eb6e8c2c1ee87497",
+    "id": 819120122,
+    "date": "2026-12-01T20:34:45Z"
+  },
+  {
+    "key": "Сигнал",
+    "title": "Сигнал",
+    "repo": "PhoneCaseSimulator",
+    "tag": "signal-2.7-preview.2",
+    "file": "Signal-2.7-preview.apk",
+    "size": 492048686,
+    "sha": "a82684fd945d6015946a7588425c566327f02d52d58e3a44cc58acb3f7e1d682",
+    "id": 819088383,
+    "date": "2026-12-01T20:26:05Z"
+  }
+]

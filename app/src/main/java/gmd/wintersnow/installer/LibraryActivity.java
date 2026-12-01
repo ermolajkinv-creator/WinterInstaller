@@ -1,0 +1,216 @@
+package gmd.wintersnow.installer;
+
+import android.app.*;
+import android.content.*;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.*;
+import android.text.*;
+import android.view.*;
+import android.widget.*;
+import java.util.*;
+
+public final class LibraryActivity extends Activity implements Library.Listener {
+    private Library lib;
+    private LinearLayout root,rows;
+    private TextView progress,sectionTitle,stop;
+    private EditText search;
+    private boolean mods,dark;
+    private String query="";
+    private ArrayList<String> selection=new ArrayList<>();
+    private int bg,surface,ink,muted,accent,onAccent,soft,style;
+    private static final String[] STYLES={"Material You","Liquid Glass","Fluent"};
+    private static final int FOLDER=51, IMPORT=52;
+    @Override public void onCreate(Bundle state){
+        super.onCreate(state);lib=Library.get(this);
+        if(state!=null){mods=state.getBoolean("mods");query=state.getString("query","");selection=state.getStringArrayList("pending");if(selection==null)selection=new ArrayList<>();}
+        build();
+    }
+    @Override protected void onStart(){super.onStart();lib.listener=this;changed(true);}
+    @Override protected void onStop(){if(lib.listener==this)lib.listener=null;super.onStop();}
+    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putBoolean("mods",mods);b.putString("query",query);b.putStringArrayList("pending",selection);}
+    private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
+    private void pad(View v,int x,int y){v.setPadding(dp(x),dp(y),dp(x),dp(y));}
+    private GradientDrawable shape(int color,int r){GradientDrawable s=new GradientDrawable();s.setColor(color);s.setCornerRadius(dp(style==2?Math.min(r,8):r));
+        if(style==1&&(color==surface||color==soft)){
+            s.setColors(new int[]{dark?0xff314c60:0xfff9fdff,color});
+            s.setOrientation(GradientDrawable.Orientation.TL_BR);
+            s.setStroke(dp(1),dark?0xff4a6678:0xffc7dae7);
+        }
+        return s;}
+    private TextView label(String t,int size,int color,boolean bold){
+        TextView v=new TextView(this);v.setText(t);v.setTextColor(color);v.setTextSize(size);
+        if(bold)v.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+        return v;
+    }
+    private TextView action(String title,int fill,int color,Runnable click){
+        TextView b=label(title,14,color,true);b.setGravity(Gravity.CENTER);b.setMinHeight(dp(44));pad(b,13,5);
+        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x28888888),shape(fill,24),null));
+        b.setFocusable(true);b.setOnClickListener(v->click.run());return b;
+    }
+    private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
+    private LinearLayout bar(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
+    private void flex(LinearLayout l,View v){l.addView(v,new LinearLayout.LayoutParams(0,-2,1));}
+    private void space(LinearLayout l,int n){View v=new View(this);l.addView(v,dp(n),dp(n));}
+    private void build(){
+        int mode=lib.prefs.getInt("theme",0);
+        dark=mode==2 || mode==0 && (getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
+        bg=dark?0xff0f1721:0xfff4f8fc;surface=dark?0xff1a2735:0xffffffff;ink=dark?0xffe6f1fa:0xff12283b;
+        muted=dark?0xffa8bbcb:0xff475f71;accent=dark?0xffa4deef:0xff125c78;onAccent=dark?0xff083342:0xffffffff;soft=dark?0xff263c4b:0xffddecf3;
+        style=lib.prefs.getInt("style",0);
+        if(style==0&&Build.VERSION.SDK_INT>=31){
+            accent=getColor(dark?android.R.color.system_accent1_200:android.R.color.system_accent1_700);
+            onAccent=getColor(dark?android.R.color.system_accent1_900:android.R.color.system_accent1_0);
+            soft=getColor(dark?android.R.color.system_accent2_800:android.R.color.system_accent2_100);
+        }else if(style==2){
+            accent=dark?0xff8bcaff:0xff0067aa;soft=dark?0xff293a47:0xffdeedf8;
+        }
+        getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        getWindow().setStatusBarColor(bg);getWindow().setNavigationBarColor(bg);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        root=vertical();root.setBackgroundColor(bg);root.setFocusableInTouchMode(true);setContentView(root);
+        root.setOnApplyWindowInsetsListener((v,i)->{root.setPadding(dp(16)+i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop()+dp(8),dp(16)+i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
+        LinearLayout head=bar();root.addView(head);flex(head,label("WinterInstaller",28,ink,true));head.addView(action("Настройки",soft,ink,this::settings));
+        space(root,10);LinearLayout tabs=bar();root.addView(tabs);
+        flex(tabs,action("Приложения",mods?soft:accent,mods?ink:onAccent,()->tab(false)));
+        space(tabs,8);flex(tabs,action("Моды Geode",mods?accent:soft,mods?onAccent:ink,()->tab(true)));
+        space(root,10);search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setTextColor(ink);search.setHintTextColor(muted);
+        search.setHint("Поиск по названию");search.setBackground(shape(surface,18));pad(search,16,9);search.setText(query);root.addView(search);
+        search.addTextChangedListener(new TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+            public void afterTextChanged(Editable s){}
+            public void onTextChanged(CharSequence s,int start,int before,int count){query=s.toString();drawRows();}
+        });
+        LinearLayout actions=bar();root.addView(actions);sectionTitle=label("",15,muted,true);flex(actions,sectionTitle);
+        actions.addView(action("Скачать список",bg,accent,()->pick(visible())));
+        ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        rows=vertical();scroll.addView(rows);progress=label("",13,muted,false);pad(progress,6,6);LinearLayout footer=bar();root.addView(footer);flex(footer,progress);stop=action("Стоп",soft,ink,()->lib.cancelDownload());footer.addView(stop);
+        root.requestFocus();changed(true);
+    }
+    private void tab(boolean m){if(m==mods)return;mods=m;query="";build();}
+    private List<Item> visible(){
+        ArrayList<Item> result=new ArrayList<>();String q=query.trim().toLowerCase(Locale.ROOT);
+        for(Item a:lib.entries.values())if(a.mod()==mods&&(display(a)+" "+a.file).toLowerCase(Locale.ROOT).contains(q))result.add(a);
+        result.sort((a,b)->display(a).compareToIgnoreCase(display(b)));
+        return result;
+    }
+    private String display(Item a){
+        if(!a.mod())return a.title;
+        String id=a.key;
+        String t=id.substring(id.indexOf('.')+1).replace('-',' ');StringBuilder name=new StringBuilder();boolean upper=true;
+        for(char c:t.toCharArray()){name.append(upper?Character.toUpperCase(c):c);upper=c==' ';}return name.toString();
+    }
+    private void drawRows(){
+        if(rows==null)return;rows.removeAllViews();List<Item> items=visible();sectionTitle.setText((mods?"Моды":"Приложения")+" · "+items.size());
+        for(Item a:items){
+            LinearLayout card=bar();card.setBackground(shape(surface,18));pad(card,12,8);rows.addView(card);space(rows,5);
+            String icon=a.mod()?"GD":a.kind().equals("IPA")?"iOS":"↓";
+            TextView mark=label(icon,16,accent,true);mark.setGravity(Gravity.CENTER);mark.setBackground(shape(soft,12));card.addView(mark,dp(40),dp(40));space(card,12);
+            LinearLayout info=vertical();flex(card,info);info.addView(label(display(a),17,ink,true));
+            info.addView(label(a.kind()+" · "+android.text.format.Formatter.formatShortFileSize(this,a.size)+(lib.offline(a)?" · Офлайн":""),13,muted,false));
+            TextView more=action("›",surface,accent,()->details(a));more.setTextSize(24);more.setContentDescription("Открыть "+display(a));card.addView(more);
+            card.setOnClickListener(v->details(a));
+        }
+        if(items.isEmpty()){
+            boolean locked=mods && query.isEmpty() && lib.token.isEmpty();
+            String message=locked?"Для просмотра модов подключи GitHub с доступом к репозиторию.":"Ничего не найдено";
+            TextView empty=label(message,16,muted,false);pad(empty,8,24);rows.addView(empty);
+            if(locked)rows.addView(action("Подключить GitHub",soft,ink,this::auth));
+        }
+    }
+    private AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);}
+    private void details(Item a){
+        ArrayList<String> actions=new ArrayList<>();actions.add(lib.offline(a)?"Сохранить копию":"Скачать файл");Uri saved=lib.saved(a);
+        if(saved!=null&&a.kind().equals("APK"))actions.add("Установить APK");
+        if(!a.repo.equals("device"))actions.add("Релиз на GitHub");
+        dialog().setTitle(display(a)).setItems(actions.toArray(new String[0]),(d,n)->{
+            if(n==0){pick(Collections.singletonList(a));return;}
+            if(actions.get(n).equals("Установить APK")){
+                try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(saved,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}
+                catch(Exception e){say("Открой сохранённый APK в приложении «Мои файлы».");}
+            }else{
+                try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.url())));}catch(Exception e){say("Браузер недоступен");}
+            }
+        }).setNeutralButton(a.shortVersion(),null).show();
+    }
+    private void settings(){
+        String theme=new String[]{"Как в системе","Светлая","Тёмная"}[lib.prefs.getInt("theme",0)];
+        String access=lib.token.isEmpty()?"Подключить GitHub":"Отключить GitHub";
+        dialog().setTitle("Настройки").setItems(new String[]{"Тема · "+theme,"Обновить каталог",access,"Добавить APK с телефона","Стиль · "+STYLES[style]},(d,n)->{
+            if(n==4)dialog().setTitle("Стиль").setSingleChoiceItems(STYLES,style,(w,i)->{lib.prefs.edit().putInt("style",i).apply();w.dismiss();build();}).show();
+            if(n==3){if(lib.busy){say("Дождись завершения текущей операции");return;}startActivityForResult(startInLastFolder(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)),IMPORT);}
+            if(n==0)dialog().setTitle("Тема").setSingleChoiceItems(new String[]{"Как в системе","Светлая","Тёмная"},lib.prefs.getInt("theme",0),(w,i)->{lib.prefs.edit().putInt("theme",i).apply();w.dismiss();build();}).show();
+            if(n==1){if(lib.busy)say("Дождись завершения текущей операции");else lib.refresh();}
+            if(n==2){if(lib.busy)say("Дождись завершения текущей операции");else if(!lib.token.isEmpty())lib.disconnect();else auth();}
+        }).show();
+    }
+    private void auth(){
+        if(lib.busy){say("Дождись завершения текущей операции");return;}
+        EditText token=new EditText(this);token.setSingleLine(true);token.setHint("Fine-grained token");token.setInputType(129);
+        token.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        AlertDialog d=dialog().setTitle("Доступ к закрытым релизам").setMessage("Для загрузки из приложения нужен токен GitHub с доступом Contents: Read-only к выбранным репозиториям. Токен хранится в памяти до выхода из процесса. Можно также открыть релиз в браузере.")
+          .setView(token).setNegativeButton("Отмена",null).setPositiveButton("Подключить",(w,i)->{lib.token=token.getText().toString().trim();token.setText("");if(!lib.token.isEmpty()&&!lib.busy)lib.refresh();}).create();
+        d.show();d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+    private void pick(List<Item> list){
+        if(lib.busy){say("Дождись завершения текущей операции");return;}if(list.isEmpty())return;
+        if(list.size()==1&&lib.token.isEmpty()&&list.get(0).isPrivate()){
+            Item a=list.get(0);dialog().setTitle("Закрытый релиз").setMessage("Войди в GitHub в браузере или подключи токен для загрузки здесь.")
+              .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("В браузере",(d,n)->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.url())));}catch(Exception e){say("Браузер недоступен");}}).show();return;
+        }
+        if(list.size()>1){
+            long bytes=0;boolean needsAccess=false;for(Item a:list){bytes+=a.size;needsAccess|=a.isPrivate();}
+            String text="Файлов: "+list.size()+". Общий размер: "+android.text.format.Formatter.formatFileSize(this,bytes)+".";
+            if(needsAccess&&lib.token.isEmpty()){
+                dialog().setTitle("Скачать список").setMessage(text+" Для закрытых релизов нужен доступ GitHub.")
+                  .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("Отмена",null).show();return;
+            }
+            dialog().setTitle("Скачать список").setMessage(text).setPositiveButton("Выбрать папку",(d,n)->folder(list)).setNegativeButton("Отмена",null).show();
+        }else folder(list);
+    }
+    private Intent startInLastFolder(Intent intent){
+        String tree=lib.prefs.getString("lastFolder",null);
+        if(tree!=null){
+            Uri uri=Uri.parse(tree);
+            intent.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                android.provider.DocumentsContract.buildDocumentUriUsingTree(uri,android.provider.DocumentsContract.getTreeDocumentId(uri)));
+        }
+        return intent;
+    }
+    private void folder(List<Item> list){
+        selection.clear();for(Item a:list)selection.add(a.key);
+        try{startActivityForResult(startInLastFolder(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)),FOLDER);}
+        catch(Exception e){say("Системный выбор папки недоступен");}
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(result!=RESULT_OK||data==null||data.getData()==null)return;
+        if(request==IMPORT){
+            Uri uri=data.getData();
+            try{
+                getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                String name=null;
+                try(android.database.Cursor c=getContentResolver().query(uri,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){
+                    if(c!=null&&c.moveToFirst())name=c.getString(0);
+                }
+                if(name==null||!name.toLowerCase(Locale.ROOT).endsWith(".apk")){say("Выбери файл с расширением .apk");return;}
+                final String file=name.substring(0,name.length()-4)+".apk";
+                EditText title=new EditText(this);title.setSingleLine(true);title.setText(name.substring(0,name.length()-4));title.selectAll();
+                dialog().setTitle("Название приложения").setView(title).setPositiveButton("Добавить",(w,i)->{
+                    String text=title.getText().toString().trim();lib.importApk(uri,text.isEmpty()?file:text,file);
+                }).setNegativeButton("Отмена",null).show();
+            }catch(Exception e){say("Не удалось открыть выбранный APK");}
+            return;
+        }
+        if(request!=FOLDER)return;
+        Uri uri=data.getData();
+        try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION));}catch(SecurityException ignored){}
+        lib.prefs.edit().putString("lastFolder",uri.toString()).apply();
+        ArrayList<Item> items=new ArrayList<>();for(String key:selection){Item a=lib.entries.get(key);if(a!=null)items.add(a);}selection.clear();lib.download(items,uri);
+    }
+    private void say(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
+    @Override public void changed(boolean catalog){if(catalog)drawRows();progress.setText(lib.status);stop.setVisibility(lib.downloading?View.VISIBLE:View.GONE);progress.setVisibility(lib.status.isEmpty()?View.GONE:View.VISIBLE);}
+}
