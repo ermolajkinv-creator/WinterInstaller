@@ -24,7 +24,7 @@ def control(label):
         xml = shell("sh", "-c", f"cat {path} 2>/dev/null || true")
         if xml.startswith("<?xml"):
             for node in ET.fromstring(xml).iter("node"):
-                if label in (node.get("text"), node.get("content-desc")):
+                if label.casefold() in {node.get(key, "").casefold() for key in ("text", "content-desc")}:
                     return node
         time.sleep(0.3)
     raise AssertionError(f"Missing control: {label}")
