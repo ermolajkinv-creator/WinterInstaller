@@ -1,0 +1,28 @@
+name: Publish signed Android release
+on:
+  push:
+    branches: ['release/*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and publish the pre-signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME#release/}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="dist/WinterInstaller-${tag#v}.apk"
+          git diff --exit-code "$tag" HEAD -- app tools/verify_apk.py
+          (cd dist && sha256sum --check SHA256SUMS)
+          python3 tools/verify_apk.py "$file"
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$file"
+          gh release upload "$tag" "$file"
+          gh release edit "$tag" --draft=false --latest
