@@ -1,0 +1,23 @@
+name: Publish WinterInstaller
+on:
+  push:
+    branches: [feature/winter-app-update]
+    paths: ['.github/workflows/package-winter-installer.yml', '.github/winter-release/**']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh run view 46854524154 --json conclusion --jq .conclusion)" = success
+          file=.github/winter-release/WinterInstaller-1.3.0.apk
+          python3 tools/verify_apk.py "$file"
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$file" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9de742e4375349ddf1324fea7cf7e801e1f2660f94be601517beae543376ca98'
+          gh release create v1.3.0 "$file" --target "$GITHUB_SHA" --title 'WinterInstaller 1.3.0' --notes 'Поиск по нескольким словам, версии и типу файла. Пустой поиск можно сбросить прямо из списка.'
