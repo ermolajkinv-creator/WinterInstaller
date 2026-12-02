@@ -6,9 +6,10 @@ import java.util.Locale;
 final class Item {
     static final String OWNER="ermolajkinv-creator";
     static final String INSTALLER="WinterInstaller";
+    static final String BLUELETT="Bluelett";
     static final String GAMES="PhoneCaseSimulator";
     static boolean publicRepository(String repo) {
-        return INSTALLER.equals(repo) || GAMES.equals(repo);
+        return INSTALLER.equals(repo) || GAMES.equals(repo) || BLUELETT.equals(repo);
     }
     boolean isPrivate() {
         return !repo.equals("device") && !publicRepository(repo);
@@ -25,7 +26,7 @@ final class Item {
     boolean mod() {return file.endsWith(".geode");}
     String url() {return "https://github.com/"+OWNER+"/"+repo+"/releases/tag/"+android.net.Uri.encode(tag);}
     String shortVersion() {
-        if(tag.startsWith("winter-integrations-")) {
+        if(tag.startsWith("winter-integrations-") || tag.startsWith("winter-apps-")) {
             java.util.regex.Matcher m=java.util.regex.Pattern.compile("(\\d+\\.\\d+\\.\\d+)").matcher(file);
             if(m.find())return m.group(1);
         }

@@ -191,6 +191,7 @@ final class Library {
         });
     }
     private static String keyFor(String repo,String tag,String file){
+        if(Item.BLUELETT.equals(repo))return "Bluelett.ipa".equals(file) ? Item.BLUELETT : null;
         if(Item.INSTALLER.equals(repo)){
             return file.matches("WinterInstaller-[0-9.]+\\.apk")?"WinterInstaller":null;
         }
@@ -220,7 +221,7 @@ final class Library {
         if(busy)return;busy=true;report("Проверяем релизы…");
         queue.execute(()->{
             Map<String,JSONObject> fresh=new HashMap<>();int ok=0;
-            Set<String> repositories=new LinkedHashSet<>(Arrays.asList(Item.GAMES,Item.INSTALLER));
+            Set<String> repositories=new LinkedHashSet<>(Arrays.asList(Item.GAMES,Item.INSTALLER,Item.BLUELETT));
             String accessError="";
             boolean rejected=false;
             if(!token.isEmpty()){

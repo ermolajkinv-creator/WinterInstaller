@@ -79,7 +79,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
         flex(tabs,action("Приложения",mods?soft:accent,mods?ink:onAccent,()->tab(false)));
         space(tabs,8);flex(tabs,action("Моды Geode",mods?accent:soft,mods?onAccent:ink,()->tab(true)));
         space(root,10);search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setTextColor(ink);search.setHintTextColor(muted);
-        search.setHint("Поиск по названию");search.setBackground(shape(surface,18));pad(search,16,9);search.setText(query);root.addView(search);
+        search.setHint("Название, версия или формат");search.setBackground(shape(surface,18));pad(search,16,9);search.setText(query);root.addView(search);
         search.addTextChangedListener(new TextWatcher(){
             public void beforeTextChanged(CharSequence s,int start,int count,int after){}
             public void afterTextChanged(Editable s){}
@@ -113,10 +113,6 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     }
     private void drawRows(){
         if(rows==null)return;rows.removeAllViews();List<Item> items=visible();sectionTitle.setText((mods?"Моды":"Приложения")+" · "+items.size());
-        if(items.isEmpty()&&!query.trim().isEmpty()){
-            rows.addView(label("По этому запросу ничего не найдено",16,muted,false));
-            rows.addView(action("Сбросить поиск",soft,ink,()->search.setText("")));
-        }
         for(Item a:items){
             LinearLayout card=bar();card.setBackground(shape(surface,18));pad(card,12,8);rows.addView(card);space(rows,5);
             String icon=a.mod()?"GD":a.kind().equals("IPA")?"iOS":"↓";
@@ -127,10 +123,12 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             card.setOnClickListener(v->details(a));
         }
         if(items.isEmpty()){
-            boolean locked=mods && query.isEmpty() && lib.account.isEmpty();
+            boolean searching=!query.trim().isEmpty();
+            boolean locked=mods && !searching && lib.account.isEmpty();
             String message=locked?"Для просмотра модов подключи GitHub с доступом к репозиторию.":"Ничего не найдено";
             TextView empty=label(message,16,muted,false);pad(empty,8,24);rows.addView(empty);
-            if(locked)rows.addView(action("Подключить GitHub",soft,ink,this::auth));
+            if(searching)rows.addView(action("Сбросить поиск",soft,ink,()->search.setText("")));
+            else if(locked)rows.addView(action("Подключить GitHub",soft,ink,this::auth));
             else if(mods&&query.isEmpty())rows.addView(action("Проверить доступ GitHub",soft,ink,this::githubAccess));
         }
     }

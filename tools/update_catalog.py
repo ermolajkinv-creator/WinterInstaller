@@ -21,7 +21,9 @@ def main():
         for asset in release["assets"]:
             name = asset["name"]
             title = NAMES.get(name)
-            if re.fullmatch(r"Signal-[0-9.]+(?:-preview)?\.apk", name):
+            if re.fullmatch(r"PhoneCaseSimulator-Classic(?:-[0-9.]+)?\.apk", name):
+                title = "Phone Case Simulator"
+            if re.fullmatch(r"Signal-(?:Winter-)?[0-9.]+(?:-preview)?\.apk", name):
                 title = NAMES["Signal"]
             digest = asset.get("digest") or ""
             if not title or title in latest or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
