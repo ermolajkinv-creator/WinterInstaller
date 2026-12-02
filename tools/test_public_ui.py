@@ -121,7 +121,7 @@ def check_access_settings():
 
 
 shell("input", "keyevent", "4")
-download_sample()
+tap("Скачать · "+sample["title"])
 tap("Открыть настройки")
 check_access_settings()
 shell("input", "keyevent", "4")
@@ -139,3 +139,25 @@ check_downloads(2)
 tap(sample["title"])
 control("Установить APK")
 print("System settings and verified Downloads with and without all-files access passed")
+
+shell("input","keyevent","4")
+tap("Установить · "+sample["title"])
+assert "packageinstaller" in shell("dumpsys","activity","activities").lower() or "settings" in shell("dumpsys","window").lower()
+shell("input","keyevent","4")
+apk_file=next(f for f in shell("ls","-1","/sdcard/Download").splitlines() if f.startswith(Path(sample["file"]).stem))
+shell("cp","/sdcard/Download/"+apk_file,"/data/local/tmp/winter-sample.apk")
+assert "Success" in shell("pm","install","-r","/data/local/tmp/winter-sample.apk")
+launch()
+tap("Открыть · "+sample["title"])
+assert shell("pidof",sample["packageId"])
+
+# A newer catalog build with the same package ID must offer a new download.
+shell("am","force-stop",PACKAGE)
+candidate=dict(sample,versionCode=sample["versionCode"]+1, sha="2"*64,date="2099-01-01")
+prefs=ET.Element("map")
+ET.SubElement(prefs,"string",name="catalog").text=json.dumps([candidate])
+subprocess.run(["adb","shell","run-as",PACKAGE,"sh","-c","'cat > shared_prefs/library.xml'"],
+               input=ET.tostring(prefs),check=True)
+launch()
+control("Обновить · "+sample["title"])
+print("Direct download, system installer, launch and newer-version action verified")

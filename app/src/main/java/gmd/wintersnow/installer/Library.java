@@ -54,7 +54,7 @@ final class Library {
                 if(!Item.publicRepository(a.repo) || a.mod())continue;
                 cachedPublic.put(j);
                 Item old=entries.get(a.key);
-                if((!a.key.equals("WinterInstaller")||newerInstaller(a.tag))&&(old==null || old.date.compareTo(a.date)<=0))entries.put(a.key,a);
+                if((!a.key.equals("WinterInstaller")||newerInstaller(a.tag))&&(old==null || a.compareRelease(old)>=0))entries.put(a.key,a);
             }
             prefs.edit().putString("catalog",cachedPublic.toString()).apply();
         } catch(Exception e){status="Ошибка чтения каталога";}
@@ -239,14 +239,13 @@ final class Library {
                         if(rel.optBoolean("draft"))continue;
                         String tag=rel.getString("tag_name"),date=rel.getString("published_at");
                         for(JSONObject a:list(rel.getJSONArray("assets"))){
-                            String file=a.getString("name"),key=keyFor(repo,tag,file),sha=a.optString("digest");
+                            String key=keyFor(repo,tag,a.getString("name"));
                             if("WinterInstaller".equals(key) && !newerInstaller(tag))continue;
-                            if(key==null||!sha.matches("sha256:[0-9a-f]{64}"))continue;
-                            JSONObject old=fresh.get(key);
-                            if(old!=null&&old.getString("date").compareTo(date)>=0)continue;
-                            JSONObject j=new JSONObject().put("key",key).put("title",key).put("repo",repo).put("tag",tag).put("date",date)
-                                .put("file",file).put("sha",sha.substring(7)).put("size",a.getLong("size")).put("id",a.getLong("id"));
-                            new Item(j);fresh.put(key,j);
+                            JSONObject j=Item.release(repo,tag,date,a,key);
+                            if(j==null)continue;
+                            Item item=new Item(j);
+                            JSONObject old=fresh.get(item.key);
+                            if(old==null || item.compareRelease(new Item(old))>0)fresh.put(item.key,j);
                         }
                     }
                     loaded.add(repo);ok++;
@@ -280,7 +279,7 @@ final class Library {
                     for(JSONObject j:fresh.values()){
                         Item a=new Item(j);if(expired&&a.isPrivate())continue;
                         Item old=entries.get(a.key);
-                        if(old==null||old.date.compareTo(a.date)<=0){entries.put(a.key,a);if(Item.publicRepository(a.repo) && !a.mod())cache.put(a.key,j);}
+                        if(old==null || a.compareRelease(old)>=0){entries.put(a.key,a);if(Item.publicRepository(a.repo) && !a.mod())cache.put(a.key,j);}
                     }
                     prefs.edit().putString("catalog",new JSONArray(cache.values()).toString()).apply();
                     accessInfo=token.isEmpty()?"":accessMessage;

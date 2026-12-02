@@ -8,7 +8,10 @@
     "size": 491538516,
     "sha": "f021ac6e46bc4dce5578d3fd33fd8a6897f1f11aee772356428d69f3fd4449a3",
     "id": 821720121,
-    "date": "2026-12-02T10:24:52Z"
+    "date": "2026-12-02T10:24:52Z",
+    "packageId": "games.signal.collection.winter",
+    "versionCode": 27,
+    "versionName": "2.7.0"
   },
   {
     "key": "Phone Case Simulator",
@@ -19,6 +22,9 @@
     "size": 636142,
     "sha": "8444c2a862660a9fd21e371bdff52bbd8f54d5820efdab578f735a0888a896b5",
     "id": 821694205,
-    "date": "2026-12-02T10:16:50Z"
+    "date": "2026-12-02T10:16:50Z",
+    "packageId": "com.phonesimulator.game.winter",
+    "versionCode": 2,
+    "versionName": "1.1"
   }
 ]

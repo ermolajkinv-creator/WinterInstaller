@@ -31,6 +31,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
         build();
     }
     @Override protected void onStart(){super.onStart();lib.listener=this;changed(true);}
+    @Override protected void onResume(){super.onResume();if(rows!=null)drawRows();}
     @Override protected void onStop(){if(lib.listener==this)lib.listener=null;super.onStop();}
     @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putBoolean("mods",mods);b.putString("query",query);b.putStringArrayList("pending",selection);}
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
@@ -86,6 +87,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             public void onTextChanged(CharSequence s,int start,int before,int count){query=s.toString();drawRows();}
         });
         LinearLayout actions=bar();root.addView(actions);sectionTitle=label("",15,muted,true);flex(actions,sectionTitle);
+        actions.addView(action("Обновить каталог",bg,accent,()->{if(!lib.busy)lib.refresh();else say("Дождись завершения текущей операции");}));
         actions.addView(action("Скачать список",bg,accent,()->pick(visible())));
         ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         rows=vertical();scroll.addView(rows);progress=label("",13,muted,false);pad(progress,6,6);LinearLayout footer=bar();root.addView(footer);flex(footer,progress);stop=action("Стоп",soft,ink,()->lib.cancelDownload());footer.addView(stop);
@@ -118,10 +120,34 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             String icon=a.mod()?"GD":a.kind().equals("IPA")?"iOS":"↓";
             TextView mark=label(icon,16,accent,true);mark.setGravity(Gravity.CENTER);mark.setBackground(shape(soft,12));card.addView(mark,dp(40),dp(40));space(card,12);
             LinearLayout info=vertical();flex(card,info);info.addView(label(display(a),17,ink,true));
-            info.addView(label(a.kind()+" · "+android.text.format.Formatter.formatShortFileSize(this,a.size)+(lib.offline(a)?" · Офлайн":""),13,muted,false));
+            info.addView(label((a.versionName.isEmpty()?"":a.versionName+" · ")+a.kind()+" · "+android.text.format.Formatter.formatShortFileSize(this,a.size)+(lib.offline(a)?" · Офлайн":""),13,muted,false));
+            if(a.kind().equals("APK")){
+                long installed=installedVersion(a);
+                Uri saved=lib.saved(a);
+                String caption;
+                Runnable perform;
+                if(installed>0 && installed>=a.versionCode && getPackageManager().getLaunchIntentForPackage(a.packageId)!=null){
+                    caption="Открыть";
+                    perform=()->{
+                        Intent launch=getPackageManager().getLaunchIntentForPackage(a.packageId);
+                        if(launch!=null)startActivity(launch);else drawRows();
+                    };
+                }else if(saved!=null){
+                    caption="Установить";
+                    perform=()->install(a,saved);
+                }else{
+                    caption=installed>0 && installed<a.versionCode?"Обновить":"Скачать";
+                    perform=()->pick(Collections.singletonList(a));
+                }
+                TextView button=action(caption,soft,accent,perform);
+                button.setContentDescription(caption+" · "+display(a));
+                card.addView(button);
+            }
             TextView more=action("›",surface,accent,()->details(a));more.setTextSize(24);more.setContentDescription("Открыть "+display(a));card.addView(more);
             card.setOnClickListener(v->details(a));
         }
+        if(!mods && query.trim().isEmpty() && lib.account.isEmpty())
+            rows.addView(action("Подключить закрытые приложения",soft,ink,this::auth));
         if(items.isEmpty()){
             boolean searching=!query.trim().isEmpty();
             boolean locked=mods && !searching && lib.account.isEmpty();
@@ -131,6 +157,25 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             else if(locked)rows.addView(action("Подключить GitHub",soft,ink,this::auth));
             else if(mods&&query.isEmpty())rows.addView(action("Проверить доступ GitHub",soft,ink,this::githubAccess));
         }
+    }
+    private long installedVersion(Item item){
+        if(item.packageId.isEmpty())return 0;
+        try{return getPackageManager().getPackageInfo(item.packageId,0).getLongVersionCode();}
+        catch(android.content.pm.PackageManager.NameNotFoundException e){return 0;}
+    }
+    private void install(Item item,Uri uri){
+        try(android.os.ParcelFileDescriptor file=getContentResolver().openFileDescriptor(uri,"r")){
+            if(file==null)throw new java.io.FileNotFoundException();
+        }catch(Exception e){
+            lib.prefs.edit().remove("saved."+item.sha).apply();
+            drawRows();
+            if(lib.offline(item))say("Выбери исходный APK заново в настройках");
+            else pick(Collections.singletonList(item));
+            return;
+        }
+        try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}
+        catch(ActivityNotFoundException | SecurityException e){say("Открой APK в приложении «Мои файлы»");}
     }
     private AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);}
     private void details(Item a){
@@ -142,8 +187,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             if(n==0){pick(Collections.singletonList(a));return;}
             if(actions.get(n).equals("Сохранить в другую папку")){pick(Collections.singletonList(a),true);return;}
             if(actions.get(n).equals("Установить APK")){
-                try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(saved,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}
-                catch(Exception e){say("Открой сохранённый APK в приложении «Мои файлы».");}
+                install(a,saved);
             }else{
                 try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.url())));}catch(Exception e){say("Браузер недоступен");}
             }

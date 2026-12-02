@@ -31,6 +31,9 @@ def main():
             latest[title] = dict(key=title, title=title, repo=PUBLIC_REPO, tag=release["tag_name"],
                                  file=name, size=asset["size"], sha=digest[7:], id=asset["id"],
                                  date=release["published_at"])
+            label=(asset.get("label") or "").split("|")
+            if len(label)==5 and label[0]=="winter-apk" and label[2].isdecimal():
+                latest[title].update(packageId=label[1], versionCode=int(label[2]), versionName=label[3])
     if set(latest) != set(NAMES.values()):
         raise RuntimeError("The public release feed is missing an expected application")
     (ASSETS / "catalog.json").write_text(json.dumps(list(latest.values()), indent=2, ensure_ascii=False) + "\n")
