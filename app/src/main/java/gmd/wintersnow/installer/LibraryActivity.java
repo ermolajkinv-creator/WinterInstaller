@@ -94,7 +94,14 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     private void tab(boolean m){if(m==mods)return;mods=m;query="";build();}
     private List<Item> visible(){
         ArrayList<Item> result=new ArrayList<>();String q=query.trim().toLowerCase(Locale.ROOT);
-        for(Item a:lib.entries.values())if(a.mod()==mods&&(display(a)+" "+a.file).toLowerCase(Locale.ROOT).contains(q))result.add(a);
+        String[] terms=q.split("\\s+");
+        for(Item item:lib.entries.values()){
+            if(item.mod()!=mods)continue;
+            String descriptor=(display(item)+" "+item.file+" "+item.shortVersion()+" "+item.kind()).toLowerCase(Locale.ROOT);
+            boolean match=true;
+            for(String term:terms)if(!descriptor.contains(term)){match=false;break;}
+            if(match)result.add(item);
+        }
         result.sort((a,b)->display(a).compareToIgnoreCase(display(b)));
         return result;
     }
@@ -106,6 +113,10 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     }
     private void drawRows(){
         if(rows==null)return;rows.removeAllViews();List<Item> items=visible();sectionTitle.setText((mods?"Моды":"Приложения")+" · "+items.size());
+        if(items.isEmpty()&&!query.trim().isEmpty()){
+            rows.addView(label("По этому запросу ничего не найдено",16,muted,false));
+            rows.addView(action("Сбросить поиск",soft,ink,()->search.setText("")));
+        }
         for(Item a:items){
             LinearLayout card=bar();card.setBackground(shape(surface,18));pad(card,12,8);rows.addView(card);space(rows,5);
             String icon=a.mod()?"GD":a.kind().equals("IPA")?"iOS":"↓";
