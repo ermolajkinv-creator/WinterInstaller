@@ -19,5 +19,12 @@ jobs:
           file=.github/winter-release/WinterInstaller-1.3.0.apk
           python3 tools/verify_apk.py "$file"
           signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
-          "$signer" verify --print-certs "$file" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9de742e4375349ddf1324fea7cf7e801e1f2660f94be601517beae543376ca98'
+          gh release download v1.2.0 -p 'WinterInstaller-1.2.0.apk' -D "$RUNNER_TEMP"
+          cert() {
+            "$signer" verify --print-certs "$1" > "$RUNNER_TEMP/cert.txt"
+            sed -n 's/^.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/cert.txt" | head -1
+          }
+          old=$(cert "$RUNNER_TEMP/WinterInstaller-1.2.0.apk")
+          new=$(cert "$file")
+          test -n "$old" && test "$old" = "$new"
           gh release create v1.3.0 "$file" --target "$GITHUB_SHA" --title 'WinterInstaller 1.3.0' --notes 'Поиск по нескольким словам, версии и типу файла. Пустой поиск можно сбросить прямо из списка.'
