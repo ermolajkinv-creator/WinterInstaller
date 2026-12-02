@@ -28,7 +28,9 @@ def control(label):
                 if label.casefold() in {node.get(key, "").casefold() for key in ("text", "content-desc")}:
                     return node
         time.sleep(0.3)
-    raise AssertionError(f"Missing control: {label}")
+    labels=[(n.get("text"),n.get("content-desc"),n.get("bounds")) for n in ET.fromstring(xml).iter("node")
+            if n.get("text") or n.get("content-desc")] if xml.startswith("<?xml") else []
+    raise AssertionError(f"Missing control: {label}. Visible: {labels}")
 
 
 def tap(label):

@@ -87,7 +87,8 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             public void onTextChanged(CharSequence s,int start,int before,int count){query=s.toString();drawRows();}
         });
         LinearLayout actions=bar();root.addView(actions);sectionTitle=label("",15,muted,true);flex(actions,sectionTitle);
-        actions.addView(action("Обновить каталог",bg,accent,()->{if(!lib.busy)lib.refresh();else say("Дождись завершения текущей операции");}));
+        TextView refresh=action("↻",bg,accent,()->{if(!lib.busy)lib.refresh();else say("Дождись завершения текущей операции");});
+        refresh.setTextSize(22);refresh.setContentDescription("Обновить каталог");actions.addView(refresh,dp(48),dp(48));
         actions.addView(action("Скачать список",bg,accent,()->pick(visible())));
         ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         rows=vertical();scroll.addView(rows);progress=label("",13,muted,false);pad(progress,6,6);LinearLayout footer=bar();root.addView(footer);flex(footer,progress);stop=action("Стоп",soft,ink,()->lib.cancelDownload());footer.addView(stop);
@@ -143,7 +144,9 @@ public final class LibraryActivity extends Activity implements Library.Listener 
                 button.setContentDescription(caption+" · "+display(a));
                 card.addView(button);
             }
-            TextView more=action("›",surface,accent,()->details(a));more.setTextSize(24);more.setContentDescription("Открыть "+display(a));card.addView(more);
+            if(!a.kind().equals("APK")){
+                TextView more=action("›",surface,accent,()->details(a));more.setTextSize(24);more.setContentDescription("Открыть "+display(a));card.addView(more);
+            }
             card.setOnClickListener(v->details(a));
         }
         if(!mods && query.trim().isEmpty() && lib.account.isEmpty())
