@@ -1,6 +1,9 @@
 package gmd.wintersnow.installer;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.app.PendingIntent;
 import android.content.ContentValues;
 import android.os.Build;
 import android.os.Environment;
@@ -315,6 +318,65 @@ final class Library {
         if(stored==null&&a.repo.equals("device"))stored=prefs.getString("uri."+a.key,null);
         if(stored==null)return null;
         return Uri.parse(stored);
+    }
+    void install(Item item, Uri uri) {
+        if(busy)return;
+        busy=true;
+        report("Подготовка к установке · "+item.title);
+        queue.execute(()->{
+            PackageInstaller installer=app.getPackageManager().getPackageInstaller();
+            int sessionId=-1;
+            try {
+                PackageInstaller.SessionParams params=new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                params.setSize(item.size);
+                if(!item.packageId.isEmpty())params.setAppPackageName(item.packageId);
+                if(Build.VERSION.SDK_INT>=31)params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED);
+                sessionId=installer.createSession(params);
+                try(PackageInstaller.Session session=installer.openSession(sessionId)){
+                    MessageDigest hash=MessageDigest.getInstance("SHA-256");
+                    long bytes=0;
+                    try(InputStream input=app.getContentResolver().openInputStream(uri);
+                        OutputStream output=session.openWrite("base.apk",0,item.size)){
+                        if(input==null)throw new FileNotFoundException();
+                        byte[] buffer=new byte[65536];
+                        int n;
+                        while((n=input.read(buffer))!=-1) {
+                            bytes+=n;
+                            if(bytes>item.size)throw new IOException("Неверный размер APK");
+                            hash.update(buffer,0,n);
+                            output.write(buffer,0,n);
+                        }
+                        session.fsync(output);
+                    }
+                    StringBuilder hex=new StringBuilder();
+                    for(byte b:hash.digest())hex.append(String.format(Locale.ROOT,"%02x",b&255));
+                    if(bytes!=item.size || !item.sha.contentEquals(hex))throw new IOException("Файл APK изменился. Скачай его снова.");
+                    Intent result=new Intent(app,InstallResultReceiver.class).setAction(InstallResultReceiver.RESULT);
+                    int flags=PendingIntent.FLAG_UPDATE_CURRENT;
+                    if(Build.VERSION.SDK_INT>=31)flags|=PendingIntent.FLAG_MUTABLE;
+                    session.commit(PendingIntent.getBroadcast(app,sessionId,result,flags).getIntentSender());
+                }
+            }catch(Exception e){
+                if(sessionId!=-1)try{installer.abandonSession(sessionId);}catch(RuntimeException ignored){}
+                main.post(()->{busy=false;report("Не удалось установить: "+failure(e));});
+            }
+        });
+    }
+    Intent confirmation;
+    void installationResult(Intent intent){
+        int result=intent.getIntExtra(PackageInstaller.EXTRA_STATUS,PackageInstaller.STATUS_FAILURE);
+        busy=false;
+        if(result==PackageInstaller.STATUS_PENDING_USER_ACTION){
+            confirmation=intent.getParcelableExtra(Intent.EXTRA_INTENT);
+            status="Подтверди установку в Android.";
+        }else{
+            confirmation=null;
+            status=result==PackageInstaller.STATUS_SUCCESS?"Установлено.":
+                result==PackageInstaller.STATUS_FAILURE_ABORTED?"Установка отменена.":
+                result==PackageInstaller.STATUS_FAILURE_CONFLICT?"Android отклонил обновление из-за конфликта с установленным приложением.":
+                "Android отклонил установку: "+intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+        }
+        changed(true);
     }
     void download(List<Item> items,Uri tree){
         if(busy||items.isEmpty())return;

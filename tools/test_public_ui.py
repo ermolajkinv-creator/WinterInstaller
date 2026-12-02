@@ -144,14 +144,22 @@ print("System settings and verified Downloads with and without all-files access 
 
 shell("input","keyevent","4")
 tap("Установить · "+sample["title"])
-assert "packageinstaller" in shell("dumpsys","activity","activities").lower() or "settings" in shell("dumpsys","window").lower()
+check_access_settings()
+shell("cmd","appops","set",PACKAGE,"REQUEST_INSTALL_PACKAGES","allow")
 shell("input","keyevent","4")
-apk_file=next(f for f in shell("ls","-1","/sdcard/Download").splitlines() if f.startswith(Path(sample["file"]).stem))
-shell("cp","/sdcard/Download/"+apk_file,"/data/local/tmp/winter-sample.apk")
-assert "Success" in shell("pm","install","-r","/data/local/tmp/winter-sample.apk")
+tap("Install")
+for _ in range(75):
+    if shell("sh","-c","pm path "+sample["packageId"]+" || true").startswith("package:"):
+        break
+    time.sleep(0.4)
+else:
+    raise AssertionError("Android did not install the verified APK from the catalog")
 launch()
 tap("Открыть · "+sample["title"])
-assert shell("pidof",sample["packageId"])
+for _ in range(20):
+    if shell("sh","-c","pidof "+sample["packageId"]+" || true"):break
+    time.sleep(0.3)
+else:raise AssertionError("The installed game did not launch")
 
 # A newer catalog build with the same package ID must offer a new download.
 shell("am","force-stop",PACKAGE)

@@ -24,16 +24,17 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     private ArrayList<String> selection=new ArrayList<>();
     private int bg,surface,ink,muted,accent,onAccent,soft,style;
     private static final String[] STYLES={"Material You","Liquid Glass","Fluent"};
-    private static final int FOLDER=51, IMPORT=52, ACCESS_FOR_DOWNLOAD=53;
+    private static final int FOLDER=51, IMPORT=52, ACCESS_FOR_DOWNLOAD=53, INSTALL_ACCESS=54;
+    private String pendingInstallKey;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);lib=Library.get(this);
-        if(state!=null){mods=state.getBoolean("mods");query=state.getString("query","");selection=state.getStringArrayList("pending");if(selection==null)selection=new ArrayList<>();}
+        if(state!=null){pendingInstallKey=state.getString("installKey");mods=state.getBoolean("mods");query=state.getString("query","");selection=state.getStringArrayList("pending");if(selection==null)selection=new ArrayList<>();}
         build();
     }
     @Override protected void onStart(){super.onStart();lib.listener=this;changed(true);}
     @Override protected void onResume(){super.onResume();if(rows!=null)drawRows();}
     @Override protected void onStop(){if(lib.listener==this)lib.listener=null;super.onStop();}
-    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putBoolean("mods",mods);b.putString("query",query);b.putStringArrayList("pending",selection);}
+    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putBoolean("mods",mods);b.putString("query",query);b.putStringArrayList("pending",selection);b.putString("installKey",pendingInstallKey);}
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     private void pad(View v,int x,int y){v.setPadding(dp(x),dp(y),dp(x),dp(y));}
     private GradientDrawable shape(int color,int r){GradientDrawable s=new GradientDrawable();s.setColor(color);s.setCornerRadius(dp(style==2?Math.min(r,8):r));
@@ -176,9 +177,15 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             else pick(Collections.singletonList(item));
             return;
         }
-        try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}
-        catch(ActivityNotFoundException | SecurityException e){say("Открой APK в приложении «Мои файлы»");}
+        if(lib.busy){say("Дождись завершения текущей операции");return;}
+        if(!getPackageManager().canRequestPackageInstalls()){
+            pendingInstallKey=item.key;
+            try{startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:"+getPackageName())),INSTALL_ACCESS);}
+            catch(ActivityNotFoundException e){pendingInstallKey=null;say("Разреши установку из WinterInstaller в настройках Android");}
+            return;
+        }
+        lib.install(item,uri);
     }
     private AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);}
     private void details(Item a){
@@ -329,6 +336,13 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==INSTALL_ACCESS){
+            Item item=lib.entries.get(pendingInstallKey);
+            pendingInstallKey=null;
+            if(!getPackageManager().canRequestPackageInstalls()){say("Установка не разрешена");return;}
+            if(item!=null && lib.saved(item)!=null)install(item,lib.saved(item));
+            return;
+        }
         if(request==ACCESS_FOR_DOWNLOAD){
             downloadSelection(null);
             return;
@@ -361,5 +375,11 @@ public final class LibraryActivity extends Activity implements Library.Listener 
         downloadSelection(uri);
     }
     private void say(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
-    @Override public void changed(boolean catalog){if(catalog)drawRows();progress.setText(lib.status);stop.setVisibility(lib.downloading?View.VISIBLE:View.GONE);progress.setVisibility(lib.status.isEmpty()?View.GONE:View.VISIBLE);}
+    @Override public void changed(boolean catalog){
+        if(lib.confirmation!=null && lib.listener==this){
+            Intent confirmation=lib.confirmation;
+            lib.confirmation=null;
+            try{startActivity(confirmation);}catch(ActivityNotFoundException e){say("Системное окно установки недоступно");}
+        }
+        if(catalog)drawRows();progress.setText(lib.status);stop.setVisibility(lib.downloading?View.VISIBLE:View.GONE);progress.setVisibility(lib.status.isEmpty()?View.GONE:View.VISIBLE);}
 }
