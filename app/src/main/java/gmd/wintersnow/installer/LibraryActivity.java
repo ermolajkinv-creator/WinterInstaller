@@ -6,6 +6,8 @@ import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.provider.Settings;
+import android.provider.DocumentsContract;
 import android.os.*;
 import android.text.*;
 import android.view.*;
@@ -22,7 +24,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     private ArrayList<String> selection=new ArrayList<>();
     private int bg,surface,ink,muted,accent,onAccent,soft,style;
     private static final String[] STYLES={"Material You","Liquid Glass","Fluent"};
-    private static final int FOLDER=51, IMPORT=52;
+    private static final int FOLDER=51, IMPORT=52, ACCESS_FOR_DOWNLOAD=53;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);lib=Library.get(this);
         if(state!=null){mods=state.getBoolean("mods");query=state.getString("query","");selection=state.getStringArrayList("pending");if(selection==null)selection=new ArrayList<>();}
@@ -124,10 +126,12 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     private AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);}
     private void details(Item a){
         ArrayList<String> actions=new ArrayList<>();actions.add(lib.offline(a)?"Сохранить копию":"Скачать файл");Uri saved=lib.saved(a);
+        if(Build.VERSION.SDK_INT>=29 && a.kind().equals("APK"))actions.add("Сохранить в другую папку");
         if(saved!=null&&a.kind().equals("APK"))actions.add("Установить APK");
         if(!a.repo.equals("device"))actions.add("Релиз на GitHub");
         dialog().setTitle(display(a)).setItems(actions.toArray(new String[0]),(d,n)->{
             if(n==0){pick(Collections.singletonList(a));return;}
+            if(actions.get(n).equals("Сохранить в другую папку")){pick(Collections.singletonList(a),true);return;}
             if(actions.get(n).equals("Установить APK")){
                 try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(saved,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}
                 catch(Exception e){say("Открой сохранённый APK в приложении «Мои файлы».");}
@@ -139,7 +143,11 @@ public final class LibraryActivity extends Activity implements Library.Listener 
     private void settings(){
         String theme=new String[]{"Как в системе","Светлая","Тёмная"}[lib.prefs.getInt("theme",0)];
         String access=lib.account.isEmpty()?"Подключить GitHub":"GitHub · @"+lib.account;
-        dialog().setTitle("Настройки").setItems(new String[]{"Тема · "+theme,"Обновить каталог",access,"Добавить APK с телефона","Стиль · "+STYLES[style]},(d,n)->{
+        ArrayList<String> options=new ArrayList<>(Arrays.asList("Тема · "+theme,"Обновить каталог",access,"Добавить APK с телефона","Стиль · "+STYLES[style]));
+        if(Build.VERSION.SDK_INT>=30)
+            options.add("Доступ ко всем файлам · "+(Environment.isExternalStorageManager()?"включён":"выключен"));
+        dialog().setTitle("Настройки").setItems(options.toArray(new String[0]),(d,n)->{
+            if(n==5 && !openFileAccessSettings(false))say("Настройка доступа недоступна на этом устройстве");
             if(n==4)dialog().setTitle("Стиль").setSingleChoiceItems(STYLES,style,(w,i)->{lib.prefs.edit().putInt("style",i).apply();w.dismiss();build();}).show();
             if(n==3){if(lib.busy){say("Дождись завершения текущей операции");return;}startActivityForResult(startInLastFolder(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)),IMPORT);}
             if(n==0)dialog().setTitle("Тема").setSingleChoiceItems(new String[]{"Как в системе","Светлая","Тёмная"},lib.prefs.getInt("theme",0),(w,i)->{lib.prefs.edit().putInt("theme",i).apply();w.dismiss();build();}).show();
@@ -177,12 +185,14 @@ public final class LibraryActivity extends Activity implements Library.Listener 
           .setView(token).setNeutralButton("Настроить токен",(w,i)->tokenSettings()).setNegativeButton("Отмена",null).setPositiveButton("Подключить",(w,i)->{String value=token.getText().toString().trim();token.setText("");if(value.isEmpty())say("Введи токен GitHub");else lib.connectAccount(value);}).create();
         d.show();d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
-    private void pick(List<Item> list){
+    private void pick(List<Item> list){pick(list,false);}
+    private void pick(List<Item> list,boolean chooseFolder){
         if(lib.busy){say("Дождись завершения текущей операции");return;}if(list.isEmpty())return;
         if(list.size()==1&&lib.account.isEmpty()&&list.get(0).isPrivate()){
             Item a=list.get(0);dialog().setTitle("Закрытый релиз").setMessage("Войди в GitHub в браузере или подключи токен для загрузки здесь.")
               .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("В браузере",(d,n)->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(a.url())));}catch(Exception e){say("Браузер недоступен");}}).show();return;
         }
+        boolean useDownloads=Build.VERSION.SDK_INT>=29 && !chooseFolder && list.stream().allMatch(item->item.kind().equals("APK"));
         if(list.size()>1){
             long bytes=0;boolean needsAccess=false;for(Item a:list){bytes+=a.size;needsAccess|=a.isPrivate();}
             String text="Файлов: "+list.size()+". Общий размер: "+android.text.format.Formatter.formatFileSize(this,bytes)+".";
@@ -190,8 +200,58 @@ public final class LibraryActivity extends Activity implements Library.Listener 
                 dialog().setTitle("Скачать список").setMessage(text+" Для закрытых релизов нужен доступ GitHub.")
                   .setPositiveButton("Подключить",(d,n)->auth()).setNegativeButton("Отмена",null).show();return;
             }
-            dialog().setTitle("Скачать список").setMessage(text).setPositiveButton("Выбрать папку",(d,n)->folder(list)).setNegativeButton("Отмена",null).show();
-        }else folder(list);
+            AlertDialog.Builder confirm=dialog().setTitle("Скачать список").setMessage(text).setNegativeButton("Отмена",null);
+            if(useDownloads)confirm.setPositiveButton("В «Загрузки»",(d,n)->saveToDownloads(list))
+                .setNeutralButton("Другая папка",(d,n)->folder(list));
+            else confirm.setPositiveButton("Выбрать папку",(d,n)->folder(list));
+            confirm.show();
+        }else if(useDownloads)saveToDownloads(list);
+        else folder(list);
+    }
+    private void saveToDownloads(List<Item> items){
+        if(Build.VERSION.SDK_INT<30 || Environment.isExternalStorageManager() || lib.prefs.getBoolean("fileAccessPrompted",false)){
+            lib.download(items,null);
+            return;
+        }
+        dialog().setTitle("Доступ ко всем файлам")
+            .setMessage("Открыть системные настройки доступа для WinterInstaller? Для сохранения APK в «Загрузки» этот доступ необязателен.")
+            .setPositiveButton("Открыть настройки",(dialog,which)->{
+                lib.prefs.edit().putBoolean("fileAccessPrompted",true).apply();
+                remember(items);
+                if(!openFileAccessSettings(true))downloadSelection(null);
+            })
+            .setNegativeButton("Сохранить сразу",(dialog,which)->{
+                lib.prefs.edit().putBoolean("fileAccessPrompted",true).apply();
+                lib.download(items,null);
+            })
+            .setNeutralButton("Отмена",null).show();
+    }
+    private boolean openFileAccessSettings(boolean resumeDownload){
+        if(Build.VERSION.SDK_INT<30)return false;
+        Intent appSettings=new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,Uri.parse("package:"+getPackageName()));
+        Intent allApps=new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+        for(Intent target:new Intent[]{appSettings,allApps}){
+            try{
+                if(resumeDownload)startActivityForResult(target,ACCESS_FOR_DOWNLOAD);
+                else startActivity(target);
+                return true;
+            }catch(ActivityNotFoundException | SecurityException ignored){}
+        }
+        return false;
+    }
+    private void remember(List<Item> items){
+        selection.clear();
+        for(Item item:items)selection.add(item.key);
+    }
+    private void downloadSelection(Uri folder){
+        ArrayList<Item> items=new ArrayList<>();
+        for(String key:selection){
+            Item item=lib.entries.get(key);
+            if(item==null){selection.clear();say("Открой каталог заново и проверь доступ к выбранным файлам");return;}
+            items.add(item);
+        }
+        selection.clear();
+        lib.download(items,folder);
     }
     private Intent startInLastFolder(Intent intent){
         String tree=lib.prefs.getString("lastFolder",null);
@@ -199,18 +259,28 @@ public final class LibraryActivity extends Activity implements Library.Listener 
             Uri uri=Uri.parse(tree);
             intent.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
                 android.provider.DocumentsContract.buildDocumentUriUsingTree(uri,android.provider.DocumentsContract.getTreeDocumentId(uri)));
+        }else if(Build.VERSION.SDK_INT==28 && Intent.ACTION_OPEN_DOCUMENT_TREE.equals(intent.getAction())){
+            intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildDocumentUri("com.android.externalstorage.documents","primary:"+Environment.DIRECTORY_DOWNLOADS));
         }
         return intent;
     }
     private void folder(List<Item> list){
-        selection.clear();for(Item a:list)selection.add(a.key);
+        remember(list);
         try{startActivityForResult(startInLastFolder(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)),FOLDER);}
         catch(Exception e){say("Системный выбор папки недоступен");}
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if(result!=RESULT_OK||data==null||data.getData()==null)return;
+        if(request==ACCESS_FOR_DOWNLOAD){
+            downloadSelection(null);
+            return;
+        }
+        if(result!=RESULT_OK||data==null||data.getData()==null){
+            if(request==FOLDER)selection.clear();
+            return;
+        }
         if(request==IMPORT){
             Uri uri=data.getData();
             try{
@@ -232,7 +302,7 @@ public final class LibraryActivity extends Activity implements Library.Listener 
         Uri uri=data.getData();
         try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION));}catch(SecurityException ignored){}
         lib.prefs.edit().putString("lastFolder",uri.toString()).apply();
-        ArrayList<Item> items=new ArrayList<>();for(String key:selection){Item a=lib.entries.get(key);if(a!=null)items.add(a);}selection.clear();lib.download(items,uri);
+        downloadSelection(uri);
     }
     private void say(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
     @Override public void changed(boolean catalog){if(catalog)drawRows();progress.setText(lib.status);stop.setVisibility(lib.downloading?View.VISIBLE:View.GONE);progress.setVisibility(lib.status.isEmpty()?View.GONE:View.VISIBLE);}

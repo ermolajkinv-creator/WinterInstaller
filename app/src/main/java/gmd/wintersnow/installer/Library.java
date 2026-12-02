@@ -1,6 +1,10 @@
 package gmd.wintersnow.installer;
 
 import android.content.Context;
+import android.content.ContentValues;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.provider.DocumentsContract;
@@ -285,8 +289,25 @@ final class Library {
             });
         });
     }
+    private Uri createOutput(Uri tree, String mime, String name) throws IOException {
+        if(tree!=null){
+            Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
+            return DocumentsContract.createDocument(app.getContentResolver(),parent,mime,name);
+        }
+        if(Build.VERSION.SDK_INT<29)throw new IOException("Выбери папку для сохранения");
+        ContentValues file=new ContentValues();
+        file.put(MediaStore.MediaColumns.DISPLAY_NAME,name);
+        file.put(MediaStore.MediaColumns.MIME_TYPE,mime);
+        file.put(MediaStore.MediaColumns.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/");
+        file.put(MediaStore.MediaColumns.IS_PENDING,1);
+        return app.getContentResolver().insert(MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),file);
+    }
     private void discard(Uri u) {
-        try{DocumentsContract.deleteDocument(app.getContentResolver(),u);}catch(Exception ignored){}
+        try{
+            if(Build.VERSION.SDK_INT>=29 && MediaStore.AUTHORITY.equals(u.getAuthority())){
+                app.getContentResolver().delete(u,MediaStore.MediaColumns.IS_PENDING+" = ?",new String[]{"1"});
+            }else DocumentsContract.deleteDocument(app.getContentResolver(),u);
+        }catch(Exception ignored){}
         prefs.edit().remove("partial").commit();
     }
     Uri saved(Item a){
@@ -300,7 +321,6 @@ final class Library {
         busy=true;downloading=true;cancelRequested=false;report("Подготовка файлов…");changed(true);
         queue.execute(()->{
             int done=0,failed=0;String last="";
-            Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
             for(Item a:items){
                 if(cancelRequested)break;
                 String heading=(done+failed+1)+"/"+items.size()+" · "+a.file;
@@ -312,7 +332,7 @@ final class Library {
                     if(!offline(a))conn=connect("repos/"+Item.OWNER+"/"+a.repo+"/releases/assets/"+a.id,"application/octet-stream",a.isPrivate()?token:"");
                     try(InputStream in=a.repo.equals("device")?app.getContentResolver().openInputStream(Uri.parse(prefs.getString("uri."+a.key,""))):conn.getInputStream()){
                         if(in==null)throw new IOException("Исходный файл недоступен");
-                        output=DocumentsContract.createDocument(app.getContentResolver(),parent,mime,a.file);
+                        output=createOutput(tree,mime,a.file);
                         if(output==null)throw new IOException("Папка недоступна");
                         prefs.edit().putString("partial",output.toString()).commit();
                         MessageDigest digest=MessageDigest.getInstance("SHA-256");long n=0,lastUpdate=0;byte[] buf=new byte[65536];
@@ -329,13 +349,20 @@ final class Library {
                         }
                         StringBuilder hex=new StringBuilder();for(byte b:digest.digest())hex.append(String.format(Locale.ROOT,"%02x",b&255));
                         if(n!=a.size||!a.sha.contentEquals(hex))throw new IOException("Файл не прошёл проверку SHA-256");
+                        if(cancelRequested)throw new InterruptedIOException("Остановлено");
+                        if(tree==null && Build.VERSION.SDK_INT>=29){
+                            ContentValues ready=new ContentValues();
+                            ready.put(MediaStore.MediaColumns.IS_PENDING,0);
+                            if(app.getContentResolver().update(output,ready,null,null)!=1)
+                                throw new IOException("Не удалось сохранить файл в «Загрузки»");
+                        }
                         prefs.edit().remove("partial").putString("saved."+a.sha,output.toString()).commit();
                         output=null;done++;
                     }
                 }catch(Exception e){failed++;last=e.getMessage()==null?"Ошибка записи":e.getMessage();}
                 finally{if(conn!=null)conn.disconnect();if(output!=null)discard(output);}
             }
-            String summary=(cancelRequested?"Остановлено. Сохранено: ":"Сохранено: ")+done+(failed>0&&!cancelRequested?". Ошибок: "+failed+". "+last:".");
+            String summary=(cancelRequested?"Остановлено. ":"")+(tree==null?"Сохранено в «Загрузки»: ":"Сохранено: ")+done+(failed>0&&!cancelRequested?". Ошибок: "+failed+". "+last:".");
             main.post(()->{downloading=false;busy=false;status=summary;if(listener!=null)listener.changed(true);});
         });
     }

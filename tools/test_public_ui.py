@@ -1,5 +1,6 @@
 """Test the signed-out catalog on an Android emulator, including migration of old cached entries."""
 import json
+from pathlib import Path
 import shlex
 import subprocess
 import time
@@ -74,3 +75,59 @@ control("GitHub отклонил токен. Проверь срок дейст�
 tap("Настройки")
 control("Подключить GitHub")
 print("Rejected token keeps the signed-out state")
+
+# A Settings activity can return RESULT_CANCELED and no data even after a grant.
+# Verify the actual public files, including a second copy, in both access states.
+
+sample = next(item for item in json.loads(Path("app/src/main/assets/catalog.json").read_text())
+              if item["title"] == "Phone Case Simulator")
+
+
+def download_sample():
+    tap(sample["title"])
+    tap("Скачать файл")
+
+
+def check_downloads(expected_count):
+    deadline = time.monotonic() + 70
+    while time.monotonic() < deadline:
+        files = [f for f in shell("ls", "-1", "/sdcard/Download").splitlines()
+                 if f.startswith(Path(sample["file"]).stem) and f.endswith(".apk")]
+        if len(files) == expected_count and all(
+                shell("sha256sum", "/sdcard/Download/" + f).split()[0] == sample["sha"]
+                for f in files):
+            control("Сохранено в «Загрузки»: 1.")
+            return
+        time.sleep(1)
+    raise AssertionError(f"Expected {expected_count} verified APK(s) in Download, found {files}")
+
+
+def check_access_settings():
+    for _ in range(10):
+        windows = shell("dumpsys", "window")
+        if any("com.android.settings" in line for line in windows.splitlines()
+               if "mCurrentFocus" in line or "mFocusedApp" in line):
+            return
+        time.sleep(0.5)
+    raise AssertionError("The Android file access settings did not open")
+
+
+shell("input", "keyevent", "4")
+download_sample()
+tap("Открыть настройки")
+check_access_settings()
+shell("input", "keyevent", "4")
+check_downloads(1)
+tap("Настройки")
+tap("Доступ ко всем файлам · выключен")
+check_access_settings()
+shell("cmd", "appops", "set", "--uid", PACKAGE, "MANAGE_EXTERNAL_STORAGE", "allow")
+shell("input", "keyevent", "4")
+tap("Настройки")
+control("Доступ ко всем файлам · включён")
+shell("input", "keyevent", "4")
+download_sample()
+check_downloads(2)
+tap(sample["title"])
+control("Установить APK")
+print("System settings and verified Downloads with and without all-files access passed")
