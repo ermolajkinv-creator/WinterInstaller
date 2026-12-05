@@ -114,6 +114,7 @@ static BOOL validSource(NSString *text){
 
 @interface WGModel : NSObject
 @property(nonatomic,copy) NSArray *available,*installed,*sources,*configured;
+@property(nonatomic,copy) NSArray<NSString *> *rootlessSources;
 @property(nonatomic,copy) NSDictionary *versions;
 @property(nonatomic,copy) NSString *status;
 @property(nonatomic) BOOL busy;
@@ -123,7 +124,7 @@ static BOOL validSource(NSString *text){
 - (instancetype)init{
     if((self=[super init])){
         _available=resource(@"Catalog");_installed=@[];_versions=@{};_configured=@[];
-        _sources=resource(@"Sources");_status=@"Чтение базы APT…";
+        _rootlessSources=resource(@"RootlessSources");_sources=resource(@"Sources");_status=@"Чтение базы APT…";
     }
     return self;
 }
@@ -156,6 +157,7 @@ static BOOL validSource(NSString *text){
 @property(nonatomic) WGPage page;
 @property(nonatomic,strong) WGModel *model;
 @property(nonatomic,copy) NSArray *shown;
+@property(nonatomic,strong) UISegmentedControl *sourceScope;
 @end
 @implementation WGList
 - (void)viewDidLoad{
@@ -167,7 +169,18 @@ static BOOL validSource(NSString *text){
         search.searchBar.placeholder=self.page==WGSources?@"Название или адрес":@"Название или идентификатор";
         self.navigationItem.searchController=search;self.definesPresentationContext=YES;
     }
-    if(self.page==WGSources)self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(addSource)];
+    if(self.page==WGSources){
+        self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(addSource)];
+        UIView *header=[[UIView alloc] initWithFrame:CGRectMake(0,0,self.tableView.bounds.size.width,52)];
+        self.sourceScope=[[UISegmentedControl alloc] initWithItems:@[@"Все источники",@"Rootless"]];
+        self.sourceScope.frame=CGRectInset(header.bounds,16,8);
+        self.sourceScope.autoresizingMask=UIViewAutoresizingFlexibleWidth;
+        self.sourceScope.selectedSegmentIndex=0;
+        self.sourceScope.accessibilityLabel=@"Фильтр источников";
+        [self.sourceScope addTarget:self action:@selector(filter) forControlEvents:UIControlEventValueChanged];
+        [header addSubview:self.sourceScope];
+        self.tableView.tableHeaderView=header;
+    }
     self.refreshControl=[UIRefreshControl new];[self.refreshControl addTarget:self.model action:@selector(refresh) forControlEvents:UIControlEventValueChanged];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(changed:) name:@"WGUpdated" object:self.model];
     [self filter];
@@ -180,7 +193,13 @@ static BOOL validSource(NSString *text){
     if(self.page==WGInstalled)rows=self.model.installed;
     if(self.page==WGSources){
         NSMutableOrderedSet *s=[NSMutableOrderedSet orderedSetWithObject:WGSource];
-        [s addObjectsFromArray:self.model.configured];[s addObjectsFromArray:self.model.sources];rows=s.array;
+        if(self.sourceScope.selectedSegmentIndex==1){
+            [s addObjectsFromArray:self.model.rootlessSources];
+        }else{
+            [s addObjectsFromArray:self.model.configured];
+            [s addObjectsFromArray:self.model.sources];
+        }
+        rows=s.array;
     }
     NSString *query=self.navigationItem.searchController.searchBar.text?:@"";
     self.shown=!query.length?rows:[rows filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id item,NSDictionary *bindings){
@@ -242,7 +261,7 @@ static BOOL validSource(NSString *text){
 - (void)tableView:(UITableView *)t didSelectRowAtIndexPath:(NSIndexPath *)p{
     [t deselectRowAtIndexPath:p animated:YES];
     if(self.page==WGHome){
-        if(p.section==0){message(self,@"Magisk · Winter 1.0",@"Клиент APT для iOS. Иллюстрация Magisk — topjohnwu и участники проекта, GPLv3+. Независимая разработка Winter.");return;}
+        if(p.section==0){message(self,[@"Magisk · Winter " stringByAppendingString:[NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"]],@"Клиент APT для iOS. Иллюстрация Magisk — topjohnwu и участники проекта, GPLv3+. Независимая разработка Winter.");return;}
         self.tabBarController.selectedIndex=[@[@1,@3,@2][p.row] integerValue];return;
     }
     if(self.page==WGSources){[self confirmSource:self.shown[p.row]];return;}

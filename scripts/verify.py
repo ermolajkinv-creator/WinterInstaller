@@ -58,6 +58,13 @@ for directory,arch in [("repo","iphoneos-arm64"),("classic","iphoneos-arm")]:
             assert members[app+"Magisk"].mode & 0o111
             for scale,px in [(2,120),(3,180)]:
                 png=file(app+f"AppIcon60x60@{scale}x.png");assert struct.unpack(">II",png[16:24])==(px,px)
+            assert d["version"] == info["CFBundleShortVersionString"]
+            full_sources = json.loads(file(app+"Sources.json"))
+            rootless_sources = json.loads(file(app+"RootlessSources.json"))
+            assert full_sources == (ROOT/"catalog/sources.txt").read_text().splitlines()
+            assert rootless_sources == (ROOT/"catalog/sources-rootless.txt").read_text().splitlines()
+            assert rootless_sources == sorted(set(rootless_sources))
+            assert set(rootless_sources) < set(full_sources)
             catalog=json.loads(file(app+"Catalog.json"))
             embedded={x["package"] for x in catalog}
             assert all(x["architecture"]=="iphoneos-arm64" for x in catalog)

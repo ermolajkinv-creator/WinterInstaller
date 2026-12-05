@@ -1,4 +1,5 @@
 """Build the native binaries, rootless Debian packages, and both flat Sileo indices."""
+import argparse
 import cairosvg
 import bz2
 import gzip
@@ -20,6 +21,7 @@ REPO = ROOT / "repo"
 CLASSIC = ROOT / "classic"
 PUBLIC = "https://raw.githubusercontent.com/ermolajkinv-creator/WinterInstaller/winter-glass/"
 VERSION = "1.0.0"
+MANAGER_VERSION = "1.0.1"
 ARCH = "iphoneos-arm64"
 FIRMWARE = "firmware (>= 16.0), firmware (<< 17.0)"
 PREFIX = "dev.winterglass."
@@ -77,7 +79,7 @@ def pack(stage, fields, executables=()):
     path.write_text(control_text(fields))
     for file in [stage, *stage.rglob("*")]:
         file.chmod(0o755 if file.is_dir() or file.name in executables else 0o644)
-    filename = f"pool/{fields['Package']}_{VERSION}_{ARCH}.deb"
+    filename = f"pool/{fields['Package']}_{fields['Version']}_{ARCH}.deb"
     dest = REPO / filename
     run("dpkg-deb", "--root-owner-group", "-Zxz", "-z6", "--build", stage, dest, stdout=subprocess.DEVNULL)
     body = dest.read_bytes()
@@ -117,10 +119,8 @@ def upstream_fields(d):
     known = {"md5sum":"MD5sum","sha1":"SHA1","sha256":"SHA256","sha512":"SHA512","sileodepiction":"SileoDepiction"}
     return {known.get(k,k.title()):v for k,v in d.items()}
 
-def build(temp):
-    REPO.mkdir(exist_ok=True); (REPO/"pool").mkdir(exist_ok=True)
+def build_tweaks(temp):
     original = []
-    upstream = json.loads((ROOT/"catalog/upstream.json").read_text())
     stage = temp/"core"; lib = stage/"var/jb/Library/MobileSubstrate/DynamicLibraries"
     lib.mkdir(parents=True)
     native(temp,[ROOT/"native/Glass.m"],lib/"WinterGlass.dylib",tweak=True)
@@ -132,12 +132,36 @@ def build(temp):
         plist(stage/("var/jb/Library/WinterGlass/Modules/"+m["id"]+".plist"),m)
         fields=meta(m["id"],m["name"],m["description"],"Tweaks",PREFIX+"core (= "+VERSION+")")
         original.append(pack(stage,fields))
+    return original
+
+
+def released_tweaks():
+    result = []
+    expected = {PREFIX + m["id"] for m in MODULES} | {PREFIX + "core"}
+    for paragraph in (REPO/"Packages").read_text().split("\n\n"):
+        fields = dict(line.split(": ",1) for line in paragraph.splitlines()
+                      if not line.startswith((" ","\t")) and ": " in line)
+        if fields.get("Package") not in expected:
+            continue
+        data = (REPO/fields["Filename"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != fields["SHA256"]:
+            raise ValueError(f"Released archive changed: {fields['Filename']}")
+        result.append(fields)
+    if {d["Package"] for d in result} != expected:
+        raise ValueError("Missing released tweak packages")
+    return result
+
+
+def build(temp, manager_only=False):
+    REPO.mkdir(exist_ok=True); (REPO/"pool").mkdir(exist_ok=True)
+    original = released_tweaks() if manager_only else build_tweaks(temp)
+    upstream = json.loads((ROOT/"catalog/upstream.json").read_text())
     stage=temp/"magisk"; bundle=stage/"var/jb/Applications/Magisk.app"; bundle.mkdir(parents=True)
     binary="Magisk"
     native(temp,[ROOT/"app/Magisk.m",ROOT/"app/Store.m"],bundle/binary)
     icons(temp,bundle)
     plist(bundle/"Info.plist",dict(CFBundleIdentifier=PREFIX+"magisk",CFBundleName=binary,CFBundleDisplayName=binary,
-         CFBundleExecutable=binary,CFBundlePackageType="APPL",CFBundleVersion="1",CFBundleShortVersionString=VERSION,
+         CFBundleExecutable=binary,CFBundlePackageType="APPL",CFBundleVersion="2",CFBundleShortVersionString=MANAGER_VERSION,
          CFBundleDevelopmentRegion="ru",CFBundleInfoDictionaryVersion="6.0",LSRequiresIPhoneOS=True,MinimumOSVersion="16.0",
          UIDeviceFamily=[1,2],UILaunchScreen={},CFBundleIcons={"CFBundlePrimaryIcon":{"CFBundleIconFiles":["AppIcon60x60"]}}))
     (stage/"DEBIAN").mkdir()
@@ -147,18 +171,25 @@ def build(temp):
     shutil.copyfile(ROOT/"COPYING",bundle/"COPYING.txt")
     shutil.copyfile(ROOT/"app/Artwork/ORIGIN.md",bundle/"Artwork-Credits.txt")
     manager=meta("magisk","Magisk","Независимый клиент APT для iOS. Каталог, источники, установленные пакеты и планы операций.","Utilities","firmware (>= 16.0), apt, uikittools")
+    manager["Version"] = MANAGER_VERSION
     available=[{k.lower():v for k,v in d.items()}|{"source":PUBLIC+"repo/"} for d in [*original, manager]]
     available += [dict(x["fields"],source=x["source"]) for x in upstream if x["fields"]["architecture"]==ARCH]
     keys=("package","name","version","architecture","depends","description","source")
     snapshot=[{k:d.get(k,d["package"] if k=="name" else "") for k in keys} for d in available]
     (bundle/"Catalog.json").write_text(json.dumps(sorted(snapshot,key=lambda d:d["name"].casefold()),ensure_ascii=False))
     (bundle/"Sources.json").write_text(json.dumps((ROOT/"catalog/sources.txt").read_text().splitlines()))
+    (bundle/"RootlessSources.json").write_text(json.dumps((ROOT/"catalog/sources-rootless.txt").read_text().splitlines()))
     original.append(pack(stage,manager,["Magisk","postinst","prerm"]))
     for arch,dest in [(ARCH,REPO),("iphoneos-arm",CLASSIC)]:
+        if manager_only and dest == CLASSIC:
+            continue
         records=[upstream_fields(x["fields"]) for x in upstream if x["fields"]["architecture"]==arch]
         write_index(dest,records+(original if arch==ARCH else []),arch)
     print(f"{len(original)} original packages, {len(upstream)} upstream packages, {len(snapshot)} in rootless catalog")
 
 if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manager-only", action="store_true", help="reuse previously released tweak archives")
+    options = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="winter-glass-") as tmp:
-        build(Path(tmp))
+        build(Path(tmp), options.manager_only)
