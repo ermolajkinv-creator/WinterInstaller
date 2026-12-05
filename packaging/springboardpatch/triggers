@@ -1,0 +1,5 @@
+interest-noawait /var/jb/Library/WinterGlass/Modules
+interest-noawait /var/jb/Library/MobileSubstrate/DynamicLibraries/WinterGlass.dylib
+interest-noawait /var/jb/Library/MobileSubstrate/DynamicLibraries/WinterGlass.plist
+interest-noawait /var/jb/Library/WinterGlass/WinterGlass.dylib.springboardpatch-idle
+interest-noawait /var/jb/Library/WinterGlass/WinterGlass.plist.springboardpatch-idle

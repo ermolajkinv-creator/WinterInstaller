@@ -68,6 +68,15 @@ for directory,arch in [("repo","iphoneos-arm64"),("classic","iphoneos-arm")]:
             catalog=json.loads(file(app+"Catalog.json"))
             embedded={x["package"] for x in catalog}
             assert all(x["architecture"]=="iphoneos-arm64" for x in catalog)
+        elif identifier=="dev.winterglass.springboardpatch":
+            assert "dev.winterglass.core" not in d["depends"]
+            assert set(members) == {"var/jb/usr/share/doc/dev.winterglass.springboardpatch/README"}
+            ctl = tarfile.open(fileobj=BytesIO(subprocess.check_output(["dpkg-deb","--ctrl-tarfile",path])))
+            names = {m.name.removeprefix("./"):m for m in ctl.getmembers()}
+            for script in ("preinst","postinst","postrm"):
+                assert names[script].mode & 0o111
+            triggers = ctl.extractfile(names["triggers"]).read()
+            assert b"interest-noawait /var/jb/Library/WinterGlass/Modules\n" in triggers
         elif identifier=="dev.winterglass.core":
             base="var/jb/Library/MobileSubstrate/DynamicLibraries/WinterGlass"
             assert plistlib.loads(file(base+".plist"))=={"Filter":{"Bundles":["com.apple.springboard"]}}
@@ -80,11 +89,12 @@ for directory,arch in [("repo","iphoneos-arm64"),("classic","iphoneos-arm")]:
             (name,)=members.keys();m=plistlib.loads(file(name))
             assert name=="var/jb/Library/WinterGlass/Modules/"+m["id"]+".plist"
             assert identifier.endswith("."+m["id"]) and m["name"]==d["name"] and m["classes"]
-assert len(packages)==1002 and len(embedded)==len(set(embedded))
-assert embedded=={p for p,d in packages.items() if d["architecture"]=="iphoneos-arm64"}
+assert len(packages)==1003 and len(embedded)==len(set(embedded))
+rootless = {p for p,d in packages.items() if d["architecture"]=="iphoneos-arm64"}
+assert embedded == rootless - {"dev.winterglass.springboardpatch"}
 source_list=(ROOT/"catalog/sources.txt").read_text().splitlines()
 assert len(set(source_list))==len(source_list)
 for x in json.loads((ROOT/"catalog/upstream.json").read_text()):
     d=packages[x["fields"]["package"]]
     assert d["sha256"]==x["fields"]["sha256"] and d["filename"]==x["url"] and x["source"] in source_list
-print(f"{len(packages)} unique indexed packages, {len(embedded)} rootless, {len(source_list)} upstream sources. Archives and metadata OK.")
+print(f"{len(packages)} unique indexed packages, {len(rootless)} rootless, {len(source_list)} upstream sources. Archives and metadata OK.")

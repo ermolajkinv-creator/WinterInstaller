@@ -1,0 +1,88 @@
+#!/var/jb/bin/sh
+set -eu
+
+PATH=/var/jb/usr/bin:/var/jb/bin:/usr/bin:/bin
+export PATH
+package=dev.winterglass.springboardpatch
+loader=/var/jb/Library/MobileSubstrate/DynamicLibraries/WinterGlass
+directory=/var/jb/Library/WinterGlass
+root=${DPKG_ROOT:-}
+
+case "$DPKG_MAINTSCRIPT_NAME:$1" in
+    preinst:install|preinst:upgrade|postinst:configure|postinst:triggered|postinst:abort-remove)
+        park=yes
+        ;;
+    postrm:remove|postrm:purge|postrm:abort-install|postrm:disappear)
+        park=no
+        ;;
+    *) exit 0 ;;
+esac
+
+if [ "$park" = yes ]; then
+    # Reserve both paths on a clean device. A future version of Core may be
+    # useful on its own and should keep its publisher's layout.
+    version=$(dpkg-query -W -f='${Version}' dev.winterglass.core 2>/dev/null) || version=
+    case "$version" in
+        ''|1.0.0) ;;
+        *) park=no ;;
+    esac
+    for module in "$root$directory"/Modules/*.plist; do
+        if [ -f "$module" ]; then
+            park=no
+            break
+        fi
+    done
+fi
+
+set_paths() {
+    original="$loader.$1"
+    saved="$directory/WinterGlass.$1.springboardpatch-idle"
+    owner=$(dpkg-divert --listpackage "$original")
+}
+
+# Validate both destinations before changing either file.
+for suffix in dylib plist; do
+    set_paths "$suffix"
+    if [ "$owner" = "$package" ]; then
+        if [ "$(dpkg-divert --truename "$original")" != "$saved" ]; then
+            echo "SpringBoardPatch: unexpected diversion destination for $original." >&2
+            exit 1
+        fi
+        if [ "$park" = no ] && { [ -e "$root$original" ] || [ -L "$root$original" ]; }; then
+            echo "SpringBoardPatch: restore destination is already occupied: $original" >&2
+            exit 1
+        fi
+    elif [ "$park" = yes ]; then
+        if [ -n "$owner" ] || [ -L "$root$original" ] || [ -e "$root$saved" ] || [ -L "$root$saved" ]; then
+            echo "SpringBoardPatch: another diversion or custom file occupies $original or $saved." >&2
+            exit 1
+        fi
+        if [ -e "$root$original" ]; then
+            file_owner=$(dpkg-query -S "$original" 2>/dev/null) || file_owner=
+            case "$file_owner" in
+                "dev.winterglass.core: $original"|"dev.winterglass.core:iphoneos-arm64: $original") ;;
+                *)
+                    echo "SpringBoardPatch: $original does not belong to Winter Glass Core." >&2
+                    exit 1 ;;
+            esac
+        fi
+    fi
+done
+
+if [ "$park" = yes ]; then
+    mkdir -p "$root$directory"
+    # Remove the executable first. Restore its filter first on the reverse path.
+    for suffix in dylib plist; do
+        set_paths "$suffix"
+        if [ "$owner" != "$package" ]; then
+            dpkg-divert --package "$package" --divert "$saved" --rename --add "$original"
+        fi
+    done
+else
+    for suffix in plist dylib; do
+        set_paths "$suffix"
+        if [ "$owner" = "$package" ]; then
+            dpkg-divert --package "$package" --divert "$saved" --rename --remove "$original"
+        fi
+    done
+fi

@@ -1,6 +1,5 @@
 """Build the native binaries, rootless Debian packages, and both flat Sileo indices."""
 import argparse
-import cairosvg
 import bz2
 import gzip
 import hashlib
@@ -73,7 +72,7 @@ def meta(suffix, name, description, section, depends):
 def control_text(fields):
     return "".join(f"{key}: {value}\n" for key, value in fields.items())
 
-def pack(stage, fields, executables=()):
+def pack(stage, fields, executables=(), *, source_date_epoch=None):
     path = stage / "DEBIAN/control"
     path.parent.mkdir(exist_ok=True)
     path.write_text(control_text(fields))
@@ -81,12 +80,15 @@ def pack(stage, fields, executables=()):
         file.chmod(0o755 if file.is_dir() or file.name in executables else 0o644)
     filename = f"pool/{fields['Package']}_{fields['Version']}_{ARCH}.deb"
     dest = REPO / filename
-    run("dpkg-deb", "--root-owner-group", "-Zxz", "-z6", "--build", stage, dest, stdout=subprocess.DEVNULL)
+    env = None if source_date_epoch is None else dict(os.environ, SOURCE_DATE_EPOCH=str(source_date_epoch))
+    run("dpkg-deb", "--root-owner-group", "-Zxz", "-z6", "--build", stage, dest, stdout=subprocess.DEVNULL, env=env)
     body = dest.read_bytes()
     return dict(fields, Filename=filename, Size=str(len(body)), SHA256=hashlib.sha256(body).hexdigest(),
                 MD5sum=hashlib.md5(body).hexdigest())
 
 def icons(temp,bundle):
+    import cairosvg
+
     ns = "{http://schemas.android.com/apk/res/android}"
     artwork = ROOT / "app/Artwork"
     source = ET.parse(artwork / "ic_magisk.xml").getroot()
@@ -102,6 +104,9 @@ def icons(temp,bundle):
 def write_index(dest, pages, arch):
     dest.mkdir(exist_ok=True)
     data = "\n".join(control_text(x) for x in sorted(pages,key=lambda d: d["Package"])).encode()
+    write_index_data(dest, data, arch)
+
+def write_index_data(dest, data, arch):
     versions = {"Packages":data,"Packages.gz":gzip.compress(data,mtime=0),"Packages.bz2":bz2.compress(data),"Packages.xz":lzma.compress(data)}
     classic = dest == CLASSIC
     label = "Winter Glass Classic" if classic else "Winter Glass"
@@ -133,6 +138,34 @@ def build_tweaks(temp):
         fields=meta(m["id"],m["name"],m["description"],"Tweaks",PREFIX+"core (= "+VERSION+")")
         original.append(pack(stage,fields))
     return original
+
+
+def build_patch(temp):
+    source = ROOT / "packaging/springboardpatch"
+    stage = temp / "springboardpatch"
+    control = stage / "DEBIAN"
+    control.mkdir(parents=True)
+    for name in ("preinst", "postinst", "postrm"):
+        shutil.copyfile(source / "maintscript", control / name)
+    shutil.copyfile(source / "triggers", control / "triggers")
+    doc = stage / "var/jb/usr/share/doc/dev.winterglass.springboardpatch"
+    doc.mkdir(parents=True)
+    shutil.copyfile(source / "README.txt", doc / "README")
+    fields = meta("springboardpatch", "SpringBoardPatch",
+                  "Управляет загрузкой Winter Glass Core 1.0.0 по наличию визуальных модулей.",
+                  "System", FIRMWARE)
+    fields["Pre-Depends"] = "dpkg (>= 1.20), dash, coreutils"
+    return pack(stage, fields, ("preinst", "postinst", "postrm"), source_date_epoch=0)
+
+
+def publish_patch(temp):
+    # Keep every previously published archive and package stanza byte-for-byte.
+    new = build_patch(temp)
+    old = (REPO / "Packages").read_text().strip().split("\n\n")
+    entries = [p for p in old if f"Package: {new['Package']}" not in p.splitlines()]
+    entries.append(control_text(new).rstrip("\n"))
+    entries.sort(key=lambda p: next(line[9:] for line in p.splitlines() if line.startswith("Package: ")))
+    write_index_data(REPO, ("\n\n".join(entries) + "\n").encode(), ARCH)
 
 
 def released_tweaks():
@@ -180,6 +213,7 @@ def build(temp, manager_only=False):
     (bundle/"Sources.json").write_text(json.dumps((ROOT/"catalog/sources.txt").read_text().splitlines()))
     (bundle/"RootlessSources.json").write_text(json.dumps((ROOT/"catalog/sources-rootless.txt").read_text().splitlines()))
     original.append(pack(stage,manager,["Magisk","postinst","prerm"]))
+    original.append(build_patch(temp))
     for arch,dest in [(ARCH,REPO),("iphoneos-arm",CLASSIC)]:
         if manager_only and dest == CLASSIC:
             continue
@@ -189,7 +223,12 @@ def build(temp, manager_only=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--manager-only", action="store_true", help="reuse previously released tweak archives")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--patch-only", action="store_true", help="publish the standalone loader compatibility package")
+    mode.add_argument("--manager-only", action="store_true", help="reuse previously released tweak archives")
     options = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="winter-glass-") as tmp:
-        build(Path(tmp), options.manager_only)
+        if options.patch_only:
+            publish_patch(Path(tmp))
+        else:
+            build(Path(tmp), options.manager_only)

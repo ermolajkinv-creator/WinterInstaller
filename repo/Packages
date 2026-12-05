@@ -4141,6 +4141,22 @@ Size: 1276
 SHA256: 3ec86d2653a8d6a938e92b8ab94d58e4b57d3bab38170cef39b0b93ae2f28644
 MD5sum: c18ff545129a7e9c27cf429baf4ead25
 
+Package: dev.winterglass.springboardpatch
+Name: SpringBoardPatch
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: System
+Depends: firmware (>= 16.0), firmware (<< 17.0)
+Description: Управляет загрузкой Winter Glass Core 1.0.0 по наличию визуальных модулей.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Pre-Depends: dpkg (>= 1.20), dash, coreutils
+Filename: pool/dev.winterglass.springboardpatch_1.0.0_iphoneos-arm64.deb
+Size: 2416
+SHA256: 4981b70e96a73c8262959e9687cf445188d3a799dfb6930082c071fa2a625ddd
+MD5sum: 063baaed53a4956fbc888175c2a3e5fe
+
 Package: dev.winterglass.switcher-caption
 Name: Switcher Caption
 Version: 1.0.0
