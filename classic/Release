@@ -1,0 +1,23 @@
+Origin: Winter Glass Classic
+Label: Winter Glass Classic
+Suite: stable
+Codename: winter-glass
+Architectures: iphoneos-arm
+Components: main
+Description: Winter Glass Sileo repository
+Date: Sat, 05 Dec 2026 17:45:21 GMT
+MD5Sum:
+ 69f166b0b036e6452a055c2445d460a2           564974 Packages
+ 4ad2050c82d3b160836cdcb63e67bcc9           145683 Packages.gz
+ f161359ca1063a99b9053def27984824           116542 Packages.bz2
+ 8b6b16aec51a3ffd85e0cb93f412457a           121632 Packages.xz
+SHA256:
+ aa4528351e11f5e81fc89347e786edd3d4270ea2bb543cda708ded9fcbeb1152           564974 Packages
+ 301059c0466aed97834f3a68fda2a7fb56cfe3389b1f4bec2c8245a5a642cb7c           145683 Packages.gz
+ a542e16866030101d22013b961c7854da6886578846f75832d4b8b3999a96864           116542 Packages.bz2
+ ea36486afcc1646196792933ab56a73779184744a13d1e96ccbe3b808b76f03a           121632 Packages.xz
+SHA512:
+ 3f6258324db42d31031334ea6243cd3f8a230252bee5d74cbc7bcc179f2dc7b92bd39823eace236d4febb4e737ea0426f88dc031a3529333fb627373c3c19f32           564974 Packages
+ 08739d03fbba311f47f9aed05b2728937a94aab0153599a63bb261696c040a0b7e417b75b0518daf9f150d763bbccdef1c83f61b3e575427be9d326c6e165733           145683 Packages.gz
+ 8f663113df578448f5211a5dcf8c515927baadad7f8a06dfca8c820e25c6d31190e5c9fafa367ba6e33af2b37d540d34adbc5d0a006b1643f40ad0cc0571ddb2           116542 Packages.bz2
+ c2015e693d505e93100de796b6eb4fc52d352719ce593bd88561a945f69edf723571c46f09ab502caf5a856ad9bd557e1e77102846de1e7e58ea07edb9077494           121632 Packages.xz

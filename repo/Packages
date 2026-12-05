@@ -1,0 +1,4412 @@
+Package: cc.igerman.nibblez
+Version: 0.1.3
+Architecture: iphoneos-arm64
+Maintainer: iGerman <igerman@igerman.cc>
+Depends: firmware (>=15.0), mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.igerman.cc/pkg/cc.igerman.nibblez.deb
+Size: 227090
+MD5sum: 1e5e96bdb1d9b8069526cbbd6dc9688f
+SHA1: 9eb3d3b2be5d4dd2b6e55d9515fb84fe937e9de7
+SHA256: 21ade5789a0ff6f6a96ba077622052a0627dbf9300acf1add5e8fa8cb3fa485a
+Section: Tweaks
+Homepage: https://github.com/iGerman00/Nibblez
+Description: Scrobbling, blocking and better controls for YouTube Music
+Author: iGerman <igerman@igerman.cc>
+Depiction: https://repo.igerman.cc/depiction/web/cc.igerman.nibblez.html
+Icon: https://repo.igerman.cc/assets/cc.igerman.nibblez/icon.png
+Moderndepiction: https://repo.igerman.cc/depiction/native/cc.igerman.nibblez.json
+Name: Nibblez
+SileoDepiction: https://repo.igerman.cc/depiction/native/cc.igerman.nibblez.json
+Tags: compatible_min::ios15.0, compatible_max::ios27.3
+
+Package: cc.igerman.taptapslumber
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: iGerman <igerman@igerman.cc>
+Depends: firmware (>=15.0)
+Filename: https://repo.igerman.cc/pkg/cc.igerman.taptapslumber.deb
+Size: 30388
+MD5sum: ae25f59b38526760b01b2ba78fedcb8d
+SHA1: 1d14c72d6e92c9a77a81178a7d4d6040925cc4a3
+SHA256: b27346a2b8e120b16a411222c6d82acfd7b3a0d8ba17f1b011c56325927ccb23
+Section: Tweaks
+Homepage: https://shuga.co/
+Description: Double-tap the lock screen, home screen, or status bar to lock your device.
+Author: iGerman <igerman@igerman.cc>
+Depiction: https://repo.igerman.cc/depiction/web/cc.igerman.taptapslumber.html
+Icon: https://repo.igerman.cc/assets/cc.igerman.taptapslumber/icon.png
+Moderndepiction: https://repo.igerman.cc/depiction/native/cc.igerman.taptapslumber.json
+Name: TapTapSlumber
+SileoDepiction: https://repo.igerman.cc/depiction/native/cc.igerman.taptapslumber.json
+Tags: compatible_min::ios15.0, compatible_max::ios15.4.1
+
+Package: cc.igerman.yahhider
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: iGerman <igerman@igerman.cc>
+Depends: firmware (>=15.0), mobilesubstrate (>= 0.9.5000), preferenceloader (>= 2.2.3)
+Filename: https://repo.igerman.cc/pkg/cc.igerman.yahhider.deb
+Size: 11304
+MD5sum: bda853700a3ded3c32cc6d8c631c4cb5
+SHA1: 0d654af81ec9244e859a05555c51886b3dd5b384
+SHA256: 368997f762895590c3037068dd6a5f8d3d441e7e16a18c4b070a96fa94bf5d52
+Section: Tweaks
+Homepage: https://shuga.co/
+Description: Hides the home bar
+Author: iGerman <igerman@igerman.cc>
+Depiction: https://repo.igerman.cc/depiction/web/cc.igerman.yahhider.html
+Icon: https://repo.igerman.cc/assets/cc.igerman.yahhider/icon.png
+Moderndepiction: https://repo.igerman.cc/depiction/native/cc.igerman.yahhider.json
+Name: YetAnotherHomeBarHider
+SileoDepiction: https://repo.igerman.cc/depiction/native/cc.igerman.yahhider.json
+Tags: compatible_min::ios15.0, compatible_max::ios15.4.1
+
+Package: com.3h6-1.imread
+Name: IMRead
+Description: Automatically marks messages as read after clearing their notifications
+Maintainer: 3h6_1 <giyasumarov@icloud.com>
+Author: 3h6_1 <giyasumarov@icloud.com>
+Section: Tweaks
+Depends: firmware (>= 15.0)
+Architecture: iphoneos-arm64
+Version: 1.2.3
+Installed-Size: 168
+Size: 6092
+MD5sum: 3cdfcff98669e4fe92f929bf3e318ebb
+SHA256: 78cfc0dba213b92e54af5e4bfe62f16fcf0b7a7bfb1c00ad3b099c5669469a33
+Filename: https://havoc.app/api/download/package/68ec1ae0a254446be9e2a67d/com.3h6-1.imread_1.2.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/imread
+SileoDepiction: https://havoc.app/package/imread/depiction.json
+Icon: https://media.havoc.app/684c9a5a016f0ab8f83c58a1
+
+Package: com.82flex.ohmyinsets
+Name: Oh My Insets
+Description: Customize columns of CC and paddings of the status bar.
+Maintainer: 82flex <82flex@gmail.com>
+Author: 82flex <82flex@gmail.com>
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Architecture: iphoneos-arm64
+Version: 1.2
+Installed-Size: 1600
+Size: 210084
+MD5sum: f7acabe18f45fae1f433203a3e780c6e
+SHA256: 3e19063bc8f9ed44e1a737331b4d67495537c2dd36c2b8d9f86bef023ddc3f40
+Filename: https://havoc.app/api/download/package/680624526feaf12f0f544b28/com.82flex.ohmyinsets_1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/ohmyinsets
+SileoDepiction: https://havoc.app/package/ohmyinsets/depiction.json
+Icon: https://media.havoc.app/680622a46feaf12f0f543f27
+
+Package: com.82flex.removewidgetbg
+Name: Remove Widget Background
+Description: Remove the background of the widgets on the home screen.
+Maintainer: 82flex <82flex@gmail.com>
+Author: 82flex <82flex@gmail.com>
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, com.opa334.altlist
+Architecture: iphoneos-arm64
+Version: 2.1.1
+Installed-Size: 404
+Size: 31010
+MD5sum: ff9a047cb3da42a6aef6d164228e4a97
+SHA256: f59108ea37bc6c13a59c8d6673ec8bf4c545c83b1c6828dff3c21a36f4de14ff
+Filename: https://havoc.app/api/download/package/6a870ab1324f05e66ad1da7f/com.82flex.removewidgetbg_2.1.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/removewidgetbg
+SileoDepiction: https://havoc.app/package/removewidgetbg/depiction.json
+Icon: https://media.havoc.app/66e1e1e9f7944810d9701bba
+
+Package: com.82flex.singlemute
+Name: Single Mute
+Description: Just a single mute icon on the status bar of iOS.
+Maintainer: 82flex <82flex@gmail.com>
+Author: 82flex <82flex@gmail.com>
+Section: Tweaks
+Depends: firmware (>= 14.0), mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.7
+Installed-Size: 388
+Size: 27604
+MD5sum: f090597f646cc89bb831f4ef46a6d0f1
+SHA256: 7b0e514d79e5e52ece7155f4e5642b3eeb3b967ef2a7e9a2df50e820eb28b31c
+Filename: https://havoc.app/api/download/package/69351f72ba8444ab7b3f76c1/com.82flex.singlemute_1.7_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/singlemute
+SileoDepiction: https://havoc.app/package/singlemute/depiction.json
+Icon: https://media.havoc.app/670040a6cadff093998f20a6
+
+Package: com.82flex.touchvis
+Name: Touch-Viz
+Description: Display your touch interactions!
+Maintainer: 82flex <82flex@gmail.com>
+Author: 82flex <82flex@gmail.com>
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Architecture: iphoneos-arm64
+Version: 4.2
+Installed-Size: 3644
+Size: 729358
+MD5sum: 4ae937680595c18a17e205aa36b2dfd3
+SHA256: d8446ae9362f912a02f653f12907049b7fa2670afe0a5c44c2e3c9194d5e7513
+Filename: https://havoc.app/api/download/package/6ade332a265f6de0ce913622/com.82flex.touchvis_4.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/touchvis
+SileoDepiction: https://havoc.app/package/touchvis/depiction.json
+Icon: https://media.havoc.app/66b862c5328ec2048b895110
+
+Package: com.ahmad.asjtube
+Name: ASJTube
+Description: Ad-free playback, background audio and downloads for YouTube
+Depiction: https://havoc.app/depiction/asjtube
+SileoDepiction: https://havoc.app/package/asjtube/depiction.json
+Icon: https://media.havoc.app/6ab85a270d4754aea953cd1c
+Author: asjrx <asjrx@icloud.com>
+Maintainer: asjrx <asjrx@icloud.com>
+Section: Tweaks
+Tag: role::enduser
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.5
+Installed-Size: 5952
+Size: 1594168
+MD5sum: 8f8a04faa2e9c1a0fe30a1e03ea51cc0
+SHA256: d99f84675a6b731821a7699b5ac180cfbb25bd53553c0dc48d35210560c6b68a
+Filename: https://havoc.app/api/download/package/6aee72f1cce2b1568fdb2cdc/ASJTube-1.5-rootless.deb
+
+Package: com.ali.aim
+Name: AIM
+Description: iOS 16 Style Time & Date Lockscreen
+Maintainer: alimaulana <dev.alimaulana@gmail.com>
+Author: alimaulana <dev.alimaulana@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0), preferenceloader, ws.hbang.common (>= 2.0), com.spark.libsparkcolourpicker
+Conflicts: com.laughingquoll.watermelon, com.laughingquoll.watermelon.beta, moe.absolucy.lucient, moe.absolucy.lucient.trial, org.coolstar.ventana-modern, xyz.royalapps.jellyfish, hi.my.name.is.ubik.kalm, love.litten.diary, com.eliofegh.tulipe, com.icraze.nexus
+Architecture: iphoneos-arm64
+Version: 1.3.1
+Installed-Size: 4968
+Size: 2303764
+MD5sum: 3f98ad81784b594fb9adac154ca8b50c
+SHA256: 52e9866775393877964fbace451d3f8dfa2908f11c1d9711f29b18cdda740d6d
+Filename: https://havoc.app/api/download/package/67b3534280cd05776a204930/com.ali.aim_1.3.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/aim
+SileoDepiction: https://havoc.app/package/aim/depiction.json
+Icon: https://media.havoc.app/639388b976cf759aa74b0815
+
+Package: com.anthopak.addtofolder-rootless
+Version: 1.4
+Architecture: iphoneos-arm64
+Maintainer: AnthoPak <anthopakdev@gmail.com>
+Depends: firmware (>=13.0), mobilesubstrate, ws.hbang.common (>= 1.14), firmware (>= 13.0)
+Filename: https://repo.anthopak.dev/pkg/com.anthopak.addtofolder-rootless.deb
+Size: 136444
+MD5sum: 58937bf95c859d98c25408f7233428d2
+SHA1: e05fc7d1985e17ea2ee5643759af45220ccb9c7a
+SHA256: d8f0b0df80ca669538e1a7462b6c66a5b6c6223257a6a0fe005a8d647ef50849
+Section: Tweaks
+Homepage: https://repo.anthopak.dev
+Description: Easily move apps to your folders
+Author: AnthoPak <anthopakdev@gmail.com>
+Depiction: https://repo.anthopak.dev/depiction/web/com.anthopak.addtofolder-rootless.php
+Icon: https://repo.anthopak.dev/assets/com.anthopak.addtofolder-rootless/icon.png
+Moderndepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.addtofolder-rootless.json
+Name: AddToFolder (Rootless)
+SileoDepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.addtofolder-rootless.json
+
+Package: com.anthopak.pancake-rootless
+Version: 2.3
+Architecture: iphoneos-arm64
+Maintainer: AnthoPak <anthopakdev@gmail.com>
+Depends: firmware (>=11.0), mobilesubstrate, ws.hbang.common (>= 1.14), com.opa334.altlist, firmware (>= 11.0)
+Filename: https://repo.anthopak.dev/pkg/com.anthopak.pancake-rootless.deb
+Size: 139378
+MD5sum: 7f4aeb3ffdc84893945a14df6b9c99e9
+SHA1: 3d5ba26615ac29d8b288997cbe9ea79248b2e456
+SHA256: 612855d062452167cce3c39c38161ab2b0339c3ecdb685d2e54a6bd4083bacdd
+Section: Tweaks
+Homepage: https://repo.anthopak.dev
+Description: Interactive dismiss gesture on the whole screen in all apps and ability to restore previous page
+Author: AnthoPak <anthopakdev@gmail.com>
+Depiction: https://repo.anthopak.dev/depiction/web/com.anthopak.pancake-rootless.php
+Icon: https://repo.anthopak.dev/assets/com.anthopak.pancake-rootless/icon.png
+Moderndepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.pancake-rootless.json
+Name: PanCake (Rootless)
+SileoDepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.pancake-rootless.json
+
+Package: com.anthopak.quickprefs-rootless
+Version: 1.3.3
+Architecture: iphoneos-arm64
+Maintainer: AnthoPak <anthopakdev@gmail.com>
+Depends: firmware (>=11.0), mobilesubstrate, ws.hbang.common (>= 1.14), firmware (>= 11.0)
+Filename: https://repo.anthopak.dev/pkg/com.anthopak.quickprefs-rootless.deb
+Size: 609604
+MD5sum: 5a1734c4e41c36e1a82c199685b3289a
+SHA1: b1a5ec01b1ee6fb4e0adc854680d797ba1f67163
+SHA256: b3ef6a79fdff9679019dff8fd5fd8ad2ffe1ea4825d9d1b3740ebbfed7bd031c
+Section: Tweaks
+Homepage: https://repo.anthopak.dev
+Description: Quickly access settings prefs from 3D Touch Menu
+Author: AnthoPak <anthopakdev@gmail.com>
+Depiction: https://repo.anthopak.dev/depiction/web/com.anthopak.quickprefs-rootless.php
+Icon: https://repo.anthopak.dev/assets/com.anthopak.quickprefs-rootless/icon.png
+Moderndepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.quickprefs-rootless.json
+Name: QuickPrefs (Rootless)
+SileoDepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.quickprefs-rootless.json
+
+Package: com.anthopak.springcuts-rootless
+Version: 1.4
+Architecture: iphoneos-arm64
+Maintainer: AnthoPak <anthopakdev@gmail.com>
+Depends: firmware (>=14.0), mobilesubstrate, firmware (>= 14.0)
+Filename: https://repo.anthopak.dev/pkg/com.anthopak.springcuts-rootless.deb
+Size: 62150
+MD5sum: 2e31038a695946765064c3de9d284a08
+SHA1: 4b2667cdcc3f5a73bca0cffdd10fa0d286a433fb
+SHA256: b0705e37c94b09868254fe1f9d2332c97fb894e02fdd311163921a2c43f8d5cf
+Section: Tweaks
+Homepage: https://repo.anthopak.dev
+Description: Run Shortcuts from SpringBoard (Support library, Activator actions, CLI command)
+Author: AnthoPak <anthopakdev@gmail.com>
+Depiction: https://repo.anthopak.dev/depiction/web/com.anthopak.springcuts-rootless.php
+Icon: https://repo.anthopak.dev/assets/com.anthopak.springcuts-rootless/icon.png
+Moderndepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.springcuts-rootless.json
+Name: SpringCuts (Rootless)
+SileoDepiction: https://repo.anthopak.dev/depiction/native/com.anthopak.springcuts-rootless.json
+
+Package: com.besiktasliseba.macstatusbaranddock
+Name: MacStatusBar&Dock
+Description: A macOS-style status bar, menus, windows and Dock for iPadOS. iPad only.
+Maintainer: besiktasliseba
+Author: besiktasliseba
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate | org.coolstar.libhooker | ellekit, com.opa334.altlist, com.opa334.choicy | com.exile90.icleanerpro
+Conflicts: com.mikiyan1978.macdock
+Architecture: iphoneos-arm64
+Version: 1.8.9.3
+Installed-Size: 20268
+Size: 3515212
+MD5sum: c5960fcb171ff2eea8b1133ccf77a30d
+SHA256: daf3676ec0421cb1ee6dbb1b6221c5550f0e7bb8e54ca9fd7fc16fddb520a5d3
+Filename: https://havoc.app/api/download/package/6b0ee1736cca267d9bc98ad7/com.besiktasliseba.macstatusbaranddock_1.8.9.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/macstatusbardoc
+SileoDepiction: https://havoc.app/package/macstatusbardoc/depiction.json
+Icon: https://media.havoc.app/6ae53fc8383ab01da921ded1
+
+Package: com.brend0n.autocalloutbar
+Version: 0.0.2.4
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 216
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.autocalloutbar_0.0.2.4_iphoneos-arm64.deb
+Size: 7538
+MD5sum: 3570189c126d414cfeaccbe19f4eb4c0
+SHA1: 52ad1805b6affab611034bfeab1fcaabaa61cd59
+SHA256: 6cbefadcb908858700455a4f348bc8a7d87024e8adea3beac484996e586eff97
+Section: Tweaks
+Description: Show editing menu automatically when starting editing
+Author: Brend0n <brendonjkding@126.com>
+Name: AutoCalloutBar
+
+Package: com.brend0n.batteryhealthenabler
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 152
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.batteryhealthenabler_0.0.1_iphoneos-arm64.deb
+Size: 4852
+MD5sum: a713f9f1e9cee0c74915266cab6dd37a
+SHA1: 2c3f3bb8554bbfe63ea85fc51ad2f0444adec117
+SHA256: 6d1df2113cdca965c2223a050218dcfa9c8aaf6bf8603d8081e0a1d51c469336
+Section: Tweaks
+Description: Enable Battery Health section in Settings on iPad/iPod.
+Author: Brend0n <brendonjkding@126.com>
+Depiction: http://brendonjkding.github.io/depictions/web/?p=com.brend0n.batteryhealthenabler
+Name: BatteryHealthEnabler(iPad/iPod)
+SileoDepiction: http://brendonjkding.github.io/depictions/web/com.brend0n.batteryhealthenabler/depiction.json
+
+Package: com.brend0n.nokeyboardsettings
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 216
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.nokeyboardsettings_0.0.1_iphoneos-arm64.deb
+Size: 5948
+MD5sum: 3078192a9f381c294ee6ff8540d2df4c
+SHA1: b5fc79277ac9f8256ed46d7b009d8d516819f134
+SHA256: 4fc0e8a2b5984bf2d2f74488cf06c39ed43e0351be00cd6cb84012e7f69c79df
+Section: Tweaks
+Description: Remove Keyboard Settings and Hand Bias Switch.
+Author: Brend0n <brendonjkding@126.com>
+Name: NoKeyboardSettings
+
+Package: com.brend0n.noslidetochangevolumeandbrightness
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 216
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.noslidetochangevolumeandbrightness_0.0.3_iphoneos-arm64.deb
+Size: 4364
+MD5sum: a91c6078682ac48a93d5cf07780e53eb
+SHA1: 21340b5e724913d0bd239a16b5beba1b6ebc8d36
+SHA256: 08b1a51fed786c6c19ea95a6271be1008a2069f8e954fa3a366967030b6eef70
+Section: Tweaks
+Description: Prevent apps from changing volume/brightness
+Author: Brend0n <brendonjkding@126.com>
+Name: NoSlideToChangeVolumeAndBrightness
+
+Package: com.brend0n.photosnoforyou
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 216
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.photosnoforyou_0.0.3_iphoneos-arm64.deb
+Size: 8272
+MD5sum: 50ea6cd00b6a492cd0a5a678c223084f
+SHA1: f92d60d75d8daca970803541b94334199ef7a3a4
+SHA256: 37320693f2cd467917a9bf1040e1a95bba2019097fd3a669a91c040d15dd4a00
+Section: Tweaks
+Description: remove 'for you' tab in photos.app and its widget in SpringBoard
+ remove 'for you' tab in photos.app and its widget in SpringBoard
+ 0.0.3: Support iPadOS 14. Support non-english device.
+Author: Brend0n <brendonjkding@126.com>
+Name: PhotosNoForYou
+
+Package: com.brend0n.properccbackgroundipad
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 152
+Depends: mobilesubstrate
+Filename: https://brendonjkding.github.io/debs/com.brend0n.properccbackgroundipad_0.0.3_iphoneos-arm64.deb
+Size: 7774
+MD5sum: 1c8985bc589f81473765b3e4e4a7b149
+SHA1: 4b022fe2b2f099d2dc04dee172a66b54611b1f93
+SHA256: dd02208d6743e3be7ec935616d3b83f2e25dd7703c43437cdd960f86c419b5c5
+Section: Tweaks
+Description: Make Control Center not to blur the whole screen.
+Author: Brend0n <brendonjkding@126.com>
+Depiction: https://brendonjkding.github.io/depictions/web/?p=com.brend0n.properccbackgroundipad
+Name: ProperCCBackground(iPad)
+SileoDepiction: http://brendonjkding.github.io/depictions/web/com.brend0n.properccbackgroundipad/depiction.json
+
+Package: com.brend0n.qqmusicdesktoplyrics
+Version: 0.3.9~b1
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 2748
+Depends: mobilesubstrate, com.rpetrich.rocketbootstrap (>= 1.0.2) | firmware (>= 15.0), preferenceloader
+Filename: https://brendonjkding.github.io/debs/com.brend0n.qqmusicdesktoplyrics_0.3.9~b1_iphoneos-arm64.deb
+Size: 623118
+MD5sum: 2f24f6686724e72aadbddfd57d90f24e
+SHA1: 9a5ccc4b829aa8ba3719884b105b4568f2c87876
+SHA256: 260accedf22741a9d5011c3f0fbfc49d399e43062b23ae387e576ded846953c2
+Section: Tweaks
+Description: Show lyrics anywhere
+Author: Brend0n <brendonjkding@126.com>
+Depiction: http://brendonjkding.github.io/depictions/web/?p=com.brend0n.qqmusicdesktoplyrics
+Name: DesktopLyrics
+SileoDepiction: http://brendonjkding.github.io/depictions/web/com.brend0n.qqmusicdesktoplyrics/depiction.json
+
+Package: com.brend0n.screenshotcolor
+Version: 0.0.3
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 328
+Depends: mobilesubstrate, preferenceloader
+Filename: https://brendonjkding.github.io/debs/com.brend0n.screenshotcolor_0.0.3_iphoneos-arm64.deb
+Size: 20080
+MD5sum: 36ed9e4fef38057ec47a24534cd0c304
+SHA1: c5b4dc7fb101b074cf9963a1b583ec57311f2bcb
+SHA256: 42869b5c835cc32f9a34e1af90b34c053e763b4e244f282b6fa056224872bfae
+Section: Tweaks
+Description: change screenshot flash color
+Author: Brend0n <brendonjkding@126.com>
+Name: ScreenShotColor
+
+Package: com.brend0n.unityfpsindicator
+Version: 0.0.4.1
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 712
+Depends: mobilesubstrate, com.opa334.altlist
+Filename: https://brendonjkding.github.io/debs/com.brend0n.unityfpsindicator_0.0.4.1_iphoneos-arm64.deb
+Size: 147884
+MD5sum: 76bf6bd0fb4794c7f9789fa24463a5cb
+SHA1: dd0dd4c485024e59d3cb0adb93031879e735587f
+SHA256: 023b41d8f6c6f0169d445555320ab9b402785c0d5422c7d77396084900c332f1
+Section: Tweaks
+Description: real-time fps indicator for games
+Author: Brend0n <brendonjkding@126.com>
+Depiction: http://brendonjkding.github.io/depictions/web/?p=com.brend0n.unityfpsindicator
+Name: FPSIndicator
+SileoDepiction: http://brendonjkding.github.io/depictions/web/com.brend0n.unityfpsindicator/depiction.json
+
+Package: com.brend0n.volumemixer
+Version: 0.0.7~beta3
+Architecture: iphoneos-arm64
+Maintainer: Brend0n <brendonjkding@126.com>
+Installed-Size: 1016
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist
+Filename: https://brendonjkding.github.io/debs/com.brend0n.volumemixer_0.0.7~beta3_iphoneos-arm64.deb
+Size: 174682
+MD5sum: 8ae90fe221106fed9db16cb9c35e0faf
+SHA1: a12d12d1e6f6755cdb587d3e13ff674446ff5b7e
+SHA256: aa00c79c06d0ea638b4d5a6a0617603afd622d7930d00e566dc94c46fb45c858
+Section: Tweaks
+Description: Volume control for individual app
+Author: Brend0n <brendonjkding@126.com>
+Depiction: http://brendonjkding.github.io/depictions/web/?p=com.brend0n.volumemixer
+Icon: file:///Library/PreferenceBundles/volumemixer.bundle/icon@2x.png
+Name: VolumeMixer
+SileoDepiction: http://brendonjkding.github.io/depictions/web/com.brend0n.volumemixer/depiction.json
+
+Package: com.chloe.physpringboard
+Name: Physpringboard
+Description: Shake SpringBoard icons loose with configurable physics on rootless Dopamine.
+Maintainer: WeWaffles
+Author: WeWaffles
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
+Replaces: com.chloe.gravitation17
+Conflicts: com.chloe.gravitation17
+Provides: com.chloe.gravitation17
+Icon: https://media.havoc.app/6a828106fd9eaa811553d44b
+Architecture: iphoneos-arm64
+Version: 1.9.23
+Installed-Size: 584
+Size: 84280
+MD5sum: 837ccadb61b0b4691e8ee8aa48ae4630
+SHA256: 19564eaf85f8191a4cc754fe99a9ac1be7aeee72b7ea26601e12e3b60cd52375
+Filename: https://havoc.app/api/download/package/6a8b4bf0730995ac531fdc06/com.chloe.physpringboard_1.9.23_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/physpringboard
+SileoDepiction: https://havoc.app/package/physpringboard/depiction.json
+
+Package: com.chr1s.atlas
+Name: Atlas
+Description: Minimalistic video player replacement
+Maintainer: chris <chris@chr1s.dev>
+Author: chris <chris@chr1s.dev>
+Icon: https://media.havoc.app/620c1d3988124c0a2af3f825
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.0.4
+Installed-Size: 236
+Size: 23882
+MD5sum: bc554fcde5f2572ee4c983706ada78b3
+SHA256: 6ac4166646d9a900b58c5ee3febd016fd7b1191602502026d13cd97f7bc67c0c
+Filename: https://havoc.app/api/download/package/63f95f2b5ad00d776de02ad2/com.chr1s.atlas_1.0.4_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/atlas
+SileoDepiction: https://havoc.app/package/atlas/depiction.json
+
+Package: com.christopher.atlaslite
+Name: Atlas Lite
+Description: Adds double-tap to skip gestures to stock video player
+Maintainer: chris <chris@chr1s.dev>
+Author: chris <chris@chr1s.dev>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Installed-Size: 204
+Size: 17054
+MD5sum: 465aab3190ea585b9cd4504950f60bdb
+SHA256: 515b1133be3f2870d7829782fdbd3dc7de0f581ce024f3c32f916226f6c0f0cc
+Filename: https://havoc.app/api/download/package/66069537cd2fc23c5a3b674a/com.christopher.atlaslite_1.0.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/atlaslite
+SileoDepiction: https://havoc.app/package/atlaslite/depiction.json
+Icon: https://media.havoc.app/66073f1dcd2fc23c5a62bcf0
+
+Package: com.christopher.everest
+Name: Everest
+Description: App icon animations
+Maintainer: chris <chris@chr1s.dev>
+Author: chris <chris@chr1s.dev>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), ws.hbang.common (>= 2.0)
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 17276
+Size: 234234
+MD5sum: 868503e6e9d2aab0355ca8d657fbf497
+SHA256: 38bb3b7eceac1a9eded704a93c8667f904b75da292ff8c661e3eef5e761e13d4
+Filename: https://havoc.app/api/download/package/6495d9c73fbdcb849ea5ed35/com.christopher.everest_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/everest
+SileoDepiction: https://havoc.app/package/everest/depiction.json
+Icon: https://media.havoc.app/642b56289fda5c6310b11898
+
+Package: com.crossfade.music
+Version: 0.4.0-2
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 392
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: https://jond-ie.github.io/repo/debs/com.crossfade.music_0.4.0-2_iphoneos-arm64.deb
+Size: 24616
+MD5sum: 797c0e4e9404e8298d3c918f39990da0
+SHA1: cdadd25b4101765355e2b5185462f8e754b27417
+SHA256: 501384bf8f89032bb6a7a59296b3496485accb8ac587ec1b9b05cfeb1205a7b4
+Section: Tweaks
+Description: True crossfade between local library songs in the Music app.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.crossfade.music.html
+Name: Crossfade
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.crossfade.music.json
+
+Package: com.dcproducts.colorbar15
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: DTCalabro
+Installed-Size: 1952
+Depends: mobilesubstrate (>= 0.9.5000), ws.hbang.alderis (>= 1.2.1), preferenceloader (>= 2.2.6)
+Filename: https://dtcalabro.github.io/repo/debs/com.dcproducts.colorbar15_1.1.0_iphoneos-arm64.deb
+Size: 475202
+MD5sum: b7547abdafcb5afe8ecaadd8ba683286
+SHA1: d6111a577f6da62f00846601bbb7ae225fbd5a40
+SHA256: 98331405023346304dc472bd10bcb64b8a6fbb8feb1d09b9600fccef2876e404
+Section: Tweaks
+Description: ColorBar15 allows you to personally style your status bar with colors and more.
+Author: DTCalabro
+Depiction: https://dtcalabro.github.io/repo/depictions/?p=com.dcproducts.colorbar15
+Icon: https://dtcalabro.github.io/repo/depictions/com.dcproducts.colorbar15/icon.png
+Name: ColorBar15
+SileoDepiction: https://dtcalabro.github.io/repo/depictions/com.dcproducts.colorbar15/depiction.json
+
+Package: com.dcproducts.pagedotsbegone
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: Derek Calabro
+Installed-Size: 1032
+Depends: mobilesubstrate (>= 0.9.5000), ws.hbang.alderis (>= 1.2)
+Filename: https://dtcalabro.github.io/repo/debs/com.dcproducts.pagedotsbegone_1.2.0_iphoneos-arm64.deb
+Size: 205858
+MD5sum: cba2daf54f8b7b05633aea31163f752c
+SHA1: 9dc8e146bfa7a46b69d2578e203097a8316f9d33
+SHA256: 71586fa8d2b5daee98c569a50d9adb22dd1051d0ea5c350b4483b93d24f590c7
+Section: Tweaks
+Description: PageDotsBeGone allows you to not only hide your page dots but also customize the way they look.
+Author: Derek Calabro
+Depiction: https://dtcalabro.github.io/repo/depictions/?p=com.dcproducts.pagedotsbegone
+Icon: https://dtcalabro.github.io/repo/depictions/com.dcproducts.pagedotsbegone/icon.png
+Name: PageDotsBeGone
+SileoDepiction: https://dtcalabro.github.io/repo/depictions/com.dcproducts.pagedotsbegone/depiction.json
+
+Package: com.dvntm.showmytouches
+Name: ShowMyTouches
+Description: Displays your touch interactions!
+Maintainer: dayanch96 <dayanch1996@gmail.com>
+Author: dayanch96 <dayanch1996@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Icon: https://media.havoc.app/66a34283066c63e2b4b5e838
+SileoDepiction: https://havoc.app/package/showmytouches/depiction.json
+Architecture: iphoneos-arm64
+Version: 2.0
+Installed-Size: 588
+Size: 88740
+MD5sum: 3296ba7084f1e74335c1b95d1e0e446d
+SHA256: b7d8dc52269c60a857984ee44c031f3b7bdadfd744ec3d4b0633d58b1dc61610
+Filename: https://havoc.app/api/download/package/6ae09f8fcc515c37e3564c0c/com.dvntm.showmytouches_2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/showmytouches
+
+Package: com.dvntm.ytmsponsorblock
+Name: Sponsorblock for YouTube Music
+Description: SponsorBlock for YouTube Music
+Maintainer: dayanch96 <dayanch1996@gmail.com>
+Author: dayanch96 <dayanch1996@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 12.0)
+Icon: https://media.havoc.app/65f5bc549820441eb9a59d79
+Architecture: iphoneos-arm64
+Version: 0.0.1
+Installed-Size: 164
+Size: 37662
+MD5sum: 84da495506b6ec1569fb1985ff237e64
+SHA256: fc5faf0d4056439ad6fb199bdd0302adc86c9c0ee14c7f21f6da83780996c5ca
+Filename: https://havoc.app/api/download/package/65f5bbd5789235236accdf09/com.dvntm.ytmsponsorblock_0.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/sponsorblockfor
+SileoDepiction: https://havoc.app/package/sponsorblockfor/depiction.json
+
+Icon: file:///Library/Application Support/OnlineNotify/Resources.bundle/OnlineNotify.png
+Name: OnlineNotify
+SHA1: 491da155ad50f53d0eb9ed851f24895f81be8f6c
+Size: 182526
+Author: Fouad Raheb <support@fouadraheb.com>
+MD5sum: e000c7e64c98e30b3921a8e9ec013b9b
+SHA256: c51ae46de1333cb637ffda9c1c55e4ada04fb804b9364254b068a7f30464ef3c
+Depends: firmware (>= 12.0), mobilesubstrate (>= 0.9.5000), com.f0u4d.watusitools (>= 2.7.2)
+Package: com.f0u4d.onlinenotify
+Section: Tweaks
+Version: 3.5.5
+Filename: https://fouadraheb.com/dl/storage/deb/1794673431351-4rhcw/com.f0u4d.onlinenotify_3.5.5_iphoneos-arm64.deb
+Conflicts: xyz.cypwn.watusicrack, xyz.cypwn.watusitools, xyz.cypwn.regram, xyz.cypwn.regramcrack
+Depiction: https://fouadraheb.com/apt/package/com.f0u4d.onlinenotify
+Maintainer: Fouad Raheb <support@fouadraheb.com>
+Description: Track your friends on WhatsApp Messenger!
+Architecture: iphoneos-arm64
+Installed-Size: 668
+SileoDepiction: https://fouadraheb.com/apt/sileo/com.f0u4d.onlinenotify
+
+Icon: file:///Library/PreferenceBundles/AppDataPrefs.bundle/AppData@3x.png
+Name: AppData
+SHA1: 25735371c67cafb135e363cffef9ffa4aa4c8230
+Size: 113436
+Author: Fouad Raheb <support@fouadraheb.com>
+MD5sum: 81e70e7262e5cdc3347cb5997c3f3d5b
+SHA256: 1a1d348ad7eb11c966767a316b7a271715d1b6762d87622b17742694461b13c1
+Depends: firmware (>= 11.0), mobilesubstrate, preferenceloader
+Package: com.fouadraheb.appdata
+Section: Tweaks
+Version: 1.4.0
+Filename: https://fouadraheb.com/dl/storage/deb/1762179707099-q1pov/com.fouadraheb.appdata_1.4.0_iphoneos-arm64.deb
+Conflicts: 
+Depiction: https://fouadraheb.com/apt/package/com.fouadraheb.appdata
+Maintainer: Fouad Raheb <support@fouadraheb.com>
+Description: View & Manage Applications Data from your Home Screen
+Architecture: iphoneos-arm64
+Installed-Size: 792
+SileoDepiction: https://fouadraheb.com/apt/sileo/com.fouadraheb.appdata
+
+Package: com.foxfort.aperturize
+Name: Aperturize
+Depends: mobilesubstrate, preferenceloader, com.foxfort.foxforttools (>= 1.4.0)
+Description: Adjustable bokeh for portrait mode
+Maintainer: foxfortmobile <foxfortmobile@gmail.com>
+Author: foxfortmobile <foxfortmobile@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/61f8d7d428560770cfb2192f
+Architecture: iphoneos-arm64
+Version: 2.4.0
+Installed-Size: 960
+Size: 250960
+MD5sum: dcc9dc0e4ba8aaba132a10e91a5b7481
+SHA256: 7cd0e4e6575ea3635bf003999affd49e0537176b40cf68160b6f3ce0f66d881c
+Filename: https://havoc.app/api/download/package/6444d3bdd8e3587b6bf7c5ba/com.foxfort.aperturize_2.4.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/aperturize
+SileoDepiction: https://havoc.app/package/aperturize/depiction.json
+
+Package: com.foxfort.deluminator
+Name: Deluminator
+Depends: mobilesubstrate, com.opa334.altlist, preferenceloader, com.foxfort.foxforttools (>= 1.4.12), firmware (>= 13.1)
+Description: Dark mode for the web
+Maintainer: foxfortmobile <foxfortmobile@gmail.com>
+Author: foxfortmobile <foxfortmobile@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/61f8d70d28560770cfb1f955
+Architecture: iphoneos-arm64
+Version: 4.2.4
+Installed-Size: 1536
+Size: 382634
+MD5sum: 0499512e78152dd6bd7410686d02f3b2
+SHA256: e2ff486ebeca9b3410089f2d88bfa324f8e70aab4c0798598502eb6af27875cb
+Filename: https://havoc.app/api/download/package/668f69d83d295378a1a43817/com.foxfort.deluminator_4.2.4_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/deluminator
+SileoDepiction: https://havoc.app/package/deluminator/depiction.json
+
+Package: com.foxfort.exiwall
+Name: Exiwall
+Description: Depth effect for lockscreen wallpaper
+Maintainer: foxfortmobile <foxfortmobile@gmail.com>
+Author: foxfortmobile <foxfortmobile@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, com.foxfort.foxforttools (>= 1.4.16), firmware (>= 14.0)
+Conflicts: com.p2kdev.vartaman, com.julioverne.autowall, com.spark.freshwall, com.shinvou.wallmart, com.yourepo.cydiageek.lsvibrantclockdate, ru.rj.exiwallhack
+Icon: https://media.havoc.app/630649c786c023adace9cb10
+Architecture: iphoneos-arm64
+Version: 2.1.7
+Installed-Size: 25584
+Size: 23078298
+MD5sum: 0b2f0e678c472e610999ce004eb6c5f2
+SHA256: cff5931ccf0df062a9cf3672320626b15c479b415ab76c173ff1de1a83dd825d
+Filename: https://havoc.app/api/download/package/68c8f2a5a25de63e9b1836bb/com.foxfort.exiwall_2.1.7_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/exiwall
+SileoDepiction: https://havoc.app/package/exiwall/depiction.json
+
+Package: com.foxfort.picarize
+Name: Picarize
+Description: Remove background from image
+Maintainer: foxfortmobile <foxfortmobile@gmail.com>
+Author: foxfortmobile <foxfortmobile@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0), preferenceloader, com.foxfort.foxforttools (>= 1.4.14)
+Conflicts: com.x1a0.ena
+Icon: https://media.havoc.app/64735de125e031a1e042f112
+Architecture: iphoneos-arm64
+Version: 1.0.9
+Installed-Size: 18468
+Size: 15864016
+MD5sum: 8cfa0b62264ed21538e8aa134e8643ca
+SHA256: 4899de9c2ae9e58980aa27284ea98b943d27d02269b27670dd70439e9e009e54
+Filename: https://havoc.app/api/download/package/6741ff45d392b516cd0e552a/com.foxfort.picarize_1.0.9_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/picarize
+SileoDepiction: https://havoc.app/package/picarize/depiction.json
+
+Package: com.foxfort.portraitxi
+Name: PortraitXI
+Depends: mobilesubstrate, preferenceloader, com.foxfort.foxforttools (>= 1.4.8)
+Description: Single camera portrait mode
+Maintainer: foxfortmobile <foxfortmobile@gmail.com>
+Author: foxfortmobile <foxfortmobile@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/61f8d91128560770cfb2a4d3
+Architecture: iphoneos-arm64
+Version: 4.3.3
+Installed-Size: 14004
+Size: 12220034
+MD5sum: 711221e6503e94244a6fdfd786788fd7
+SHA256: 246c261b4096df239b36ee589bd623887cc50cf146b676d115b19ce90124fb3c
+Filename: https://havoc.app/api/download/package/656ad55f2103ae387b7e2e73/com.foxfort.portraitxi_4.3.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/portraitxi
+SileoDepiction: https://havoc.app/package/portraitxi/depiction.json
+
+Package: com.gilshahar7.exacttime
+Name: ExactTime
+Depends: mobilesubstrate
+Conflicts: com.gilshahar7.exacttimemail, com.gilshahar7.exacttimephone, com.gilshahar7.exacttimemessages
+Description: Shows the exact time of notifications, messages, calls and emails.
+Maintainer: gilshahar7 <gilshahardex99@gmail.com>
+Author: gilshahar7 <gilshahardex99@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 2.0.2
+Installed-Size: 1024
+Size: 57250
+MD5sum: e220048d8bc674213c3248adc20e8ea6
+SHA256: 80ca71b41f0be4a95a4c74cd641cff597d8a18714611a286a8f6e5989000e5ea
+Filename: https://havoc.app/api/download/package/65d08a9a69317c396162be92/com.gilshahar7.exacttime_2.0.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/exacttime
+SileoDepiction: https://havoc.app/package/exacttime/depiction.json
+Icon: https://media.havoc.app/620c66827669e842d27d8119
+
+Package: com.gilshahar7.volumepercent
+Name: VolumePercent
+Description: Displays the volume percentage on the stock volume HUD.
+Maintainer: gilshahar7 <gilshahardex99@gmail.com>
+Author: gilshahar7 <gilshahardex99@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.0.2
+Installed-Size: 404
+Size: 28148
+MD5sum: 9892664d155430d5eb80ae08bb58c17d
+SHA256: 0bb4d0ba9ff1e66b0de5343c47ee0a43e062a48e62cc9f620c17c7321b9deb80
+Filename: https://havoc.app/api/download/package/65ece7dfc9032416b507059a/com.gilshahar7.volumepercent_1.0.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/volumepercent
+SileoDepiction: https://havoc.app/package/volumepercent/depiction.json
+Icon: https://media.havoc.app/65eda7f3657405b8a362fbc8
+
+Package: com.greg0109.raiselight
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 168
+Pre-Depends: firmware (>= 12.0)
+Depends: mobilesubstrate
+Filename: https://cydia.ichitaso.com/debs/com.greg0109.raiselight_1.1_iphoneos-arm64.deb
+Size: 3360
+MD5sum: 1bde4e80de8110d7cf49495c26a4ecfa
+SHA1: 1bec5dfe705e5d473e06a8cb5c5055fe28f23784
+SHA256: 0fa8c6dff35544b7c9c61e562092fe1aba97ebc1a80893cbd86b91da4be36150
+Section: Tweaks
+Description: DIsables the Raise To Wake feature of the flashlight is on. It also disables the Tap To Wake feature on iPhone X and above.
+Author: ichitaso, Greg0109
+Depiction: https://cydia.ichitaso.com/depiction/raiselight.html
+Name: RaiseLight
+SileoDepiction: https://cydia.ichitaso.com/depiction/raiselight.json
+
+Package: com.hoangdus.speedster
+Name: Speedster
+Description: Faster iOS animation.
+Maintainer: hoangdus
+Author: hoangdus
+Section: Tweaks
+Depends: firmware (>=13.0), preferenceloader, mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 2.1.2
+Installed-Size: 384
+Size: 42430
+MD5sum: b143cfaaa545b459de45f319077d3fa2
+SHA256: 2d0d4064e9db7ea01061c6c5d165c5ad2390f311982a6dd9c6e53839e724fcd9
+Filename: https://havoc.app/api/download/package/698560276424d27e7aea436c/com.hoangdus.speedster_2.1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/speedster
+SileoDepiction: https://havoc.app/package/speedster/depiction.json
+Icon: https://media.havoc.app/6583409e35af234a092b895f
+
+Package: com.ichitaso.bottomcontrolx
+Version: 1.0.2
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 396
+Depends: firmware (>= 11.0), mobilesubstrate, preferenceloader
+Conflicts: com.xcxiao.bottomcontrolx
+Replaces: com.xcxiao.bottomcontrolx
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.bottomcontrolx_1.0.2_iphoneos-arm64.deb
+Size: 39118
+MD5sum: 7aa6996f865f442507268512fa3bdb5d
+SHA1: fb27f27420d17926e1dae1e364bf12dea35ffc3f
+SHA256: 6d8a6f6d80de4b52fbe24e6db2867bcc8c0dbf01e7f1bc0c985e036cc85e70f0
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: Easier access to your Control Center etc on iPhone X series
+Author: ichitaso/XCXiao
+Depiction: https://cydia.ichitaso.com/depiction/bottomcontrolx.html
+Dev: ichitaso/XCXiao
+Icon: https://raw.githubusercontent.com/ichitaso/file/refs/heads/main/images/BottomControlX/Icon%403x.png
+Name: BottomControlX
+SileoDepiction: https://cydia.ichitaso.com/depiction/bottomcontrolx.json
+
+Package: com.ichitaso.fiveicondock13
+Version: 0.0.6
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 168
+Pre-Depends: firmware (>= 13.0)
+Depends: mobilesubstrate, com.ichitaso.iconorder
+Conflicts: gsc.ipad, com.ichitaso.iconsp13, me.nepeta.docky, me.nepeta.2dock, com.synnyg.floatydock, com.p2kdev.floatingdock13, com.p2kdev.fivedock13, com.p2kdev.floatingdockplus13, com.imkpatil.floatingdockplus, com.imkpatil.floatingdock, com.dgh0st.floatingdock, com.cabralcole.dockalpha, me.gmoran.fiveicondockxi, info.rpdev.betterfiveicondock, com.noisyflake.cleardock12, com.yourepo.cydiageek.shydock, com.noisyflake.moderndock, com.julioverne.cirdock11, com.daniel63194.colormydock
+Replaces: com.ichitaso.fiveicondock13
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.fiveicondock13_0.0.6_iphoneos-arm64.deb
+Size: 7048
+MD5sum: 7abf120c74a0ffaf065a78fe434dd331
+SHA1: a1a180e7e2d344e09867428ab10938413d7e358a
+SHA256: e0c6fdb40c78a1edb6b3776f72d7e94f8fd00c93c5eecf26343ea7e5cc9e4a0b
+Section: Tweaks
+Homepage: https://ichitaso.com/
+Description: Five Icons on your Dock for iOS 13 to 26
+Tag: purpose::extension
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/fivedock13.html
+Dev: ichitaso
+Name: FiveIconDock (13-26)
+SileoDepiction: https://cydia.ichitaso.com/depiction/fivedock13.json
+
+Package: com.ichitaso.hidekbsettings
+Version: 1.0.6
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 428
+Pre-Depends: firmware (>= 11.0)
+Depends: mobilesubstrate, preferenceloader
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.hidekbsettings_1.0.6_iphoneos-arm64.deb
+Size: 40926
+MD5sum: 586e3600795295a9a235847e11045b27
+SHA1: 3abcf8b521685d19cb9719c52077d12dda336b5a
+SHA256: df12801d49670fd548f001a10bca416441af6bcb203833566dc2d203fcfef0db
+Section: Tweaks
+Homepage: https://ichitaso.com/
+Description: Hide "Keyboard Settings" from the globe button switcher
+Tag: purpose::extension, compatible_min::ios11.0, compatible_max::ios16.3.1
+Author: ichitaso <willfeeltips+hks@gmail.com>
+Depiction: https://cydia.ichitaso.com/depiction/hidekbsettings.html
+Dev: ichitaso
+Icon: https://raw.githubusercontent.com/ichitaso/HideKBSettings/master/Preferences/Resources/icon%403x.png
+Name: HideKBSettings (iOS 11 to 16)
+SileoDepiction: https://cydia.ichitaso.com/depiction/hidekbsettings.json
+
+Package: com.ichitaso.hideserialnumber
+Version: 0.0.4
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 472
+Depends: firmware (>= 12.2), mobilesubstrate, preferenceloader
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.hideserialnumber_0.0.4_iphoneos-arm64.deb
+Size: 56610
+MD5sum: 987f438f496909b2b12ef54856fe755a
+SHA1: 8ca9eb6d729dd107718151cf92cf2b43dcd1e725
+SHA256: fe64cf70d9800e57ecc68a2bf9cc59482de0ef65af33d9883a2668c6abf5a5e6
+Section: Tweaks
+Homepage: https://cydia.ichitaso.com/depiction/hidesn.html
+Description: Hide Serial Number in Settings About page.
+Tag: purpose::extension, compatible_min::ios12.2, compatible_max::ios17.1.2
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/hidesn.html
+Dev: ichitaso
+Icon: https://i.imgur.com/uFWkBXD.png
+Name: HideSerialNumber
+SileoDepiction: https://cydia.ichitaso.com/depiction/hidesn.json
+
+Author: ichitaso <willfeeltips@gmail.com>
+Maintainer: ichitaso <willfeeltips@gmail.com>
+Name: IconOrder
+Package: com.ichitaso.iconorder
+Pre-Depends: firmware (>= 12.0)
+Depends: mobilesubstrate, preferenceloader
+Provides: me.nepeta.iconstate, com.chpwn.iconsupport, com.muirey03.iconsupportfix, com.ryannair05.gridiculousfix, com.ichitaso.iconanus
+Conflicts: me.nepeta.iconstate, com.chpwn.iconsupport, com.muirey03.iconsupportfix, com.ryannair05.gridiculousfix, com.ichitaso.iconanus
+Replaces: me.nepeta.iconstate, com.chpwn.iconsupport, com.muirey03.iconsupportfix, com.ryannair05.gridiculousfix, com.ichitaso.iconanus
+Section: Tweaks
+Description: Preserve custom icon layouts by Springboard Crash or reboots etc
+Depiction: https://havoc.app/depiction/iconorder
+SileoDepiction: https://havoc.app/package/iconorder/depiction.json
+Homepage: https://ichitaso.com/
+Dev: ichitaso
+Tag: purpose::extension, compatible_min::ios12.0, compatible_max::ios26.2
+Icon: https://media.havoc.app/6ad380604ed1977c0adfe8c1
+Architecture: iphoneos-arm64
+Version: 1.0.5
+Installed-Size: 452
+Size: 52332
+MD5sum: e20e1c00f5ac1e9cd0abbe045d877904
+SHA256: b19728ac38572411ff507685052df77199909f17d3795af059c2412ce15b13ea
+Filename: https://havoc.app/api/download/package/6ad380a84ed1977c0adfebac/com.ichitaso.iconorder_1.0.5_iphoneos-arm64.deb
+
+Package: com.ichitaso.notificationtest
+Version: 0.0.2
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 412
+Depends: mobilesubstrate, preferenceloader
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.notificationtest_0.0.2_iphoneos-arm64.deb
+Size: 31850
+MD5sum: 800617bff228890d354106b09ae4ca87
+SHA1: a446842e21a59841a5ab82c62de648b20cca7ba9
+SHA256: 243f496e81a3a9d0ffe05086d72adcc0bc682cba71899eaf7b6f8aefe1f08b44
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: Test the Notification Center & Pull to clear All Notifications. Tested on iOS 13 to 26.
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/notificationtest.html
+Icon: https://raw.githubusercontent.com/ichitaso/file/refs/heads/main/images/NotificationTest/Icon-60%403x.png
+Name: NotificationTest
+SileoDepiction: https://cydia.ichitaso.com/depiction/notificationtest.json
+
+Package: com.ichitaso.noupdatemark9
+Version: 0.1-3
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.noupdatemark9_0.1-3_iphoneos-arm64.deb
+Size: 2608
+MD5sum: 017d9b3023863858440c575f1238baa2
+SHA1: ffd3a64292066057a90452a7552fd1dd0d2a86ce
+SHA256: 763243a0959560d8b937d3144a84d668fba86866976e2c1cfd9327ffb3863565
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: No more annoying install/update Mark
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/noupdatemark9.html
+Dev: ichitaso
+Name: NoUpdateMark (iOS9 to 16)
+SileoDepiction: https://cydia.ichitaso.com/depiction/noupdatemark9.json
+
+Package: com.ichitaso.opa334
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 172
+Pre-Depends: firmware (>= 14.0)
+Depends: mobilesubstrate
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.opa334_1.0.1_iphoneos-arm64.deb
+Size: 10990
+MD5sum: bfb554ce93433a4d7b3d50f269f8862d
+SHA1: 6eb662170fc752fa99bb4ebed97c2864fe0313b2
+SHA256: 6f3e82f30fc6be0bebfe3d5316a82033e0e2e2c7d3ba64c69ac01f7c25de8467
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: SpringBoard tweaks / always thanks Opa334
+Tag: purpose::extension, compatible::ios14, compatible::ios15, compatible::ios16, compatible::ios17
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/opa334.html
+Dev: ichitaso
+Icon: https://pbs.twimg.com/profile_images/1798706447758553088/zhkyGQas_400x400.jpg
+Name: opa334
+SileoDepiction: https://cydia.ichitaso.com/depiction/opa334.json
+
+Package: com.ichitaso.primalfolder2
+Version: 0.1.2
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 500
+Depends: firmware (>= 13.0), mobilesubstrate, preferenceloader
+Conflicts: com.ichitaso.primalfolder, me.qusic.taptapfolder, com.lizynz.folder6plus, info.rpdev.betterfourbyyfourfolders
+Replaces: com.ichitaso.primalfolder2
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.primalfolder2_0.1.2_iphoneos-arm64.deb
+Size: 50850
+MD5sum: 2b25b3826891c97620e5b17c4adf89a3
+SHA1: 9e3224b46d9fca00dc4734a6cdd7aec2dd7e035c
+SHA256: 3a7dd2cc863b7a0dab12885ffb2fe4bc77548ad26993e9cf111b45fd95e0a9c7
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: Display to folder as icon and launch action for Folders
+Tag: purpose::extension, compatible_min::ios13, compatible_max::ios16
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/primalfolder2.html
+Dev: ichitaso
+Icon: https://i.imgur.com/5CHqb7M.png
+Name: PrimalFolder 2
+SileoDepiction: https://cydia.ichitaso.com/depiction/primalfolder2.json
+
+Package: com.ichitaso.quickcc2
+Version: 2.0.1
+Architecture: iphoneos-arm64
+Maintainer: ichitaso <willfeeltips+qc2@gmail.com>
+Installed-Size: 648
+Pre-Depends: firmware (>= 15.0)
+Depends: mobilesubstrate, preferenceloader
+Conflicts: com.ichitaso.quickcc, com.jakeashacks.realcc, com.ps.cconandoff
+Replaces: com.ichitaso.quickcc, com.jakeashacks.realcc, com.ps.cconandoff
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.quickcc2_2.0.1_iphoneos-arm64.deb
+Size: 81558
+MD5sum: c01cabad28dc5fc217e0bf77775d67d7
+SHA1: 50bab042e258d80f26bd25c76233cb9bc7bf92de
+SHA256: 5c00bbcf8c0804ad9b369ebbe807582594edee1906fa9181356c4fe41c07e961
+Section: Tweaks
+Homepage: https://ichitaso.com
+Description: Long-press Wi-Fi / Bluetooth in Control Center to pick and connect without expanding the module
+Tag: purpose::extension, compatible_min::ios15.0, compatible_max::ios26
+Author: ichitaso <willfeeltips+qc2@gmail.com>
+Depiction: https://cydia.ichitaso.com/depiction/quickcc2.html
+Dev: ichitaso
+Icon: https://cydia.ichitaso.com/icons/QuickCC2.png
+Name: QuickCC2
+SileoDepiction: https://cydia.ichitaso.com/depiction/quickcc2.json
+
+Package: com.ichitaso.showvolume
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: ichitaso
+Installed-Size: 168
+Depends: firmware (>= 16.0), mobilesubstrate
+Conflicts: com.p2kdev.nowplayingvolumecontrol, apt.cydiakk.nowplayingvolumecontrol-rootless
+Replaces: com.p2kdev.nowplayingvolumecontrol, apt.cydiakk.nowplayingvolumecontrol-rootless
+Filename: https://cydia.ichitaso.com/debs/com.ichitaso.showvolume_1.0.0_iphoneos-arm64.deb
+Size: 2670
+MD5sum: aea61c21aa41ea43757690aedb2795d3
+SHA1: 7a7ca11abe8cd03f1e68bd3ff5bd8079e1507c46
+SHA256: 24e4734a6fe0fab1c54c63784e187545e38a911a401ad1eb4fe50c95ef5274a3
+Section: Tweaks
+Description: Always show volume control on the media controls, only work iOS 16
+Author: ichitaso
+Depiction: https://cydia.ichitaso.com/depiction/showvolume.html
+Name: ShowVolumeControl
+SileoDepiction: https://cydia.ichitaso.com/depiction/showvolume.json
+
+Package: com.icraze.alarmsearch
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.alarmsearch_1.1_iphoneos-arm64.deb
+Size: 11802
+MD5sum: ef71d0ac50e0a414b330081306d2982e
+SHA1: 1bf7b39c17675c0f675345ee571dad8617997bd6
+SHA256: 85d38f9a16902198481522b491cc9efca485f8ee2d0fa5750a6be70acd563187
+Section: Tweaks
+Description: Adds a search bar to the Clock app alarm list
+Author: iCraze
+Name: AlarmSearch
+
+Package: com.icraze.batteryalert
+Version: 1.2.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 280
+Depends: mobilesubstrate (>= 0.9.5000), com.cokepokes.libnotifications
+Filename: https://repo.icrazeios.com/debs/com.icraze.batteryalert_1.2.1_iphoneos-arm64.deb
+Size: 8932
+MD5sum: 8b2b734d94c201332cff77e94d2a3665
+SHA1: 460bfb317f22d73645c8e7fa5cfbe9ce41964886
+SHA256: 9733d14ad19515eefcabe0ae2b5a052c90235bc975cee6dceda8f4886dbad552
+Section: Tweaks
+Description: Show a notice when the device is disconnected from power.
+Author: iCraze
+Name: BatteryAlert
+
+Package: com.icraze.bettersettingsfix
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 136
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.bettersettingsfix_1.0.1_iphoneos-arm64.deb
+Size: 3834
+MD5sum: 9626fd00702e607e35d7cd92199415cc
+SHA1: 5e11f7b36ac8b6168c763b5c5d645e75634fb07c
+SHA256: bf092c99b8f6ebf88810b2c3efcc2c18a26eaeb84770e64c8800029699ac7bd9
+Section: Tweaks
+Description: Fix BetterSettings Header Bug On iOS 13.
+Author: iCraze
+Name: BetterSettings Fix
+
+Package: com.icraze.bigboard
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.bigboard_1.0_iphoneos-arm64.deb
+Size: 2818
+MD5sum: c0a28f47a37f44c7e6ee690e800f9a0e
+SHA1: a52af89a77f84360bfc5f3e121b351be01d66fba
+SHA256: 423e9eed8b2b4273710c6e0f3ea65d4297fd5fabb56dddb5219cdb31e9122a31
+Section: Tweaks
+Description: iPhone X keyboard on all devices
+Author: iCraze
+Name: BigBoard
+
+Package: com.icraze.customsnooze
+Name: CustomSnooze
+Description: Customise the alarm snooze duration from the default 9 minutes
+Maintainer: iCraze <icrazeios@protonmail.com>
+Author: iCraze <icrazeios@protonmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.0
+Installed-Size: 360
+Size: 18956
+MD5sum: 3b9a984c625f05ea4fb642d0ea866716
+SHA256: a693a92f5e1ae48dca9e67c98aa45423e90484b47d400b66e695049d23784f56
+Filename: https://havoc.app/api/download/package/6a87c4e36e53e251f4e11a0e/com.icraze.customsnooze_1.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/customsnooze
+SileoDepiction: https://havoc.app/package/customsnooze/depiction.json
+Icon: https://media.havoc.app/6a87c72c6e53e251f4e13003
+
+Package: com.icraze.darkpods
+Version: 2.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.darkpods_2.1_iphoneos-arm64.deb
+Size: 2940
+MD5sum: ae37e061ac8138c9fb2224bb4bcd0f99
+SHA1: 17504e4680ed7e124f222dc8c601cdaf4867cb92
+SHA256: 8c82069153ef164ac09ddf9ca78bdccbf1fc48ac385247f74801888e3db1126c
+Section: Tweaks
+Description: Backport the iOS 17 AirPods popup to iOS 14-16
+Author: iCraze
+Name: DarkPods
+
+Package: com.icraze.easynotifications
+Version: 3.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.easynotifications_3.0_iphoneos-arm64.deb
+Size: 2686
+MD5sum: 441c8e7f8b9d9373b268d458baddbfa9
+SHA1: 7f113588b2608c0b95957c7f637899e5d20e6bee
+SHA256: 4e57e6e6ca3aeb52c0570d7f1aa4ac3f3d4edd3a30bb51f48ad6cf6b1d1a84b0
+Section: Tweaks
+Description: Dismiss notifications with just one swipe
+Author: iCraze
+Name: EasyNotifications
+
+Package: com.icraze.gestures15
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.gestures15_1.0_iphoneos-arm64.deb
+Size: 4892
+MD5sum: 5390f590878243dd239004e7b1d4d31a
+SHA1: 5246f9d68065817fa1959deaf44d6d0d7ddf31ae
+SHA256: d309ca1bbcf7fef14a2912f74c81a866913221286636d6884ba35d9ce0a9df13
+Section: Tweaks
+Description: iPhone X gestures and iPad status bar for all devices
+Author: iCraze
+Name: Gestures15
+
+Package: com.icraze.hidequickactions
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.hidequickactions_1.0_iphoneos-arm64.deb
+Size: 2738
+MD5sum: 0c6d096ea1ccd15f343bdc8b381452fe
+SHA1: 628873559c28b4d0fb77794b13fbf63dffb93f8f
+SHA256: d2d5ab080064744b8353f49a7c25da02a1c1e44944c4eb7113be8d1f314d03c4
+Section: Tweaks
+Description: Hide the Quick Actions on the iOS lock screen
+Author: iCraze
+Name: HideQuickActions
+
+Package: com.icraze.keepmyjb
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 152
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.keepmyjb_1.1_iphoneos-arm64.deb
+Size: 4092
+MD5sum: 95fc7432f041bb6a02c386a4467d75b8
+SHA1: 2b5e780b8a7e56f91d22d3099b737a19969b2181
+SHA256: 9d0ab51a12db39f37baa00c66923544645df179cfbf97683bd03248450347a50
+Section: Tweaks
+Description: Remove the "Software Update" and "Erase All Content And Settings" tabs in the Settings app
+Author: iCraze
+Name: KeepMyJB
+
+Package: com.icraze.nohomebar16
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.nohomebar16_1.0_iphoneos-arm64.deb
+Size: 2636
+MD5sum: 581a19c4624a35c1c1e1ba33a392da7b
+SHA1: ecbced67a7ab6cceef472b2daaa11da6b1e791b7
+SHA256: 7dae8edb672c36608a025faab7a5553b3b8e08d8fea8c1e19fd6e578373e1955
+Section: Tweaks
+Description: Remove the home bar on iOS 15/16
+Author: iCraze
+Name: NoHomeBar16
+
+Package: com.icraze.noiconflyin13
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 136
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.noiconflyin13_1.0_iphoneos-arm64.deb
+Size: 2816
+MD5sum: 15bc4aedae58bb2885ff17889ce0badf
+SHA1: 4fb07596ea37d777e3d2acdb24090112c35ed9a4
+SHA256: 61297956835b9df8019bbf22b90f930fe1cc10b254a9d0e36e863e3df81ec1e0
+Section: Tweaks
+Description: Disable The Icom Fly-In On iOS 13.
+Author: iCraze
+Name: NoIconFlyIn13
+
+Package: com.icraze.nosearchpill
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.nosearchpill_1.0_iphoneos-arm64.deb
+Size: 2828
+MD5sum: e9d00ddc819c3936734b113e575e277d
+SHA1: 90667c37edc68f901bac376edf082373117dd2b3
+SHA256: ecd1e023a82c125c38bc5b597049b57c055ba54207c44ad3699c5c52a581bbb1
+Section: Tweaks
+Description: Remove search pill from home screen on iOS 16
+Author: iCraze
+Name: NoSearchPill
+
+Package: com.icraze.nostatusls
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.nostatusls_1.0_iphoneos-arm64.deb
+Size: 4020
+MD5sum: 40d1c478eac086a1136ef8a36fe33b4c
+SHA1: 90a5263dc9c6d58ca5a19b2abd00c8326adf8e0f
+SHA256: 2cd6bc0086447bbd2514c641da2ece2d95f7374610413b5ed8014757930a79fb
+Section: Tweaks
+Description: Hide the status bar on the lock screen
+Author: iCraze
+Name: NoStatusLS
+
+Package: com.icraze.noticlearer
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 280
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.noticlearer_1.0.1_iphoneos-arm64.deb
+Size: 8660
+MD5sum: 2b4997176f1ce1c77ec6acc170c404ac
+SHA1: 39a82628f46c5d5e98f09588c5507a0e3729e189
+SHA256: d8a6ad002fdb2bc767a0672bff371c39282764c810741f1312a391a776aac5d2
+Section: Tweaks
+Description: Automatically Clear Notifications After A Custom Amount Of Time.
+Author: iCraze
+Name: NotiClearer
+
+Package: com.icraze.noticopy15
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.noticopy15_1.1_iphoneos-arm64.deb
+Size: 5734
+MD5sum: c2caf8a4e1e3269c7cb5d84d70bee64f
+SHA1: e177e4f8fa646004163ca1656a09fa2b26386ed7
+SHA256: 3a285368cf8466800114d9d6f1ef25859039b7e961ad3cf5ad2263bbdc26a4d3
+Section: Tweaks
+Description: Tap a notification with two fingers to copy its text. Hold with two fingers to copy its title.
+Author: iCraze
+Name: NotiCopy15
+
+Package: com.icraze.notitapdelay
+Version: 1.2
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 136
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.notitapdelay_1.2_iphoneos-arm64.deb
+Size: 4054
+MD5sum: fc5b31bd6c5e669eb415e4ad2ab6e831
+SHA1: f673757570264b7f22da574924f2dbc96825776f
+SHA256: c05817f5cbf2d19a13c1700fc3e003d809ff2d9d7b38619649e06b6486008c78
+Section: Tweaks
+Description: Disable tapping notification banners for the first 0.5 seconds of it appearing. This helps avoid accidental clicks.
+Author: iCraze
+Name: NotiTapDelay
+
+Package: com.icraze.nowplayingindicator
+Version: 2.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.nowplayingindicator_2.1_iphoneos-arm64.deb
+Size: 4260
+MD5sum: bb16ec9be8a1550af9db4f4a41d75fb9
+SHA1: 37ecaa8eff0fd6f2e0289ec80b4594e9ff02ae92
+SHA256: e7113373e2b88f6eddcf5c71e8ecb54d47f8f5da1fa4da90fcf9af52e9d34148
+Section: Tweaks
+Description: Show an icon in the status bar whilst playing music
+Author: iCraze
+Name: NowPlayingIndicator
+
+Package: com.icraze.purplednd
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.purplednd_1.0_iphoneos-arm64.deb
+Size: 4288
+MD5sum: 683e36714f932f08feecabf13eb58796
+SHA1: 98e33c27d84cd77abd26420ff51d649ff2088e4d
+SHA256: 681a671e091976f7d64cef8001024cc5ccc382f75681ebd8f1673eaa53eafafd
+Section: Tweaks
+Description: Turn the status bar DND icon purple
+Author: iCraze
+Name: PurpleDND
+
+Package: com.icraze.screentimebegone
+Version: 2.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 136
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.screentimebegone_2.0_iphoneos-arm64.deb
+Size: 3964
+MD5sum: 55ee2c0805f31ae78827334694c5d0dd
+SHA1: 985a02a8d37e42cecde419f5464ced903c7ff1a1
+SHA256: 876e8d0b0eb856b9a88cc119d12f5888dc4bd66871cd9c7ccdbc6b2761db29dc
+Section: Tweaks
+Description: An awesome MobileSubstrate tweak!
+Author: iCraze
+Name: ScreenTimeBeGone
+
+Package: com.icraze.silentkeypods
+Version: 2.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.silentkeypods_2.0_iphoneos-arm64.deb
+Size: 3728
+MD5sum: fa98ad4237fa486e9e035f17183db9e3
+SHA1: e356bd0b8d78c35b9db71a45e5f995f89a00a859
+SHA256: 51fbbeb7853c399d47a079af4dc9edee0e767415c508d462da34360839262a35
+Section: Tweaks
+Description: Mute keyboard sounds when AirPods are connected (possibly other Bluetooth headphones too).
+Author: iCraze
+Name: SilentKeyPods
+
+Package: com.icraze.smallboard
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 152
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.smallboard_1.1_iphoneos-arm64.deb
+Size: 3486
+MD5sum: debd3a123f6cba38eb22b3eddb410465
+SHA1: 22cc1f72b691ec8840e86f0859c7cb5a738411a1
+SHA256: fec3897bf507d722ff2ec636266fb9dd11d7973241d54518bf9b34a83c1b887f
+Section: Tweaks
+Description: Shrink the keyboard gap on notched devices
+Author: iCraze
+Name: SmallBoard
+
+Package: com.icraze.startpage
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.startpage_1.0.1_iphoneos-arm64.deb
+Size: 5124
+MD5sum: df0138bfd0cb0168ea7756822a54dee8
+SHA1: 87fcc8da45d2de14558bc790aefa68cac9b7c0d9
+SHA256: 5fbc62da2fac14e03543a39aef627c986b198473855755132940a3787484fafa
+Section: Tweaks
+Description: Switch iOS's default search engine to Startpage.com | Must have Google selected in Safari settings for this tweak to work.
+Author: iCraze
+Name: Safari Startpage
+
+Package: com.icraze.swipeselection
+Version: 2.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 156
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.swipeselection_2.0_iphoneos-arm64.deb
+Size: 14200
+MD5sum: 590ba52bacebd881e2f2fa69ab1a2f26
+SHA1: a489496646bd67f2a9a6eee2fbef5ce4c97a6bf2
+SHA256: a27263299acee94a506b4447f789dee652a0e03fe2e76f686ece619910354e57
+Section: Tweaks
+Description: Swipe along the keyboard to move the cursor and select text.
+Author: Kyle Howells
+Name: SwipeSelection
+
+Package: com.icraze.tempdrop
+Name: TempDrop
+Description: Automatically switch away from "everyone" AirDrop visibility after a set amount of time
+Maintainer: iCraze <icrazeios@protonmail.com>
+Author: iCraze <icrazeios@protonmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
+Architecture: iphoneos-arm64
+Version: 1.1
+Installed-Size: 364
+Size: 25206
+MD5sum: 1cf50d1abeacf52b9cf1e6329a95dcc0
+SHA256: ccf54c9e284b5751e1760a4f2700f3eb2af8a62bf64e6542a982746332aa7d8c
+Filename: https://havoc.app/api/download/package/6512efb052e7bf8c9d109100/com.icraze.tempdrop_1.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/tempdrop
+SileoDepiction: https://havoc.app/package/tempdrop/depiction.json
+Icon: https://media.havoc.app/65122423cb0dabb3818f3ae7
+
+Package: com.icraze.translucent3dmenus
+Version: 2.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.translucent3dmenus_2.0_iphoneos-arm64.deb
+Size: 4268
+MD5sum: d8c3536c6ab8fd100542f19912c107e2
+SHA1: a9e60af368aeef3e491347372ae7c2b3f96c2316
+SHA256: 295e7f78dd42746324fd657f2a424c3fc50475b58c47f858ba642522411a24ef
+Section: Tweaks
+Description: Make the 3D-Touch menus translucent
+Author: iCraze
+Name: Translucent3DMenus
+
+Package: com.icraze.transparentshortcuts
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 136
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.transparentshortcuts_1.0_iphoneos-arm64.deb
+Size: 3880
+MD5sum: 78dc5a88e0a9a2d868ee217c97bc18f2
+SHA1: 3be08ba083cebd875fb91970030b46b7d8f806f7
+SHA256: 092c97e5b610f15a67a288b1bbfd64bafec8e0c3ce38ac6f6a656e263c5495a9
+Section: Tweaks
+Description: Make the shortcuts widget have a transparent background
+Author: iCraze
+Name: TransparentShortcuts
+
+Package: com.icraze.volpause
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.volpause_1.0_iphoneos-arm64.deb
+Size: 3340
+MD5sum: ee141db7823a3fe157a6cf276c5da695
+SHA1: f522a1321fa73f9bb3ee7980082b6d92f7c4a602
+SHA256: 5d47a1e33e1117f9ab14fcc3dc7e866c8227db73348fb72b957d13dec595b482
+Section: Tweaks
+Description: Press both volume buttons to pause/play music
+Author: iCraze
+Name: VolPause
+
+Package: com.icraze.volskip
+Version: 0.1-beta
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 348
+Depends: mobilesubstrate (>= 0.9.5000)
+Conflicts: com.icraze.volpause
+Filename: https://repo.icrazeios.com/debs/com.icraze.volskip_0.1-beta_iphoneos-arm64.deb
+Size: 11996
+MD5sum: 8be73d7c1d392a4510ea8acef0ae0d52
+SHA1: 1977af54ab73297eac4dcb6ddf78cafde340fa84
+SHA256: 3fc53c351760806810a6d5fd90c3a85f6922f85d09ac3e051ba04368d4c9e60d
+Section: Tweaks
+Description: Press both volume buttons, then volume up/down to skip tracks. Optionally, you can repeatedly press the button to continue skipping. (Beta - please report any bugs!)
+Author: iCraze
+Name: VolSkip
+
+Package: com.icraze.whatsthedate
+Version: 1.1.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 344
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.whatsthedate_1.1.1_iphoneos-arm64.deb
+Size: 10404
+MD5sum: f5ec414c1bb0e36e9e9055c324ffce68
+SHA1: df92d49379f9f8f18d967aecb16bf8fed266c56d
+SHA256: 47c8bc81eab1de7f06cba38a62f169c41cc158b0f9f82c58a268a69bca804c35
+Section: Tweaks
+Description: Automatically dismiss the "timer status" on the lockscreen after a few seconds.
+Author: iCraze
+Name: WhatsTheDate
+
+Package: com.icraze.wristreboot
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://repo.icrazeios.com/debs/com.icraze.wristreboot_1.0_iphoneos-arm64.deb
+Size: 4726
+MD5sum: 69e9a12400316a5d3e6217f99318d908
+SHA1: f703bc60605e42667f19c559a087d7a8e8f178ab
+SHA256: 613ee9eb0701259cc2a3100cf8b4a53978a88ee2cbf0e8cdf44e8539518d6303
+Section: Tweaks
+Description: Trigger a userspace reboot when using the Apple Watch "Ping iPhone" button
+Author: iCraze
+Name: WristReboot
+
+Package: com.icraze.yteta
+Version: 1.4.1
+Architecture: iphoneos-arm64
+Maintainer: iCraze
+Installed-Size: 264
+Depends: mobilesubstrate
+Filename: https://repo.icrazeios.com/debs/com.icraze.yteta_1.4.1_iphoneos-arm64.deb
+Size: 8454
+MD5sum: 6eecb40c25cab5740755b05a69be52fd
+SHA1: 3ce7ac8c761632629739acb30b860f8b52b8abf2
+SHA256: f3679dcb99b438cced6323cc0fccbd54afb58c3da691a6200721fc03476dcd50
+Section: Tweaks
+Description: Display the time when a YouTube video will end
+Author: iCraze
+Name: YTETA
+
+Package: com.johndie.anywhere
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 204
+Depends: mobilesubstrate, firmware (>= 15.0), firmware (<< 18.0)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.anywhere_1.0.0_iphoneos-arm64.deb
+Size: 17444
+MD5sum: 84c593e4a0ef71cc5e0dda13b92b024c
+SHA1: b1daffa5b7d685469512fd4f709ac9b6bd643fe5
+SHA256: 5accef4e812d1f639a9d3734daefed5975018abc4ac7f6fbc70cfb6080ae6a5e
+Section: Tweaks
+Description: Place apps and widgets anywhere on the Home Screen, with empty spaces in between, like iOS 18. For iOS 15 to 17. Nothing to set up: install it and drag.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.anywhere.html
+Name: Anywhere
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.anywhere.json
+
+Package: com.johndie.begonecia
+Version: 1.2.1
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 744
+Depends: mobilesubstrate, com.opa334.ccsupport, ws.hbang.common, preferenceloader, com.opa334.altlist
+Conflicts: me.nepeta.begonecia
+Replaces: me.nepeta.begonecia
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.begonecia_1.2.1_iphoneos-arm64.deb
+Size: 51424
+MD5sum: 33362dd021884c7e8a2a1062f01192a8
+SHA1: 8068a3478be37807d7ae7951c263d36bcbb35971
+SHA256: ef40f25ed1bc49bb2d77863624c78c5aee839e7ca2eb06445aeefe300f4a1fdf
+Section: Tweaks
+Description: CC toggle to disable microphone, camera and GPS system-wide. Rootless and RootHide port (iOS 15-27, arm64 and arm64e). Total silence: mic audio is zeroed in the audio server and Siri, location delegates are nulled, camera inputs are dropped.
+Author: Nepeta <ominousness@protonmail.com>
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.begonecia.html
+Name: BegoneCIA
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.begonecia.json
+
+Package: com.johndie.bounceit-rootless
+Version: 1.0.4-1~jd2
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 168
+Depends: mobilesubstrate, firmware (>= 15.0)
+Conflicts: com.jakeashacks.bounceit
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.bounceit-rootless_1.0.4-1~jd2_iphoneos-arm64.deb
+Size: 6068
+MD5sum: 75ecb5925ec24fc584aa8eeee2a17307
+SHA1: e7cefee8d65cafca90e71a4cfa5f1c23dae8778f
+SHA256: c6a5c5245e4c9bb399ca668ff30333d35adc964c98632926f5e3ad62ed24e753
+Section: Tweaks
+Description: Bouncy spring animations across SpringBoard. Rootless and RootHide port of Jake James's Bounce It! (iOS 11-13), rebuilt for iOS 15-27.
+Author: Jake James (port: Jond-ie)
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.bounceit-rootless.html
+Name: Bounce It! (Rootless)
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.bounceit-rootless.json
+
+Package: com.johndie.catapult
+Version: 0.1.0~beta3
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Recommends: com.makr.materialyou
+Conflicts: com.makr.trebuchet.springboard, com.johndie.trebuchet
+Replaces: com.makr.trebuchet.springboard, com.johndie.trebuchet
+Provides: com.makr.trebuchet.springboard
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.catapult_0.1.0~beta3_iphoneos-arm64.deb
+Size: 1551412
+MD5sum: 1feda38dd7bff447108f1a229e0828a3
+SHA1: 96b4ae345877881d70e565bf5ddcc72ebed61fec
+SHA256: 51f6ae23995a67773abc260212210ae672b01a58bc22b09e2ae792e278b7e4f0
+Section: Tweaks
+Description: Make your iPhone's Home Screen work like Android's. Swaps it for Trebuchet from LineageOS: an app drawer with search, one-page folders, widgets, icon shapes, themes and your own font. Everything else stays iOS. Built on MakrSas's Trebuchet port.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.catapult.html
+Icon: https://jond-ie.github.io/repo/assets/catapult.png
+Name: Catapult
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.catapult.json
+
+Package: com.johndie.ccsupport18
+Version: 1.3.13-3~ios18fix2
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 664
+Depends: mobilesubstrate, firmware (>= 18.0)
+Conflicts: com.opa334.ccsupport, com.ioscreatix.silo
+Replaces: com.opa334.ccsupport, com.ioscreatix.silo
+Provides: com.opa334.ccsupport (= 1.3.13-3), com.ioscreatix.silo
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.ccsupport18_1.3.13-3~ios18fix2_iphoneos-arm64.deb
+Size: 62340
+MD5sum: 554a2377a02a8d18c4303f6e887dfddf
+SHA1: 768d67fa2dc19077cb07a43b623d9112e568e8df
+SHA256: 0fc626cb47a580423803ff1b0dceea7a91cdd9b34a9c2dcd55f22ba0067444f7
+Section: Tweaks
+Description: iOS 18 to 27. opa334's CCSupport with one fix: Control Center modules from tweaks stay after safe mode and reboots. Replaces CCSupport. By opa334; fix by Jond-ie (submitted upstream).
+Author: opa334
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.ccsupport18.html
+Name: CCSupport (iOS 18 fix)
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.ccsupport18.json
+
+Package: com.johndie.density
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 424
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist, firmware (>= 15.0)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.density_1.0.0_iphoneos-arm64.deb
+Size: 28160
+MD5sum: e4420a2dbf24c01c28e345f2f2b52494
+SHA1: ab356883a42384c93526cd40d7454b661b65bbc6
+SHA256: c89be26a247dd0622f161d99e11e857bfc5ddcd4c916804516ed14051d435d29
+Section: Tweaks
+Description: More on screen in the apps you pick, like Android's display density, while the status bar and keyboard stay stock.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.density.html
+Name: Density
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.density.json
+
+Package: com.johndie.eqelinker
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 20
+Depends: firmware (>= 15.0), com.johndie.triggr (>= 1.0.4), com.r333d.eqe
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.eqelinker_1.1.0_iphoneos-arm64.deb
+Size: 4032
+MD5sum: e0b127119540d40aef49feca5ed9f1ee
+SHA1: a87a71a4c9440b9687c99f6c41f8bfceed810902
+SHA256: ed30e8fb82e90ee0cd48af32d0c276358494fd14a77ffc617a7ba4422fa7e0ed
+Section: Tweaks
+Description: Control EQE from Triggr: load your saved EQE presets and turn the compressor or crossfeed on, off or toggle them, e.g. a preset and the compressor when your AirPods connect. Adds "EQE Presets" and "EQE Effects" categories to Triggr's actions.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.eqelinker.html
+Name: EQELinker
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.eqelinker.json
+
+Package: com.johndie.frostboard
+Version: 0.0.1~beta5
+Architecture: iphoneos-arm64
+Maintainer: John d_ie
+Installed-Size: 564
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Provides: com.spark.snowboard (= 1.5.99), com.anemonetheming.anemone (= 3.0.99), com.anemonetheming.anemone3 (= 3.0.99), com.saurik.winterboard (= 0.9.99), winterboard (= 0.9.99), com.artikus.neonboard (= 1.0.99), net.dodtweaks.ithemer (= 1.0.99)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.frostboard_0.0.1~beta5_iphoneos-arm64.deb
+Size: 74052
+MD5sum: 6da79a5c28d8c2b94dfb13d21458f130
+SHA1: a43114dd961ea80491fcb7bf2ef9c675f724fee2
+SHA256: edf192a711e074734f381e75cdec3ca7db6296e21a15043fd18b0bd02a885c8f
+Section: Tweaks
+Description: Icon theming for iOS 15 and later (iOS 26 untested). Uses SnowBoard, Anemone and WinterBoard icon themes and installs them without those theme managers. Themes app icons everywhere iOS draws them (Home Screen, Dock, folders, App Library, Spotlight, Settings, the switcher, open / close), plus CarPlay and themed Clock and Calendar. Round every icon with Icon Shape: Circle. Pick any icon from any installed theme for any app, and set which theme wins.
+Author: John d_ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.frostboard.html
+Name: FrostBoard
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.frostboard.json
+
+Package: com.johndie.liteface
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 168
+Depends: ellekit, firmware (>= 18.0), firmware (<< 28.0)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.liteface_1.0.1_iphoneos-arm64.deb
+Size: 3220
+MD5sum: 396ddc196d4c0daf3f13a5a2433b4bd2
+SHA1: 01ce85f9b97c25fdea234391e0973d99f58b4bd0
+SHA256: 70faf5084c222806989dd551e56397289298fb62847a2194feaaf26b26cbb437
+Section: Tweaks
+Description: Every Face ID prompt uses iOS 18's small Face ID animation at the top of the screen (the one hidden apps use) instead of the box in the middle. iOS 18 to 27, Face ID iPhones. No settings.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.liteface.html
+Name: LiteFace
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.liteface.json
+
+Package: com.johndie.mirage
+Version: 1.0.0~beta2
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 392
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0), firmware (<< 18.0)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.mirage_1.0.0~beta2_iphoneos-arm64.deb
+Size: 11788
+MD5sum: 08118ee3ad3271b23fa1dfe4eff71742
+SHA1: 8b92909ad66c8f6a455a0ea8f8bdf1fe1f8bb718
+SHA256: a47019783c220cf2bdbc2871cc5e00e56bb6d4ba17a0d903dd05e5cc8b7c45d4
+Section: Tweaks
+Description: A status bar that looks like it has service: one or two lines with your own carrier names, labels, network type and live signal bars. Display only; it doesn't give the phone service.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.mirage.html
+Name: Mirage
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.mirage.json
+
+Package: com.johndie.podified
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: Jond-ie
+Installed-Size: 356
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.podified_1.0.1_iphoneos-arm64.deb
+Size: 12612
+MD5sum: 80be0634fbc2c55f0178ccf4b99c2a7b
+SHA1: 1e5bd95d81f06a928b6df20531b9cea6f439a6ed
+SHA256: 6ef79e111177934c7b5a51401023fa24defd63cf1584f0a085203dea6ed9ee84
+Section: Tweaks
+Description: Makes a SIM-less iPhone present itself as an iPod: iPod naming in Settings, no Cellular, a clean "iPod" status bar, and an optional hidden Phone app. Cosmetic only; emergency calling is untouched.
+Author: Jond-ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.podified.html
+Name: Podified
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.podified.json
+
+Package: com.johndie.pulloverpro-rootless
+Version: 3.0.1
+Architecture: iphoneos-arm64
+Maintainer: Jond_ie
+Installed-Size: 508
+Depends: mobilesubstrate, com.opa334.altlist, firmware (>= 15.0), firmware (<< 28.0)
+Recommends: preferenceloader
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.pulloverpro-rootless_3.0.1_iphoneos-arm64.deb
+Size: 70528
+MD5sum: ad92dfd1b2542d28ae78b4aceacb13a3
+SHA1: 79283bf1cc6287d15fce7021b30447bcd8905dbf
+SHA256: 65c5cffbb07fdbde599c8d11b4ab95301702de0bdd92b1da35fd8c7a2d4d5895
+Section: Tweaks
+Description: Pull over any app, anywhere, from a small handle at the edge of the screen. Original tweak by c1d3r (GPL-3.0), updated for iOS 15-27.
+Author: c1d3r (port: Jond_ie)
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.pulloverpro-rootless.html
+Name: PullOver Pro
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.pulloverpro-rootless.json
+
+Package: com.johndie.xedgeprotect
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Jond_ie
+Installed-Size: 948
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist, firmware (>= 15.0)
+Conflicts: com.smokin1337.xedgeprotect
+Replaces: com.smokin1337.xedgeprotect
+Filename: https://jond-ie.github.io/repo/debs/com.johndie.xedgeprotect_1.0.0_iphoneos-arm64.deb
+Size: 58554
+MD5sum: 89739dac9a71e3d48d90cc4ba9d5b2cd
+SHA1: 79dcb05b8d96a34525200e631fa3113bb32b20ab
+SHA256: ee0e9ab0af450704918af83e2998ed207b42577d534206b163b2b02ea477171e
+Section: Tweaks
+Description: Stops accidental Home Bar swipes: the first swipe up only shows the Home Bar, the second goes home. A port of XEdgeProtect by smokin1337 for iOS 15 to 27, Rootless and RootHide.
+Author: smokin1337 (port: Jond_ie)
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.xedgeprotect.html
+Name: XEdgeProtect
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.xedgeprotect.json
+
+Package: com.joshua.volumeflex
+Name: VolumeFLEX
+Description: The world dosen't need another FLEX loader but people with fat fingers do.
+Maintainer: joshuawhe <joshuawhe@proton.me>
+Author: joshuawhe <joshuawhe@proton.me>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), libvolumeflex
+Architecture: iphoneos-arm64
+Version: 0.0.6
+Installed-Size: 400
+Size: 30102
+MD5sum: 0711756fa3171ae3450a992b4136bd8a
+SHA256: 47184947bc5300aaa5fa552ea2a0570f6d61cdabfc783744d4195e799a93e7b4
+Filename: https://havoc.app/api/download/package/66313cfb9751e45db5b57093/com.joshua.volumeflex_0.0.6_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/volumeflex
+SileoDepiction: https://havoc.app/package/volumeflex/depiction.json
+Icon: https://media.havoc.app/6631f90e9751e45db5d90ed1
+
+Package: com.joshuaseltzer.carplayhidelabels
+Name: CarPlayHideLabels
+Depends: mobilesubstrate, firmware (>=7.0), firmware (<<16.0)
+Description: Tweak to hide the icon labels from within CarPlay. Supports iOS 7 - iOS 15.
+Maintainer: joshuaseltzer <joshua.seltzer90@gmail.com>
+Author: joshuaseltzer <joshua.seltzer90@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 168
+Size: 3124
+MD5sum: d1d5b5db0b36f371311569aea778c234
+SHA256: 68fd7b3bf21efecdaf9ab5663146d1a8db4f2e994546feacef91171b11267b99
+Filename: https://havoc.app/api/download/package/649b8ae0cebb1d5a8622e61c/com.joshuaseltzer.carplayhidelabels_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/cphidelabels
+SileoDepiction: https://havoc.app/package/cphidelabels/depiction.json
+Icon: https://media.havoc.app/649cd2cc64926ef952e74c60
+
+Package: com.joshuaseltzer.ytholdforspeed
+Name: YTHoldForSpeed
+Description: Tap and hold on the YouTube video player to toggle a selected playback speed. Preferences for the tweak are configured within the YouTube app.
+Maintainer: joshuaseltzer <joshua.seltzer90@gmail.com>
+Author: joshuaseltzer <joshua.seltzer90@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.3.0
+Installed-Size: 248
+Size: 21050
+MD5sum: ab576a0ec85c0b154f134c207860eab1
+SHA256: 238e94a9335fc82640bce9109f75fed9fe89ffc8421af944626187f4dd78d02d
+Filename: https://havoc.app/api/download/package/6aea847d3eb1295a8af1ecea/com.joshuaseltzer.ytholdforspeed_1.3.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/ytholdforspeed
+SileoDepiction: https://havoc.app/package/ytholdforspeed/depiction.json
+Icon: https://media.havoc.app/647873f213660c326434db2b
+
+Package: com.kainograze.ipresence
+Name: iPresence
+Version: 2.1.4
+Architecture: iphoneos-arm64
+Description: Music presence for Discord on rootless iOS 15.1-26.0.1 Includes the settings app, background daemon and SpringBoard media helper.
+Maintainer: 3h6_1 <giyasumarov@icloud.com>
+Author: 3h6_1 <giyasumarov@icloud.com>
+Section: Tweaks
+Depends: firmware (>= 15.1), firmware (<< 26.0.2), mobilesubstrate, uikittools, launchctl
+Homepage: https://github.com/3h6-1/iPresence
+Installed-Size: 8668
+Size: 3568684
+MD5sum: d583e8df92e355c94b6c548d84835ce7
+SHA256: c177a499128a661bf90128713f9002760d9469ad47738391c9f563c50bb77d1a
+Filename: https://havoc.app/api/download/package/6ad6e735260f0fad952e5766/com.kainograze.ipresence_2.1.4_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/ipresence
+SileoDepiction: https://havoc.app/package/ipresence/depiction.json
+Icon: https://media.havoc.app/6ad6e376260f0fad952e3aa9
+
+Package: com.kingpuffdaddi.alwaysdark
+Version: 1.2.3
+Architecture: iphoneos-arm64
+Maintainer: KingPuffdaddi
+Installed-Size: 17536
+Depends: mobilesubstrate, preferenceloader, com.spark.libsparkapplist
+Filename: https://kingpuffdaddi.github.io/debs/com.kingpuffdaddi.alwaysdark_1.2.3_iphoneos-arm64.deb
+Size: 33464
+MD5sum: 77f0579c393e48affc513992628b5b11
+SHA1: e4634329ec926bdfd9facb998aa00cd2d2591a85
+SHA256: 87b0b84a0c560ad5d94723821306d39c3f8a5e4a7f8d2636049a0d2fd2c760e7
+Section: Tweaks
+Description: Run specific apps always in Dark/Light Mode
+Author: KingPuffdaddi
+Depiction: https://kingpuffdaddi.github.io/depictions/?p=com.kingpuffdaddi.alwaysdark
+Name: AlwaysDark
+
+Package: com.kingpuffdaddi.audiomix
+Version: 0.0.10
+Architecture: iphoneos-arm64
+Maintainer: KingPuffdaddi
+Installed-Size: 15488
+Depends: mobilesubstrate, preferenceloader, com.spark.libsparkapplist
+Filename: https://kingpuffdaddi.github.io/debs/com.kingpuffdaddi.audiomix_0.0.10_iphoneos-arm64.deb
+Size: 33078
+MD5sum: 59703ab03c441d3b14956939b40765a9
+SHA1: eb6484a2b8768cb522e47cb965b7f7144343fb91
+SHA256: b39a2fcb962fcc0c4ed8452ce36ab8a9f12c3158b8910e8f390dc5c899731d60
+Section: Tweaks
+Description: Tweak to play two or more audio sources simultaneously. Doesn't work well with all apps! Sometimes the first audio still gets paused, so you will have to start it again.
+Author: KingPuffdaddi
+Depiction: https://kingpuffdaddi.github.io/depictions/?p=com.kingpuffdaddi.audiomix
+Name: AudioMix
+
+Package: com.kingpuffdaddi.ccbalance
+Version: 1.0.3
+Architecture: iphoneos-arm64
+Maintainer: KingPuffdaddi
+Installed-Size: 2112
+Depends: mobilesubstrate
+Filename: https://kingpuffdaddi.github.io/debs/com.kingpuffdaddi.ccbalance_1.0.3_iphoneos-arm64.deb
+Size: 6886
+MD5sum: 7fdf9db0f36c767733a9a23726e86b32
+SHA1: dee125864fe9b93ea29bee5625cdf03c7388e63d
+SHA256: e32ed563ba76ad534fe9c678acdd110a51a54a450332d5447ee43bff2c17d598
+Section: Tweaks
+Description: Change the audio balance from CC
+Author: KingPuffdaddi
+Depiction: https://kingpuffdaddi.github.io/depictions/?p=com.kingpuffdaddi.ccbalance
+Name: CCBalance
+
+Package: com.kingpuffdaddi.musicheart
+Version: 1.0.3
+Architecture: iphoneos-arm64
+Maintainer: KingPuffdaddi
+Installed-Size: 2112
+Depends: mobilesubstrate
+Filename: https://kingpuffdaddi.github.io/debs/com.kingpuffdaddi.musicheart_1.0.3_iphoneos-arm64.deb
+Size: 6604
+MD5sum: 553932b1d4402d424356bc1ce5f7c781
+SHA1: 0680ccca281f0abe128b55c09dc17a6e0f990b39
+SHA256: 06a087f434d4c1e25daab209260e68b0577e47c11c3ae42b6cf803afb80945c7
+Section: Tweaks
+Description: Show heart icon next to liked songs in the music app
+Author: KingPuffdaddi
+Depiction: https://kingpuffdaddi.github.io/depictions/?p=com.kingpuffdaddi.musicheart
+Name: MusicHeart
+
+Package: com.kingpuffdaddi.musiclength
+Version: 0.0.5
+Architecture: iphoneos-arm64
+Maintainer: KingPuffdaddi
+Installed-Size: 2112
+Depends: mobilesubstrate
+Filename: https://kingpuffdaddi.github.io/debs/com.kingpuffdaddi.musiclength_0.0.5_iphoneos-arm64.deb
+Size: 4898
+MD5sum: 38bb2082e92ea9a787808550fea7da72
+SHA1: fe13a2fe2449d8d584c7834a1d3945e873187e2a
+SHA256: 6da341f431f80aed499327e67aed97d9937cd0262e688eff0e15cb962126ead5
+Section: Tweaks
+Description: Shows track length in Music App.
+Author: KingPuffdaddi
+Depiction: https://kingpuffdaddi.github.io/depictions/?p=com.kingpuffdaddi.musiclength
+Name: MusicLength
+
+Package: com.lclrc.hammerit
+Name: Hammer It
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist, com.opa334.ccsupport, com.opa334.libsandy, firmware (>= 14.0)
+Description: Control your text or translate as you wish.
+Maintainer: SquidForce <squidforce@qq.com>
+Author: SquidForce <squidforce@qq.com>
+Section: Tweaks
+Icon: https://media.havoc.app/648abb20e548e508e6fcab77
+Architecture: iphoneos-arm64
+Version: 1.7.0
+Installed-Size: 3808
+Size: 982558
+MD5sum: fa7ff23082e1f247f598958cc40a28e9
+SHA256: 10aabd8000c859d19f4f8f2a5a44258c34749d7098ccb7f4975866aa64edf2f6
+Filename: https://havoc.app/api/download/package/667155977a89d6440c4dd685/com.lclrc.hammerit_1.7.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/hammerit
+SileoDepiction: https://havoc.app/package/hammerit/depiction.json
+
+Package: com.lclrc.squidgesture
+Name: SquidGesture
+Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0), com.opa334.altlist
+Description: Gestures
+Maintainer: SquidForce <squidforce@qq.com>
+Author: SquidForce <squidforce@qq.com>
+Section: Tweaks
+Icon: https://media.havoc.app/64fc5c754c0ed6b79d3d962c
+Architecture: iphoneos-arm64
+Version: 2.1.6
+Installed-Size: 7044
+Size: 2007924
+MD5sum: a8c7a0c64cd662a3d8ea241ffbb7ba81
+SHA256: 9e19e02beb9714cd1a470d3754a88beb8ff43cdcbad812bb31ee8d65221a08d6
+Filename: https://havoc.app/api/download/package/669e9ece90438446fd1f6508/com.lclrc.squidgesture_2.1.6_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/squidgesture
+SileoDepiction: https://havoc.app/package/squidgesture/depiction.json
+
+Package: com.leemin.lockmaster
+Name: Lock Master
+Description: Customize the way your device locks
+Maintainer: lemin
+Author: lemin
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64
+Version: 1.2.0
+Installed-Size: 536
+Size: 87524
+MD5sum: db9a0f5919fa1cc76187a3ec8b623fd3
+SHA256: 8640602dd986f4d43fe357cf815093e5d452bd430a37b0f5c9753a60b26ebd74
+Filename: https://havoc.app/api/download/package/65bdeaeec1cadc0d28565d3b/com.leemin.lockmaster_1.2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/lockmaster
+SileoDepiction: https://havoc.app/package/lockmaster/depiction.json
+Icon: https://media.havoc.app/65b42abfe8c64098dc4a7294
+
+Package: com.mathelord.infobar
+Name: InfoBar
+Description: Movable overlay showing CPU, RAM, battery, network and system info. Pin it in place, collapse it, and configure everything in Settings.
+Maintainer: Mathelord
+Author: Mathelord
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0)
+Architecture: iphoneos-arm64
+Version: 1.5.0
+Installed-Size: 544
+Size: 72442
+MD5sum: 125eaf2b8abb07edc4ba2a8414fe4bfc
+SHA256: b3b1b3e61344faf00c61b068f1566562641637dd5c9b4111831e0e3bed3ae2a5
+Filename: https://havoc.app/api/download/package/6b0da4fdcedf490a1c11a50b/com.mathelord.infobar_1.5.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/infobar
+SileoDepiction: https://havoc.app/package/infobar/depiction.json
+Icon: https://media.havoc.app/6b0da4c2cedf490a1c11a441
+
+Package: com.miguelaka95.customizecc
+Name: CustomizeCC
+Section: Tweaks
+Maintainer: miguellamour <miguelaka95@gmail.com>
+Author: miguellamour <miguelaka95@gmail.com>
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15)
+Description: Customize your Control Center! - Color Glyphs. - Change the Modules color. - Change the Brightness and Volume color. - Change the Toggles and launchers color. - Hide the background for each. - Hide the overlay for all Toggles. - Enable Borders for all Modules, Toggles and launchers. - Change the Border color. - Enable Glow effects for all Modules, Toggles and launchers. - Change the Glow effects color. - Support iOS 15 - 15.6.1.
+Architecture: iphoneos-arm64
+Version: 1.4.3
+Installed-Size: 880
+Size: 128012
+MD5sum: 14d8f12c0ef5ddc83519ff17760338bc
+SHA256: a3d79620695d7458e4c35d51491fa2496bea902707292bd9fa2ed084f5edf2dd
+Filename: https://havoc.app/api/download/package/6521cef91c337ba7b7666b1b/com.miguelaka95.customizecc_1.4.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/customizecc
+SileoDepiction: https://havoc.app/package/customizecc/depiction.json
+Icon: https://media.havoc.app/64a3894391aa59c69a12b6d9
+
+Package: com.misakaproject.macaron
+Name: Macaron
+Description: Displays a photo in the background of the dock for iOS15.
+Maintainer: straight_tamago <straight.tamago@gmail.com>
+Author: straight_tamago <straight.tamago@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, ws.hbang.common
+Icon: https://media.havoc.app/647ccede5911f8273691b4ed
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 792
+Size: 409684
+MD5sum: d9821b34a082d1b29b22c4e9b7ce1e18
+SHA256: 431178d8d9aec448eb14f74a884bc12d3326ba00743a5dff37fd4f46baa21cf2
+Filename: https://havoc.app/api/download/package/64abe3ff0735f5b765d18559/com.misakaproject.macaron_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/macaron
+SileoDepiction: https://havoc.app/package/macaron/depiction.json
+
+Package: com.mtac.ampere
+Name: Ampere
+Architecture: iphoneos-arm64
+Description: iOS 16 Style Battery Indicator
+Maintainer: MTAC <mtac@mtac.app>
+Author: MTAC <mtac@mtac.app>
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0), preferenceloader
+Version: 1.4
+Installed-Size: 604
+Size: 101292
+MD5sum: 4953fb6aa0044cdb83b5b689810277d2
+SHA256: 4ef245a64f319c20c79ce8f5f4d40783d8d66ae822646349d6396e5ffaff6c15
+Filename: https://havoc.app/api/download/package/656d21002103ae387bc6e05a/com.mtac.ampere_1.4_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/ampere
+SileoDepiction: https://havoc.app/package/ampere/depiction.json
+Icon: https://media.havoc.app/638be16badf93b0004f9807a
+
+Package: com.mtac.hydra
+Version: 2.1
+Architecture: iphoneos-arm64
+Maintainer: MTAC
+Installed-Size: 1184
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://mtac.app/repo/debs/com.mtac.hydra_2.1_iphoneos-arm64.deb
+Size: 691286
+MD5sum: 45983786fab409334cd359b415eb619d
+SHA1: 35fa30a9fde70d696833d87a40034d1286333069
+SHA256: 17f48a65e86e6d9231e031bd1fede145e08a9eb94facb53299a343ccd152f1ea
+Section: Tweaks
+Description: Easy app shortcuts
+Author: MTAC
+Depiction: https://mtac.app/repo/depiction/web/com.mtac.hydra.html
+Icon: https://mtac.app/repo/assets/com.mtac.hydra/icon-rounded.png
+Name: Hydra
+SileoDepiction: https://mtac.app/repo/depiction/native/com.mtac.hydra.json
+
+Package: com.mtac.launchlogo
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: MTAC
+Installed-Size: 432
+Depends: firmware (>=14.0)
+Filename: https://mtac.app/repo/debs/com.mtac.launchlogo_1.0_iphoneos-arm64.deb
+Size: 32658
+MD5sum: 7eb760790d9cbcb1a86ca262e77ceafd
+SHA1: 60adcf201f185c46bc595f5d145217e2e805b528
+SHA256: 431326a7fd7c7f918de089fe41a0fa5cdced5c943b681a08b5462f11834229fa
+Section: Tweaks
+Description: Show the Apple logo during respring
+Tag: purpose::extension, role::developer
+Author: MTAC
+Icon: https://mtac.app/repo/assets/com.mtac.launchlogo/icon-rounded.png
+Name: LaunchLogo
+SileoDepiction: https://mtac.app/repo/depiction/native/com.mtac.launchlogo.json
+
+Package: com.mtac.prefs.localizer
+Version: 1.2
+Architecture: iphoneos-arm64
+Maintainer: MTAC
+Installed-Size: 172
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: https://mtac.app/repo/debs/com.mtac.prefs.localizer_1.2_iphoneos-arm64.deb
+Size: 8690
+MD5sum: 59bd338b86754c25e6882744f3322372
+SHA1: 03bae3e75f6e23c86be7fae4185a61543f94ea58
+SHA256: 0c1ba94b7903ff6d446efbe5c1b5ceead18c51c59e73cdf863e5804ae6c1d7b1
+Section: Tweaks
+Description: Quickly change language of Settings app
+Author: MTAC
+Icon: https://mtac.app/repo/assets/com.mtac.prefs.localizer/icon-rounded.png
+Name: PreferenceLocalizer
+SileoDepiction: https://mtac.app/repo/depiction/native/com.mtac.prefs.localizer.json
+
+Package: com.mtac.taille
+Version: 3.1
+Architecture: iphoneos-arm64
+Maintainer: MTAC
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: https://mtac.app/repo/debs/com.mtac.taille_3.1_iphoneos-arm64.deb
+Size: 6466
+MD5sum: 41f38c2d777e154fe173b35d6e3887a9
+SHA1: 499d571b7e98265ea1a1a2d4176c429a3c02a889
+SHA256: a686d5ba6b26439c649edd23409f17155a59b2349e1d766f0e8219d06e7deef5
+Section: Tweaks
+Description: Show app disk usage from 3D Touch menu
+Author: MTAC
+Name: Taille
+SileoDepiction: https://mtac.app/repo/depiction/native/com.mtac.taille.json
+
+Package: com.mtac.uptime
+Name: Uptime
+Architecture: iphoneos-arm64
+Description: Control Center module to view time since boot
+Maintainer: MTAC <mtac@mtac.app>
+Author: MTAC <mtac@mtac.app>
+Section: Tweaks
+Depends: mobilesubstrate, com.opa334.ccsupport
+Version: 1.0.1
+Installed-Size: 192
+Size: 25894
+MD5sum: 1a608ec94032614a8354169d76d21527
+SHA256: f6bb43f7f22b109b68643ec94bac850dd9444127dc6e7bed1c8030e41188be24
+Filename: https://havoc.app/api/download/package/642dfa4dc745fb65dedf9412/com.mtac.uptime_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/uptime
+SileoDepiction: https://havoc.app/package/uptime/depiction.json
+Icon: https://media.havoc.app/6348d694253c8736eb8a3c75
+
+Package: com.mystery.sanjeh
+Name: Sanjeh
+Depends: mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, ws.hbang.common
+Description: Fancy battery popups
+Maintainer: Mysteryexe
+Author: Mysteryexe
+Section: Tweaks
+Icon: https://media.havoc.app/6734a965ee4397e505000dfd
+Architecture: iphoneos-arm64
+Version: 2.0
+Installed-Size: 1228
+Size: 675290
+MD5sum: 5d1c480eed502b8906e0e586daf1d35d
+SHA256: eb1f30784a91c5198e0341daa250af13dfff1eb2abe142600c806d4bf56a85b0
+Filename: https://havoc.app/api/download/package/67376627a85e8c0afb40119b/com.mystery.sanjeh_2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/sanjeh
+SileoDepiction: https://havoc.app/package/sanjeh/depiction.json
+
+Package: com.nahtedetihw.airpodscompanion
+Name: AirpodsCompanion
+Description: Floating Noise Cancellation control next to volume slider
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: preferenceloader
+Architecture: iphoneos-arm64
+Version: 1.5
+Installed-Size: 10704
+Size: 10363416
+MD5sum: e21a054fb9ade8e8128fca5d881ed505
+SHA256: f78e508e981722cd76bc64fca67400e6494ca369d9b27091a21fac28a8d9c72a
+Filename: https://havoc.app/api/download/package/6704b877d921fac823490819/com.nahtedetihw.airpodscompanion_1.5_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/airpodscompanio
+SileoDepiction: https://havoc.app/package/airpodscompanio/depiction.json
+Icon: https://media.havoc.app/65e4177bc97a362fa842d940
+
+Package: com.nahtedetihw.artfull
+Name: ArtFull
+Description: Make the Apple Music app look like iOS 17!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.2
+Installed-Size: 268
+Size: 31428
+MD5sum: bdc48d47981b21f04b2f56b7c8cc1e2d
+SHA256: 3599f90a292860e960ffd170e0ff73e7273e22de1dc21432483677e3e14812f3
+Filename: https://havoc.app/api/download/package/6590db9918520a1f9e290e29/com.nahtedetihw.artfull_1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/artfull
+SileoDepiction: https://havoc.app/package/artfull/depiction.json
+Icon: https://media.havoc.app/649f7a731cd0975ac1cfa159
+
+Package: com.nahtedetihw.centeredlabels-rootless
+Version: 1.3
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.centeredlabels-rootless.deb
+Size: 17020
+MD5sum: d47989b995deb89608f985201ef9e5bf
+SHA1: 79d92b26ac63a039a7712d11d490110b68f40510
+SHA256: 6d424b8060f41eacff856d27f70e5afb8956ab6d8183413fbebe205844c5c7e1
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Center all labels in main Settings page.
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.centeredlabels-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.centeredlabels-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.centeredlabels-rootless.json
+Name: CenteredLabels-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.centeredlabels-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.4
+
+Package: com.nahtedetihw.floatingdockxvi
+Name: FloatingDockXVI
+Description: Floating Dock on iOS 16
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: preferenceloader
+Architecture: iphoneos-arm64
+Version: 2.3
+Installed-Size: 812
+Size: 398774
+MD5sum: cfbf9eec21c35fd722e096cc446ad58b
+SHA256: d449a8e8f2ea0fe1ddde89f07c22871115983cda520a7429c32f4459952cc43f
+Filename: https://havoc.app/api/download/package/662b05ab9751e45db57bfefa/com.nahtedetihw.floatingdockxvi_2.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/floatingdockxvi
+SileoDepiction: https://havoc.app/package/floatingdockxvi/depiction.json
+Icon: https://media.havoc.app/639a2e2b2814b7530636367d
+
+Package: com.nahtedetihw.gesturesxv
+Name: GesturesXV
+Description: iPhone X gestures brought to older iPhones compatible with iOS 15
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.6
+Installed-Size: 2756
+Size: 2162250
+MD5sum: bb3616e0fe4ee30c20101d4adabbd8e1
+SHA256: 5e34b44fdfaa94be436d68cd96f90935b0bc665db7cc832a1b791193ef2b1c03
+Filename: https://havoc.app/api/download/package/645592a94ab1374a97160be8/com.nahtedetihw.gesturesxv_1.6_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/gesturesxv
+SileoDepiction: https://havoc.app/package/gesturesxv/depiction.json
+Icon: https://media.havoc.app/637514bb4e85484a9a4b8340
+
+Package: com.nahtedetihw.iconrotation-rootless
+Version: 1.1
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Depends: firmware (>=13.0), mobilesubstrate
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.iconrotation-rootless.deb
+Size: 8936
+MD5sum: 0e75e80e7b7ca00a12a228583fd96dc6
+SHA1: ca10ceeef3ce6909d11c87c10269e50014b86fac
+SHA256: 6494a535edd5c151d82c01db05749bc609d7743fa5061639e7809165ec537f2b
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Rotate your icons with device orientation!
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.iconrotation-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.iconrotation-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.iconrotation-rootless.json
+Name: IconRotation-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.iconrotation-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.5
+
+Package: com.nahtedetihw.listening
+Name: Listening
+Description: Toggle Transparency when paused and NoiseCancellation when playing!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.0
+Installed-Size: 168
+Size: 3970
+MD5sum: 045ac625aa9d07da931c9977fa73dba1
+SHA256: 40d7a4a0c9c1636c01dca92ae8c0774cbd1ea4b05ff5aed89077478024cec89a
+Filename: https://havoc.app/api/download/package/61f8a722d0b5eda65d1be656/com.nahtedetihw.listening_1.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/listening
+SileoDepiction: https://havoc.app/package/listening/depiction.json
+Icon: https://media.havoc.app/61f8a720d0b5eda65d1be64e
+
+Package: com.nahtedetihw.musicalert
+Name: MusicAlert
+Description: Apple Music queue/loved alerts like on iOS 16.4!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: 
+Architecture: iphoneos-arm64
+Version: 1.2
+Installed-Size: 172
+Size: 12246
+MD5sum: 0e7e29c8a963608461790a1b19505019
+SHA256: 572cee26756c43bf371abb157c0c8f25ac38a85700d3dfe5c5ceb0424a26e694
+Filename: https://havoc.app/api/download/package/642cfadba86a5c1c4ae7c405/com.nahtedetihw.musicalert_1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/musicalert
+SileoDepiction: https://havoc.app/package/musicalert/depiction.json
+Icon: https://media.havoc.app/63f85567e0088e5755bfe9e4
+
+Package: com.nahtedetihw.musicartworksave-rootless
+Version: 1.2
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.musicartworksave-rootless.deb
+Size: 16364
+MD5sum: cc7b5a537502abf7d426dbea23608732
+SHA1: d07da520aac1b4e6f5b818f05a1aadf342a0b704
+SHA256: 0a36fb776d7cf5ce6c18f37defb89414082099e154bb9229f5106f229ac89475
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Save Album Artwork in Music.app!
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.musicartworksave-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.musicartworksave-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.musicartworksave-rootless.json
+Name: MusicArtworkSave-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.musicartworksave-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.4
+
+Package: com.nahtedetihw.musicbackground
+Name: MusicBackground
+Depends: mobilesubstrate
+Description: Assign artwork to ls, cc, am!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 2.3
+Installed-Size: 4460
+Size: 1692654
+MD5sum: fe23d42d0cc3427a9bdadf4d379b6ef5
+SHA256: 304e437fa618bad30ffaa79b48828b90edc0aee19755131d78736816d089139e
+Filename: https://havoc.app/api/download/package/64558e3a4ab1374a9715bc0e/com.nahtedetihw.musicbackground_2.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/musicbackground
+SileoDepiction: https://havoc.app/package/musicbackground/depiction.json
+Icon: https://media.havoc.app/61f8a704d0b5eda65d1baebd
+
+Package: com.nahtedetihw.nobuttonswhenplaying-rootless
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.nobuttonswhenplaying-rootless.deb
+Size: 6104
+MD5sum: cdf57c12d479ba5d56c22fc5bcfda89c
+SHA1: 76324be6d45f77c7c1530ba171fc0c4a7fd0d1c4
+SHA256: 165fe7bf397b640a66b46ed1337d70278ca3adaf3e5943821130488c070c9ce2
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Remove Quick Action buttons when playing Music.
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.nobuttonswhenplaying-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.nobuttonswhenplaying-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.nobuttonswhenplaying-rootless.json
+Name: NoButtonsWhenPlaying-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.nobuttonswhenplaying-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.4
+
+Package: com.nahtedetihw.nocarplaysplashscreen
+Name: NoCarPlaySplashScreen
+Description: Prevent the CarPlay splash screen from popping up!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.0
+Installed-Size: 168
+Size: 3518
+MD5sum: c4358d3d36fd8a27431a2afa61cec5d6
+SHA256: b12b89338ef62bb3556a105faf268d85ed01f2305aaec3d003f431dccbfe1d73
+Filename: https://havoc.app/api/download/package/620dd81c686805d0d16b71b7/com.nahtedetihw.nocarplaysplashscreen_1.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/nocarplaysplash
+SileoDepiction: https://havoc.app/package/nocarplaysplash/depiction.json
+Icon: https://media.havoc.app/620dd832686805d0d16b7269
+
+Package: com.nahtedetihw.nowidgetlabels-rootless
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.nowidgetlabels-rootless.deb
+Size: 5640
+MD5sum: 04f7934d19ddd4b7d0addcda02dce353
+SHA1: 474fd0a574b0d2c82da682fd8f0d2696a245e3bf
+SHA256: 15623df20fae1f7b36292be63690241429f590a972a94051e7e85223ded95f5a
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Hide only labels of widgets!
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.nowidgetlabels-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.nowidgetlabels-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.nowidgetlabels-rootless.json
+Name: NoWidgetLabels-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.nowidgetlabels-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios14.0, compatible_max::ios16.2
+
+Package: com.nahtedetihw.nowplayingiconxvi
+Name: NowPlayingIconXVI
+Description: Change your now playing app icon to the album artwork of currently playing music!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.0
+Installed-Size: 172
+Size: 10584
+MD5sum: 3a4dba64e889634755263c2abc9d810b
+SHA256: bc21f86ff2a1e00b38517950ab4a9c9eb5d70f0744863ac2c5e9862985b4737d
+Filename: https://havoc.app/api/download/package/63ae1bc98f0f9fb69129dd22/com.nahtedetihw.nowplayingiconxvi_1.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/nowplayingiconx
+SileoDepiction: https://havoc.app/package/nowplayingiconx/depiction.json
+Icon: https://media.havoc.app/63ae235dc9b2ea19e806f62b
+
+Package: com.nahtedetihw.reachplayer-rootless
+Version: 2.6
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Depends: firmware (>=13.0), mobilesubstrate
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.reachplayer-rootless.deb
+Size: 152296
+MD5sum: 8a2327e3f26ff6a1e517d61a7572bd85
+SHA1: d36f901666741ee039c2d8aa569ff3bd0d75e322
+SHA256: 34373f5239eb8fcbf2b4995529a7e869b2b9543e773029710afaff1f5a64938a
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Now Playing info in Reachability Window!
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.reachplayer-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.reachplayer-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.reachplayer-rootless.json
+Name: ReachPlayer-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.reachplayer-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.4
+
+Package: com.nahtedetihw.settingsbuttons-rootless
+Version: 1.8
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Depends: firmware (>=13.0), com.spark.libsparkcolourpicker
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.settingsbuttons-rootless.deb
+Size: 142926
+MD5sum: fe8f2145803357ca8babc88aab1e8e20
+SHA1: f36d0c01fb9e1a38a17dc0502b45034af13ebe8a
+SHA256: 466fa218ff57e2c9ce2396a0c31808f21137c2866d071119d0ff800bff26f48c
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Useful buttons in the Settings Nav Bar.
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.settingsbuttons-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.settingsbuttons-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.settingsbuttons-rootless.json
+Name: SettingsButtons-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.settingsbuttons-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.7.7
+
+Package: com.nahtedetihw.sixteenmusic
+Name: SixteenMusic
+Description: iOS 16 style lock screen music player!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate
+Architecture: iphoneos-arm64
+Version: 1.6
+Installed-Size: 948
+Size: 428284
+MD5sum: 54accb5236b4fdebe941498be09e9a62
+SHA256: d5db5bebb2ebecf9ceb063f0388df47c96708ee71f9f2592a26890bee6a31229
+Filename: https://havoc.app/api/download/package/64558ff64ab1374a9715d8a8/com.nahtedetihw.sixteenmusic_1.6_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/sixteenmusic
+SileoDepiction: https://havoc.app/package/sixteenmusic/depiction.json
+Icon: https://media.havoc.app/63def90098112480293d2456
+
+Package: com.nahtedetihw.stepup-rootless
+Version: 1.2
+Architecture: iphoneos-arm64
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Filename: https://nahtedetihw.github.io/pkg/com.nahtedetihw.stepup-rootless.deb
+Size: 58446
+MD5sum: 1ac4bc2dd5fa3e01ca1138d5bcdc397f
+SHA1: 8a2624d3b56ba5829405e56e3695ca1ec7c0742e
+SHA256: 7818c8192458445ecea4071e820cf1ac0f2b505736a2c75bf5d787316301061a
+Section: Tweaks
+Homepage: https://nahtedetihw.github.io
+Description: Change the amount of steps for volume!
+Tag: role::enduser
+Author: ETHN <ethanwhited2208@gmail.com>
+Depiction: https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.stepup-rootless.html
+Icon: https://nahtedetihw.github.io/assets/com.nahtedetihw.stepup-rootless/icon.png
+Moderndepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.stepup-rootless.json
+Name: StepUp-Rootless
+SileoDepiction: https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.stepup-rootless.json
+Someotherentrytocontrol: True
+Tags: compatible_min::ios13.0, compatible_max::ios16.4
+
+Package: com.nahtedetihw.volvibes
+Name: VolVibes
+Depends: mobilesubstrate, ws.hbang.common, com.spark.libsparkcolourpicker
+Description: Change the Volume Button vibrations, color the Volume HUD, and add volume percent!
+Maintainer: ETHN <ethanwhited2208@gmail.com>
+Author: ETHN <ethanwhited2208@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 3.2
+Installed-Size: 1092
+Size: 590866
+MD5sum: b4535698c5ca4499bb6389e2cdb3c6fb
+SHA256: a8d25de8c0eb200ebf79353e9267ab3c38a89cad1b073fd46c81bc9032847322
+Filename: https://havoc.app/api/download/package/64cc7a2fcaa960a314dbff64/com.nahtedetihw.volvibes_3.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/volvibes
+SileoDepiction: https://havoc.app/package/volvibes/depiction.json
+Icon: https://media.havoc.app/620dc35303a6fd400f1d55ca
+
+Package: com.newwares.badgesync
+Name: BadgeSync
+Description: Syncs icon badge values when notifications are dismissed from the notification centre.
+Maintainer: newwares
+Author: newwares
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), ws.hbang.common, preferenceloader, com.opa334.altlist
+Architecture: iphoneos-arm64
+Version: 1.2.2
+Installed-Size: 384
+Size: 37838
+MD5sum: 24dc8922e0aa6845b65065e361663b9e
+SHA256: d66d3afd3232b4b8e3dda55b74c4fab642af921e8f8249be5b4a40be28e9bc2e
+Filename: https://havoc.app/api/download/package/66f7f617c8137ad008c16aec/com.newwares.badgesync_1.2.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/badgesync
+SileoDepiction: https://havoc.app/package/badgesync/depiction.json
+Icon: https://media.havoc.app/6685e9f3b31c69deb59e2cee
+
+Package: com.oakstheawesome.whatamess
+Name: WhatAMess
+Description: A modern Messages Tweak.
+Depiction: https://havoc.app/depiction/whatamess
+Maintainer: oakstheawesome <oaknintendo@gmail.com>
+Author: oakstheawesome <oaknintendo@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), zip, unzip
+Filename: https://havoc.app/api/download/package/6aa2c32e72e873d5ddf26a92/com.oakstheawesome.whatamess_1.4_iphoneos-arm64.deb
+Size: 2946796
+MD5sum: e77214c68f7152716615fd9746d192b9
+Architecture: iphoneos-arm64
+Version: 1.4
+Installed-Size: 4584
+SHA256: 934581936e59dad2aca308ede881ef5d8d3c48e810dbb21df9120798d9a76be2
+SileoDepiction: https://havoc.app/package/whatamess/depiction.json
+Icon: https://media.havoc.app/6989013d72969eefccf118f4
+
+Package: com.p2kdev.screenshotactions
+Name: ScreenshotActions
+Depends: firmware (>= 11.0), mobilesubstrate
+Description: Add Quick Actions to the screenshot preview!
+Maintainer: p2kdev <p2kdev@gmail.com>
+Author: p2kdev <p2kdev@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/643b29604156dee716787f4a
+Architecture: iphoneos-arm64
+Version: 1.2
+Installed-Size: 164
+Size: 18906
+MD5sum: 7567c2040bfb72403df505d7ac2759a1
+SHA256: 63ca1e4f58323dc8c2dc2f1e7c842b497f26f83f6d471fad430ccf44e7b72f8c
+Filename: https://havoc.app/api/download/package/6439771345d40f4b50786913/com.p2kdev.screenshotactions_1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/ssactions
+SileoDepiction: https://havoc.app/package/ssactions/depiction.json
+
+Package: com.p2kdev.simpletime
+Name: SimpleTime
+Depends: mobilesubstrate, org.thebigboss.libcolorpicker
+Description: Modify the appearance of the Lockscreen Date & Time!
+Maintainer: p2kdev <p2kdev@gmail.com>
+Author: p2kdev <p2kdev@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.2.3.4
+Installed-Size: 496
+Size: 50804
+MD5sum: 7ffa72137d5a781f7abcd7be3275166e
+SHA256: 4d2a4fa03f583cf9629cb8633b16002de3f00ee09f79628d1057879fa376d8d0
+Filename: https://havoc.app/api/download/package/646698c5505db43bc85e0768/com.p2kdev.simpletime_1.2.3.4_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/simpletime
+SileoDepiction: https://havoc.app/package/simpletime/depiction.json
+Icon: https://media.havoc.app/621fd42671ead574d78c48e0
+
+Package: com.p2kdev.tinge
+Name: Tinge
+Depends: firmware (>= 15.0),mobilesubstrate,preferenceloader,org.thebigboss.libcolorpicker
+Description: Color your badges with Perfection!
+Maintainer: p2kdev <p2kdev@gmail.com>
+Author: p2kdev <p2kdev@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/65d915afdc4f78f77542f9d4
+Architecture: iphoneos-arm64
+Version: 1.2.2
+Installed-Size: 436
+Size: 40846
+MD5sum: c108ee549bd33f9d6748d27c9685791c
+SHA256: 18394231564e3cc263f66418538204120fa956e221ea3c66c3f2e4cde804ad0b
+Filename: https://havoc.app/api/download/package/66a49223066c63e2b4e81810/com.p2kdev.tinge_1.2.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/tinge
+SileoDepiction: https://havoc.app/package/tinge/depiction.json
+
+Package: com.p2kdev.underdock
+Name: UnderDock
+Depends: mobilesubstrate
+Conflicts: com.restiveconch.actionbar,com.udevs.dockx
+Description: Useful actions on the Keyboard Dock View!
+Maintainer: p2kdev <p2kdev@gmail.com>
+Author: p2kdev <p2kdev@gmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.3
+Installed-Size: 680
+Size: 61102
+MD5sum: 5d8228e9687a3ce74732bd11933a2f8b
+SHA256: feb02629afa6ba35f646860c77f50f7ea44582a081600364ebaccd5500ba70aa
+Filename: https://havoc.app/api/download/package/669ec99b90438446fd2492a7/com.p2kdev.underdock_1.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/underdock
+SileoDepiction: https://havoc.app/package/underdock/depiction.json
+Icon: https://media.havoc.app/648b69a8e548e508e6ff7f8c
+
+Package: com.pixelomer.colorfulgoose
+Version: 1.2
+Architecture: iphoneos-arm64
+Maintainer: pixelomer
+Installed-Size: 168
+Depends: com.pixelomer.mobilegoose (>=1.2)
+Filename: https://repo.pixelomer.com/debs/com.pixelomer.colorfulgoose_1.2_iphoneos-arm64.deb
+Size: 4558
+MD5sum: 71e64f19691140a3113de7de6763241c
+SHA1: ab3914204b7cb07bb1addb2e1bcb462ad88f0a58
+SHA256: 27c0a85d97403872d765c0599c5a78622b79aea54e4faa65d0e7efc425b4f2e9
+Section: Tweaks
+Priority: optional
+Description: Add color to your goose
+Author: pixelomer
+Name: ColorfulGoose
+
+Package: com.ps.ambercctoggle
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 184
+Depends: firmware (>= 11.0), gsc.camera-flash, com.opa334.ccsupport, com.ps.amber (>= 1.1.0)
+Filename: https://poomsmart.github.io/repo/debs/camera/com.ps.ambercctoggle_1.0.0_iphoneos-arm64.deb
+Size: 7184
+MD5sum: adb6948fb0c82c9a4edd6e27e023e2f9
+SHA1: 18b7e9031b2a5a9fbd4aa8d4b200becd49efaf16
+SHA256: f5b97ad6e7f2f8bbeef5189a4ecc0bd8f7807b8d8cfb79535c6fb50ad90eb0af
+Section: Tweaks
+Description: Control Center toggle for Amber tweak.
+Author: PoomSmart
+Name: Amber CC Toggle
+
+Package: com.ps.appcolorclose
+Version: 1.2.4
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 208
+Depends: firmware (>= 12.0), mobilesubstrate, preferenceloader
+Conflicts: org.thebigboss.appcolorclose, com.spicat.appcolorclose
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.appcolorclose_1.2.4_iphoneos-arm64.deb
+Size: 25202
+MD5sum: 0efae7317864b3b3168e7e3f47a707fd
+SHA1: da24f90ba8bc8c2672d29a09885e48817f4c4dd4
+SHA256: c8520cd8b12314a3caf76cda5dfcf4a8401d43139147afea77b968ba7162027e
+Section: Tweaks
+Description: Tints app close box based on app icon color.
+Author: PoomSmart
+Name: AppColorClose (iOS 12+)
+
+Package: com.ps.apppad
+Version: 1.1.2
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 172
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist (>= 1.0.4), firmware (>= 9.0)
+Conflicts: com.yourepo.isaact1012.requirefullarm64e, com.matrix.requirefull
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.apppad_1.1.2_iphoneos-arm64.deb
+Size: 4484
+MD5sum: 879a80908a2f8dccc74054826b2caeb9
+SHA1: a957707612bc667f1a5bae02513cf63d03a3b017
+SHA256: 09a5e6d91d2f1aa12b7d299183ec383f626309dddf870125f6522eb72d38dc91
+Section: Tweaks
+Description: Full screen, Split and Slideover for every app on iPad.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/apppad.html
+Name: AppPad
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/apppad.json
+
+Package: com.ps.batteryhealthenabler
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.3)
+Filename: https://poomsmart.github.io/repo/debs/battery/com.ps.batteryhealthenabler_1.0.0_iphoneos-arm64.deb
+Size: 5434
+MD5sum: 0ca1bad2a71148ce73af82df31d8c511
+SHA1: f2f7c9a9cfdba5a655151b16005e3ce6d7224948
+SHA256: e69996de5ca92e7808f28792ac64a6744bd7da607a7eb199f1128c08aeb229ad
+Section: Tweaks
+Description: Enable Battery Health on unsupported devices.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/batteryhealthenabler.html
+Name: Battery Health Enabler
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/batteryhealthenabler.json
+
+Package: com.ps.blurrybadges
+Version: 1.5.4
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 436
+Depends: firmware (>= 13.0), mobilesubstrate, preferenceloader
+Conflicts: org.thebigboss.blurrybadges, com.spicat.blurrybadges
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.blurrybadges_1.5.4_iphoneos-arm64.deb
+Size: 43230
+MD5sum: 2f3003c42579fbba77b209cbc8903b9f
+SHA1: 342e7253f968b44142685a400692810bd17096de
+SHA256: f8495f9e02ecad36c0be13c7af8c50d99d5fc08e7a7323356d6c4ddbe86dd5c4
+Section: Tweaks
+Description: Colored blur for SpringBoard icon badges.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/blurrybadges.html
+Name: BlurryBadges (iOS 13+)
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/blurrybadges.json
+
+Package: com.ps.cahighfps
+Version: 1.5.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 344
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 7.0), com.opa334.altlist (>= 1.0.4)
+Filename: https://poomsmart.github.io/repo/debs/app/com.ps.cahighfps_1.5.0_iphoneos-arm64.deb
+Size: 8602
+MD5sum: 6d0ede6308d8588a9222d0b3c5261462
+SHA1: 08ccb68584977fcfe6750341fb1b632d9b4584d3
+SHA256: 664ceb7d738bcc4287a3020ad4e52e4ea33cf7bb14c03a2ec1e3ed6e9553aef4
+Section: Tweaks
+Description: Makes CoreAnimation, Metal, and OpenGL apps use the highest available FPS, or a custom rate.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/cahighfps.html
+Name: CAHighFPS
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/cahighfps.json
+
+Package: com.ps.cconandoff
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Conflicts: com.jakeashacks.realcc
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.cconandoff_1.1.0_iphoneos-arm64.deb
+Size: 5500
+MD5sum: b1d5be9fa2742fa0c572899a54900d56
+SHA1: 1651167dfa33a7bf9818307ffad4b0befa239aee
+SHA256: 9bdcc2d78cfb71045dc3b24ab4079a20e3c5897f990377f6e657edf785ab26c2
+Section: Tweaks
+Description: Toggle Wi-Fi and Bluetooth On/Off from Control Center (iOS 11+).
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/cconoff.html
+Name: CC On & Off
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/cconoff.json
+
+Package: com.ps.emojiattributes
+Version: 1.10.2
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 472
+Depends: firmware (>= 5.1), mobilesubstrate, com.opa334.libundirect (>= 1.1.6)
+Conflicts: com.ps.flexmoji
+Filename: https://poomsmart.github.io/repo/debs/emojiport/com.ps.emojiattributes_1.10.2_iphoneos-arm64.deb
+Size: 34290
+MD5sum: be29226c858db619d66dd07c17e59c94
+SHA1: 8fd20fc5f5a4ed0686a0f9e0c9d4764a14dda3b7
+SHA256: a964fbca11ccc006f69ecbf73bcee3f14b2731f869b57a25a333eb3d7509687a
+Section: Tweaks
+Description: Various under-the-hood fixes for emoji display.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/emojiattributes.html
+Name: EmojiAttributes
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/emojiattributes.json
+
+Package: com.ps.emojidarkstyle
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 308
+Depends: mobilesubstrate, firmware (>= 7.0), firmware (<< 18.1)
+Recommends: com.ps.emojiresources (>= 1.3.0)
+Conflicts: com.ps.emojiresourcesdark
+Filename: https://poomsmart.github.io/repo/debs/keyboard/com.ps.emojidarkstyle_1.1.0_iphoneos-arm64.deb
+Size: 29270
+MD5sum: ae0b0ddef1d49b271c37ef0304ae5ec1
+SHA1: 36fa3ddb8d30078e0494e8407c9a3b478a65dfb0
+SHA256: 022aaa5d75f25b9536f8767e54a84ba707f8c88da112db619a485f0c2d12441a
+Section: Tweaks
+Description: Dark emoji keyboard category icons (iOS 18.1 style).
+Author: PoomSmart
+Name: EmojiDarkStyle
+
+Package: com.ps.emojifontmanager
+Version: 1.5.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 372
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 6.0)
+Filename: https://poomsmart.github.io/repo/debs/emojifontmanager/com.ps.emojifontmanager_1.5.0_iphoneos-arm64.deb
+Size: 32658
+MD5sum: 58406b704a00b6a61e5df3b85c7d670a
+SHA1: d5185563d62b3886e29ade6bce1bf94a7219189d
+SHA256: ad6b58215ff1dd640964cd6a07ac58b36324e42dd19094f839a089734e4c18b3
+Section: Tweaks
+Description: Emoji font override and management.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/emojifontmanager.html
+Icon: file:///Library/PreferenceBundles/EFMPref.bundle/EFMPref@2x.png
+Name: EmojiFontManager
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/emojifontmanager.json
+
+Package: com.ps.emojiresources
+Version: 1.3.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 656
+Depends: firmware (>= 7.0), firmware (<< 18.1), mobilesubstrate
+Filename: https://poomsmart.github.io/repo/debs/emojiport/com.ps.emojiresources_1.3.0_iphoneos-arm64.deb
+Size: 59020
+MD5sum: 19240ed35d6d3a12f194ec38f9ce9931
+SHA1: bd8f04b9a5fdcb58b3f4442a29d075ac5406c9ad
+SHA256: 2e7db0821c44a47225f39d84f7fdfabd50d02d2a2a661f7ecda268af50d0e1ef
+Section: Tweaks
+Description: Latest emoji category icons.
+Author: PoomSmart
+Name: EmojiResources
+
+Package: com.ps.expandedclassicscreen
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), gsc.ipad
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.expandedclassicscreen_1.0.0_iphoneos-arm64.deb
+Size: 3002
+MD5sum: 701e4669f2cfb835e96cdac99ce893e6
+SHA1: 47ac4bef484d3d669fa277d6e2afb02fe7f5a62c
+SHA256: 9ff28b011b62c4ae847683af44e55065e922b3ee8cde822e879c39b410ef8c25
+Section: Tweaks
+Description: Use 414x736 (iPhone 6s+) resolution for classic apps.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/expandedclassicscreen.html
+Name: ExpandedClassicScreen
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/expandedclassicscreen.json
+
+Package: com.ps.flashorama
+Version: 1.7.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate, firmware (>= 10.0)
+Conflicts: org.thebigboss.flashorama, com.spicat.flashorama
+Replaces: org.thebigboss.flashorama, com.spicat.flashorama
+Provides: org.thebigboss.flashorama, com.spicat.flashorama
+Filename: https://poomsmart.github.io/repo/debs/camera/com.ps.flashorama_1.7.0_iphoneos-arm64.deb
+Size: 6392
+MD5sum: 02bc2a58154526235fd4d8c99d0748a1
+SHA1: 2bbdfef7def9ef755cabb09a282e381bf32c1f37
+SHA256: bf355ac50574c82134335e66332ae5142e5d19c7366d2ea526cc8f5b7d4074b3
+Section: Tweaks
+Description: Toggle flashlight LEDs while taking panorama.
+Author: PoomSmart
+Name: Flashorama
+
+Package: com.ps.gboardall
+Version: 1.0.3
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 136
+Depends: firmware (>= 8.0), mobilesubstrate
+Filename: https://poomsmart.github.io/repo/debs/keyboard/com.ps.gboardall_1.0.3_iphoneos-arm64.deb
+Size: 3522
+MD5sum: bc89050100f21e56713607d881e135dd
+SHA1: fa142947abd53f6ab2b60ac103f00169839d99da
+SHA256: abeefaf75929f42afcd4829c147044dbc1db1950a674cfd0ed10c6f9f5fa945b
+Section: Tweaks
+Description: Allow unsupported emojis to show on Gboard keyboard.
+Author: PoomSmart
+Name: GboardAll
+
+Package: com.ps.internalphotos
+Version: 1.3.0
+Architecture: iphoneos-arm64
+Installed-Size: 172
+Depends: mobilesubstrate, firmware (>= 7.0)
+Conflicts: org.thebigboss.internalphotos
+Replaces: org.thebigboss.internalphotos
+Provides: org.thebigboss.internalphotos
+Filename: https://poomsmart.github.io/repo/debs/camera/com.ps.internalphotos_1.3.0_iphoneos-arm64.deb
+Size: 9168
+MD5sum: d36abdf5554a7934b031b7ac000222c9
+SHA1: 2aa289d1198f27ca853a2f0db48796a9dd2e9a70
+SHA256: 40e6dc91e5eeb2d799c4da86fb99de5e2997beba612ea9ce631948ee1199ebe0
+Section: Tweaks
+Description: Enables hidden Photos internal settings.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/internalphotos.html
+Name: InternalPhotos
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/internalphotos.json
+
+Package: com.ps.letmeswitch
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate, firmware (>= 8.0)
+Conflicts: org.thebigboss.letmeswitch
+Replaces: org.thebigboss.letmeswitch
+Provides: org.thebigboss.letmeswitch
+Filename: https://poomsmart.github.io/repo/debs/keyboard/com.ps.letmeswitch_1.2.0_iphoneos-arm64.deb
+Size: 6834
+MD5sum: 08e6cf0d77771efc88b251c3186122d1
+SHA1: 25d5460263e5ea73ce15fa19c4d0c63b534d576b
+SHA256: c58fa5ea6d86a7490bed02c5027a551f8a93388c7d4237dfb1299d2ea0cc94a7
+Section: Tweaks
+Description: Keyboard choosing from 3rd-party keyboard.
+Author: PoomSmart
+Name: LetMeSwitch
+
+Package: com.ps.linebreakliberator
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/system/com.ps.linebreakliberator_1.0.1_iphoneos-arm64.deb
+Size: 3214
+MD5sum: d06924fe1b3e07117ee87c73c9bec861
+SHA1: adfb0ea71752444f2943dc46f1171332b8b1877e
+SHA256: 144ba2794ec00551bbfbc3279c272e88f76030b6950c1371d2221164417c0a2f
+Section: Tweaks
+Description: Safari Quick Search results without truncation.
+Author: PoomSmart
+Name: LineBreakLiberator
+
+Package: com.ps.noswiftatruntime
+Version: 1.0.2
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 172
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 13.0), firmware (<< 17.0), com.opa334.altlist (>= 1.0.4)
+Filename: https://poomsmart.github.io/repo/debs/system/com.ps.noswiftatruntime_1.0.2_iphoneos-arm64.deb
+Size: 4378
+MD5sum: 793058ffed7da320d67b7b3ab5d9a5e4
+SHA1: d2bb669d69ef18b4f754bf68c5102a2c4559ba7b
+SHA256: 2c7954fbee62a8c3f6cabb8a0b3c65c36fb48f7e215e48c0547a07240d64ef65
+Section: Tweaks
+Description: Avoids crashing when inspecting runtime on apps with incompatible Swift classes on iOS <= 16.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/noswiftatruntime.html
+Name: NoSwiftAtRuntime
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/noswiftatruntime.json
+
+Package: com.ps.padgrid
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 192
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 7.0), preferenceloader, com.ichitaso.iconorder | me.nepeta.iconstate | com.eswick.iconlayoutmanager
+Conflicts: com.ps.pad56
+Replaces: com.ps.pad56
+Provides: com.ps.pad56
+Filename: https://poomsmart.github.io/repo/debs/springboard/com.ps.padgrid_1.2.0_iphoneos-arm64.deb
+Size: 8342
+MD5sum: 38c321245b48cf7778defdc1dd299702
+SHA1: c5197fdfb13ae4ad40f56a76ea63166d275d180e
+SHA256: e2246f7d79b2c9c54da737f120e087121d2c648fdc0b7eb0be1581eac0a76116
+Section: Tweaks
+Description: Increase home screen icon grid size for iPad.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/padgrid.html
+Name: PadGrid
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/padgrid.json
+
+Package: com.ps.polyfillscc
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 184
+Depends: firmware (>= 11.0), com.opa334.ccsupport, com.ps.polyfills (>= 1.11.0)
+Filename: https://poomsmart.github.io/repo/debs/app/polyfills/com.ps.polyfillscc_1.0.0_iphoneos-arm64.deb
+Size: 16014
+MD5sum: 99b0c9cc9d8b1ee111cb5df5c0e28ad9
+SHA1: 23ecae015fcea7464ec1f7d787b54d83e2ff4c39
+SHA256: 176f448ca2c65fdc5336b7e7f3a7d9f8ea42110cf40ab82c6e1c6aadc940abfe
+Section: Tweaks
+Description: Control Center toggle for Polyfills tweak.
+Author: PoomSmart
+Name: Polyfills CC Toggle
+
+Package: com.ps.quicknotesenabler
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 88
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), firmware (<< 16.0), gsc.ipad
+Filename: https://poomsmart.github.io/repo/debs/backport/com.ps.quicknotesenabler_1.2.0_iphoneos-arm64.deb
+Size: 3584
+MD5sum: a10a420a07fc3d11826f3fe0404fb811
+SHA1: 29805c18b80bfca302678475396ffdb53f1e3854
+SHA256: e305ba46b2af30cd62cb438f13ec6959302d2cc36df9071c879b087b8d5fe087
+Section: Tweaks
+Description: Enable Quick Notes on unsupported iPadOS 15 devices.
+Author: PoomSmart
+Name: Quick Notes Enabler
+
+Package: com.ps.smoothcursorios13
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate, firmware (>= 6.0)
+Conflicts: org.thebigboss.smoothcursor
+Filename: https://poomsmart.github.io/repo/debs/keyboard/com.ps.smoothcursorios13_0.0.1_iphoneos-arm64.deb
+Size: 2984
+MD5sum: 8998472b4706063d7513b62483a4aa59
+SHA1: 7bf3543ddedccc2af54f65ac498ea45317246bf4
+SHA256: a0d6d8dccd184fae9ccde5da0babe9b51af62312a862ad17eccf5d5e0bbe1e5b
+Section: Tweaks
+Description: Office 2013-styled cursor animation.
+Author: PoomSmart
+Name: SmoothCursor (iOS 13+)
+
+Package: com.ps.smoothkb
+Version: 1.0.3
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 168
+Depends: mobilesubstrate, firmware (>= 7.0)
+Conflicts: org.thebigboss.smoothpop
+Filename: https://poomsmart.github.io/repo/debs/keyboard/com.ps.smoothkb_1.0.3_iphoneos-arm64.deb
+Size: 3638
+MD5sum: 8c3263992edcd8f75491cf04d1931772
+SHA1: 3ef8bd2337300f610825c6b147cded90888919ab
+SHA256: 7d5d7bdbb31e3ddedfa8591d0837613425504eb3786eaeeb93caefd4e2d6ff6b
+Section: Tweaks
+Description: Fade animation across keyboard typing.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/smoothkb.html
+Name: SmoothKB
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/smoothkb.json
+
+Package: com.ps.tapvideoconfig
+Version: 1.0.4
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 172
+Depends: mobilesubstrate, firmware (>= 11.0)
+Conflicts: com.spicat.tapvideoconfig
+Replaces: com.spicat.tapvideoconfig
+Provides: com.spicat.tapvideoconfig
+Filename: https://poomsmart.github.io/repo/debs/camera/com.ps.tapvideoconfig_1.0.4_iphoneos-arm64.deb
+Size: 8800
+MD5sum: 4074465a4adc3468fdf88bea1b19a3bd
+SHA1: 72d43c36717230a99469703440aee9c5b2071f70
+SHA256: 1cf74f920cbfbbe0e685f542d4b6af71901f65f77217b7d34d70299eeda0f62e
+Section: Tweaks
+Description: Changes video configuration directly in iOS Camera app.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/tapvideoconfig.html
+Name: TapVideoConfig
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/tapvideoconfig.json
+
+Package: com.ps.youmusicpip
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 72
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0), firmware (>= 14.0) | gsc.ipad | com.cabralcole.forceinpicture | com.ps.forceinpicture
+Filename: https://poomsmart.github.io/repo/debs/youtube/youmusicpip/com.ps.youmusicpip_1.1.0_iphoneos-arm64.deb
+Size: 8368
+MD5sum: 4c2a948d853f2f4600a060eb19d277c7
+SHA1: 762a3d68778c3ad774be36e40e062898e7287f3f
+SHA256: 6649491a1a91beb8412bec17e3ea80c2aba1f06e755eda0af65522ca6a895490
+Section: Tweaks
+Description: Enable native PiP in iOS YouTube Music app.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/youmusicpip.html
+Name: YouMusicPiP
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/youmusicpip.json
+
+Package: com.ps.youslider
+Version: 1.4.1
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 240
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 13.0), ws.hbang.alderis (>= 1.2)
+Filename: https://poomsmart.github.io/repo/debs/youtube/youslider/com.ps.youslider_1.4.1_iphoneos-arm64.deb
+Size: 37798
+MD5sum: eeb2439a67c88971c0119780f161e647
+SHA1: cb10d5efdd6a05004a4073f930ad291779d2e2d4
+SHA256: 49aa956f45bf4e023ecc0ef41b99d2c434851c01b73c0f59c65abad82e2ef380
+Section: Tweaks
+Description: Customizes YouTube video slider and scrubber.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/youslider.html
+Name: YouSlider
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/youslider.json
+
+Package: com.ps.ytanotherminiplayer
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 72
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/com.ps.ytanotherminiplayer_1.0.0_iphoneos-arm64.deb
+Size: 2392
+MD5sum: 8cea1aad9c0ec5f1620a82b3516de38a
+SHA1: db25d056837b27c7e272dc274b1af1f08d1fe80b
+SHA256: d75b6c22f6cd2c0ba69309ca9a8b30047ea7f1a8ca8660148e7c4600691a7b53
+Section: Tweaks
+Description: Uses an alternative YouTube miniplayer style.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytanotherminiplayer.html
+Name: YTAnotherMiniplayer
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytanotherminiplayer.json
+
+Package: com.ps.ytautofullscreen
+Version: 1.0.4
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 56
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/com.ps.ytautofullscreen_1.0.4_iphoneos-arm64.deb
+Size: 2874
+MD5sum: 6ea3333bd272af4688fe7d4d4871d037
+SHA1: 29a44941418b6b3462f4a7f99b0b136c590bca24
+SHA256: 54ca41e0b5d92874b91d6d475c658c8724787531f1e5213d6132ff4635b0ef2a
+Section: Tweaks
+Description: Automatically play videos in full screen.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytautofullscreen.html
+Name: YTAutoFullScreen
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytautofullscreen.json
+
+Package: com.ps.ytdarker
+Version: 1.0.3
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 72
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/com.ps.ytdarker_1.0.3_iphoneos-arm64.deb
+Size: 3000
+MD5sum: 66396b6612d0159b0b62b631ccc83f74
+SHA1: 468aaf51cf4ae73d2e0a0c1b94f30e2042495127
+SHA256: d6b592784b98dcb607e375e421e5f9f433bfa40cf6cb73fbfca98c88cebf6893
+Section: Tweaks
+Description: Enable native darker dark mode on YouTube.
+Author: PoomSmart
+Name: YTDarker
+
+Package: com.ps.ytmabconfig
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 160
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/ytmabconfig/com.ps.ytmabconfig_1.1.0_iphoneos-arm64.deb
+Size: 22266
+MD5sum: 76609d8c1170b23129493291a6961dbc
+SHA1: 7c494861697f33090406a38697e976fd7d86820e
+SHA256: 7788c576ac9616f3ca9ce3d3996b4c7f94915461d8eea5847f2552d741bca9a5
+Section: Tweaks
+Description: Configure A/B features in iOS YouTube Music app.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytmabconfig.html
+Name: YTMABConfig
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytmabconfig.json
+
+Package: com.ps.ytnopaidpromo
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 72
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/com.ps.ytnopaidpromo_1.0.0_iphoneos-arm64.deb
+Size: 2882
+MD5sum: 10564c2db2bc3c0b9374ec372dd7e856
+SHA1: 74f1a265ddd90a6091ddcd62301f8fe5c7f500ff
+SHA256: fe7def5a9f2d885b55aaad69d42c35005a4df21648cf2a1b150dbc0e5ae38423
+Section: Tweaks
+Description: Remove "Include paid promotion" banner from videos on YouTube app.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytnopaidpromo.html
+Name: YTNoPaidPromo
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytnopaidpromo.json
+
+Package: com.ps.ytsilentvote
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 72
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/com.ps.ytsilentvote_1.0.1_iphoneos-arm64.deb
+Size: 2802
+MD5sum: 3e5713deb8d87fb7ea8ebdb8cb2b8e68
+SHA1: ac9ce74d92377f88f223e1425760cd17bcab8197
+SHA256: d0c697f989a181c963010635fedddc3f8b88946b1592055176c2bf3dceaa211b
+Section: Tweaks
+Description: No messages will pop up as you like/dislike videos.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytsilentvote.html
+Name: YTSilentVote
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytsilentvote.json
+
+Package: com.ps.ytvideooverlay
+Version: 2.3.11
+Architecture: iphoneos-arm64
+Maintainer: PoomSmart
+Installed-Size: 152
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Filename: https://poomsmart.github.io/repo/debs/youtube/ytvideooverlay/com.ps.ytvideooverlay_2.3.11_iphoneos-arm64.deb
+Size: 17192
+MD5sum: 0ce4856ce11e4c84600bd3e55e46679a
+SHA1: 710dd05bab88e17dafb503fda56fb75dfe1b88cd
+SHA256: 6fddaa832cdfb5543da0c8aa17fe7570c933a418aad2f6925628b306502816d0
+Section: Tweaks
+Description: A helper tweak to add buttons on YouTube video overlay.
+Author: PoomSmart
+Depiction: https://poomsmart.github.io/repo/depictions/ytvideooverlay.html
+Name: YTVideoOverlay
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/ytvideooverlay.json
+
+Package: com.ratnik00.nextclock
+Name: NextClock
+Description: Animated Lock Screen clocks for rootless iOS 15-18. iOS 16-18 support is experimental.
+Maintainer: ratnik00
+Author: ratnik00
+Section: Tweaks
+Depends: firmware (>= 15.0), firmware (<< 19.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Icon: https://media.havoc.app/6addc204265f6de0ce8da24a
+Architecture: iphoneos-arm64
+Version: 1.2.0
+Installed-Size: 19212
+Size: 14588226
+MD5sum: 90f60305e12163fbe75bf5512c9d9cc4
+SHA256: 8e91de85b597330be331c29ced4949b2d6d8961c92b546f19e15e8b743a44e0f
+Filename: https://havoc.app/api/download/package/6af7575785a5b68f6eae70b3/com.ratnik00.nextclock_1.2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/nextclock
+SileoDepiction: https://havoc.app/package/nextclock/depiction.json
+
+Package: com.rob311.albumarticondodger
+Version: 0.0.2
+Architecture: iphoneos-arm64
+Maintainer: rob311 <rob@rob311.com>
+Installed-Size: 152
+Depends: mobilesubstrate, firmware (>= 14), firmware (<= 16)
+Filename: https://cydia.rob311.com/repo/deb/albumarticondodger/com.rob311.albumarticondodger_0.0.2_iphoneos-arm64.deb
+Size: 5366
+MD5sum: 78e55229e07bcbc8b5cb500991dd1e7b
+SHA1: 1dd8d728e6960f1e1303718c4bc3dba37000d82a
+SHA256: e24baebddebb5287fb8123d1c4bda16bf96b9ca85332b72bc43bcc39cabc81c0
+Section: Tweaks
+Description: **iOS 14-15 only** Removes the App icon from the native Now Playing view and adds the App name to the Device label.
+Author: rob311 <rob@rob311.com>
+Name: AlbumArtIconDodger
+
+Package: com.rob311.drago
+Version: 00.0.3
+Architecture: iphoneos-arm64
+Maintainer: rob311 <rob@rob311.com>
+Installed-Size: 216
+Depends: mobilesubstrate, firmware (>= 10.0)
+Filename: https://cydia.rob311.com/repo/deb/Drago/com.rob311.drago_00.0.3_iphoneos-arm64.deb
+Size: 12202
+MD5sum: cef6916b91c09ca62b1b372ac49ec5fe
+SHA1: 28b7a03fabc57b4369f9f4eafea9d1fc114b8edd
+SHA256: 5a7a32b5f68ba4ee7cb5ce9494754773d4046174811eab52080f2f96f98c07a7
+Section: Tweaks
+Description: Full karma scores and the exact sign up date added to the profile view in the Apollo reddit app.
+Author: rob311 <rob@rob311.com>
+Name: Drago
+
+Package: com.rob311.volskip11
+Version: 1.5.0
+Architecture: iphoneos-arm64
+Maintainer: rob311 <rob@rob311.com>
+Installed-Size: 152
+Depends: mobilesubstrate, firmware (>= 11.0)
+Filename: https://cydia.rob311.com/repo/deb/Volskip11/com.rob311.volskip11_1.5.0_iphoneos-arm64.deb
+Size: 11800
+MD5sum: f4dae6c0955b28a1b94004e866e37125
+SHA1: c7185d313c94a5ba8857960728a73a8cf29b394a
+SHA256: 78ba076a74aa3b90c17d4e76402ae029310c1a44af3c915e367c01469ceb20af
+Section: Tweaks
+Description: Skip tracks by holding the Volume buttons. Play/Pause by holding both Volume Buttons. Non-X devices have extra functions. Home + Volume buttons override Volskip11. Lock + Volume Up = Max Volume, Lock + Volume Down = Min Volume (Ringer)/ Mute (Media). Works with All 11.x.x - 15.x.x
+Author: rob311 <rob@rob311.com>
+Name: VolSkip11
+
+Package: com.saihgupr.remotecompanion
+Name: RemoteCompanion
+Depends: mobilesubstrate, openssh-client, sshpass
+Suggests: com.opa334.ccsupport
+Description: A modern Activator replacement for rootless and rootful jailbreaks. Bind triggers like Touch ID, Power/Volume buttons, and Status Bar gestures to system actions, Siri automation, and custom TCP commands. Supports arm64 and arm64e devices across iOS 14+. https://github.com/saihgupr/RemoteCompanion
+Icon: https://media.havoc.app/6ae78fb3c502bde6fbc2745f
+Maintainer: 9e4v
+Author: 9e4v
+Section: Tweaks
+Depiction: https://havoc.app/depiction/remotecompanion
+SileoDepiction: https://havoc.app/package/remotecompanion/depiction.json
+Architecture: iphoneos-arm64
+Version: 4.6.1
+Installed-Size: 8548
+Size: 1938734
+MD5sum: f3d6880a8045b4cf3079c20f3f5fa471
+SHA256: eb6e7babe9cb6e313636e2c7da119083a8a0ca479a41e6eba703cf202701461a
+Filename: https://havoc.app/api/download/package/6b0c2e516eb9a4f2913d3b54/com.saihgupr.remotecompanion_4.6.1_iphoneos-arm64.deb
+
+Package: com.sop.killapps
+Version: 1.7.8
+Architecture: iphoneos-arm64
+Maintainer: SOPPPra
+Installed-Size: 432
+Depends: mobilesubstrate, preferenceloader, com.spark.libsparkapplist, com.mrgcgamer.libgcuniversal
+Filename: https://cydia.ichitaso.com/debs/com.sop.killapps_1.7.8_iphoneos-arm64.deb
+Size: 165448
+MD5sum: fcc2ee17e1acdbba6f34b02ee79e08c6
+SHA1: dc09741987f149f142c2a652d6400e35d803dcab
+SHA256: fc0ee0a7e099aee8ef42b100a29f5cf8083c19c3bf40872dc40c49e5e4715093
+Section: Tweaks
+Description: Customize your app switcher with a variety of options, including the ability to close apps with a downswipe, adding buttons, a grid switcher, and many other features.
+Author: SOPPPra
+Icon: https://i.postimg.cc/hGzV6VSP/icon.png
+Name: killapps
+SileoDepiction: https://sopppra.mooo.com/depictions/com.sop.killapps.json
+
+Package: com.sop.settingsrevamp
+Version: 3.0.1
+Architecture: iphoneos-arm64
+Maintainer: SOPPPra
+Installed-Size: 888
+Depends: mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, firmware (>= 14)
+Conflicts: com.creaturecoding.shuffle, com.trappledestek.ikset, pro.ikghd.iksettings, xyz.cypwn.settingswidgets, org.mr.settingswidgets, com.trappledestek.settingswidgets, com.shepgoba.settingswidgets, zb.preferenceloader
+Filename: https://cydia.ichitaso.com/debs/com.sop.settingsrevamp_3.0.1_iphoneos-arm64.deb
+Size: 206226
+MD5sum: b0ec9be7663c423da1c2b60c680d0a9e
+SHA1: d234ba43ca25b48824a04017b2252f9b575459df
+SHA256: 4830d1d2765000746965d7d52d58e1d4f7d74934555a2cb154fa4c8216eb986f
+Section: Tweaks
+Description: Customize the ios settings page
+Author: SOPPPra
+Depiction: https://sopppra.mooo.com/depictions/web/com.sop.settingsrevamp.html
+Icon: https://i.postimg.cc/ry1s499R/icon-3x.png
+Name: SettingsRevamp
+SileoDepiction: https://sopppra.mooo.com/depictions/com.sop.settingsrevamp.json
+
+Package: com.sop.tweakhub
+Version: 1.0.2
+Architecture: iphoneos-arm64
+Maintainer: SOPPPra
+Installed-Size: 464
+Depends: mobilesubstrate, com.mrgcgamer.libgcuniversal
+Filename: https://cydia.ichitaso.com/debs/com.sop.tweakhub_1.0.2_iphoneos-arm64.deb
+Size: 45912
+MD5sum: 38fbbea9394ded5ad47dda276e0eba36
+SHA1: 23ccf4ac967adbf489afa3b2c5eab6acc5772956
+SHA256: 6f00ebb98bd119904bb578b6d9433787fc00bb27616a37a3331b2b036c8b18fa
+Section: Tweaks
+Description: List all installed tweaks and access their settings directly. With this tweak, you can view a popup that displays all installed tweaks on your system. Quickly access the settings of each tweak with just a tap.
+Author: SOPPPra
+Icon: https://i.postimg.cc/pd0ZkKZJ/tweakhub.png
+Name: TweakHub
+SileoDepiction: https://sopppra.mooo.com/depictions/com.sop.tweakhub.json
+
+Package: com.spark.ccmusicartwork
+Name: CCMusicArtwork
+Depends: mobilesubstrate
+Description: Shows album artwork behind the music module in the iOS 11-13 control center
+Maintainer: Spark
+Author: Spark
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 2.4.0-rootless
+Installed-Size: 656
+SHA256: be07beec084801d807a9922c2b985257b9df101c34aa0e12db2ce3ffa9618fdd
+SHA1: 408ae96d1e155272462516471e530df76bc53f86
+MD5sum: 1b10d08b964469e9c7b902abbeb0b123
+Depiction: https://www.sparkdev.me/package/com.spark.ccmusicartwork
+SileoDepiction: https://www.sparkdev.me/sileo/com.spark.ccmusicartwork
+Size: 254318
+Filename: https://sparkdev.me/download/com.spark.ccmusicartwork/2.4.0-rootless.deb
+Icon: https://www.sparkdev.me/package-logo/com.spark.ccmusicartwork
+Tag: purpose::extension
+
+Package: com.spark.laetus
+Name: Laetus
+Depends: mobilesubstrate, preferenceloader, com.spark.libsparkcolourpicker (>= 1.0.1)
+Description: Unparalleled Keyboard Customisation
+Maintainer: Spark
+Author: Spark
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 3.5.1-rootless
+Installed-Size: 1828
+SHA256: b0df3116eba0a73f83c85443d212ff4a2885dcc73b507f746abf12e58459e3b2
+SHA1: ca833f05671b6828386387b11c4525e5d57ef661
+MD5sum: dda37dcbcc2c5522620f8481c8d7c43e
+Depiction: https://www.sparkdev.me/package/com.spark.laetus
+SileoDepiction: https://www.sparkdev.me/sileo/com.spark.laetus
+Size: 835356
+Filename: https://sparkdev.me/download/com.spark.laetus/3.5.1-rootless.deb
+Icon: https://www.sparkdev.me/package-logo/com.spark.laetus
+Tag: purpose::extension
+
+Package: com.sugiuta.mochi15
+Name: Mochi15
+Description: Beautiful UI music player for iOS15.
+Maintainer: sugiuta <sugi.uta_1203@icloud.com>
+Author: sugiuta <sugi.uta_1203@icloud.com>
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, ws.hbang.common, ws.hbang.alderis
+Icon: https://media.havoc.app/6432f2b5c98f758f6f09bc46
+Architecture: iphoneos-arm64
+Version: 1.0.3
+Installed-Size: 612
+Size: 133948
+MD5sum: 7a21d9d03eafb5d6bc25a226015fd735
+SHA256: 917d8b038af9a3adf2ae07f00b95ef8177b2a494318440e78339ee80efa04587
+Filename: https://havoc.app/api/download/package/6592a7cb2f9da554376456c8/com.sugiuta.mochi15_1.0.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/mochi15
+SileoDepiction: https://havoc.app/package/mochi15/depiction.json
+
+Package: com.sugiuta.rena
+Name: Rena
+Description: Open favorite applications from lock screen for iOS15.
+Maintainer: sugiuta <sugi.uta_1203@icloud.com>
+Author: sugiuta <sugi.uta_1203@icloud.com>
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, com.opa334.altlist, ws.hbang.common
+Icon: https://media.havoc.app/64396e6645d40f4b5077d95a
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 416
+Size: 62968
+MD5sum: eb70efdd28c9df2ef9323ccad1d8b994
+SHA256: b6f9d3dd21b2b41530a1a54434eaa3177685c783f6e5f51deca07391f044cfc5
+Filename: https://havoc.app/api/download/package/64d90f100e42985668dc957e/com.sugiuta.rena_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/rena
+SileoDepiction: https://havoc.app/package/rena/depiction.json
+
+Package: com.t4mag0.bezelifylite
+Name: Bezelify Lite
+Description: Every screenshot, instantly framed in a phone mockup. Free version with Notchless, Notch and Dynamic Island styles. Get Bezelify Pro for everything else.
+Maintainer: T4MAG0 <jhebautistatajan88@gmail.com>
+Author: T4MAG0 <jhebautistatajan88@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/6aee370a528610990a4da6de
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.t4mag0.bezelifypro, com.t4mag0.bezelify
+Replaces: com.t4mag0.bezelify
+Architecture: iphoneos-arm64
+Version: 1.2.3
+Installed-Size: 4484
+Size: 1231144
+MD5sum: 2d2ec8c0b47e7a5558acd814c53c83cb
+SHA256: 2f42bdfe538d0a8d526bca8061d07cca7e640d4e816ef2fda76a94ee3b6af10c
+Filename: https://havoc.app/api/download/package/6afa33331ae201ff0edbdc70/com.t4mag0.bezelifylite_1.2.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/bezelifylite
+SileoDepiction: https://havoc.app/package/bezelifylite/depiction.json
+
+Package: com.tako3s.printemps
+Name: Printemps
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Conflicts: ch.mdaus.utils, com.johnzaro.perfectmusic13, com.p2kdev.tinywidget, com.p2kdev.tinywidget14
+Description: Very small music widget
+Maintainer: tako3s
+Author: tako3s
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 2.0.2
+Installed-Size: 428
+Size: 37346
+MD5sum: 4dcbdfc63a4337e039ae3e8a017896ff
+SHA256: 99f10a1b5aa22151a1e09e9bf36f22893a135d1763fe8e9b388d3d083e00eb19
+Filename: https://havoc.app/api/download/package/6aa0070572e873d5dde989e5/com.tako3s.printemps_2.0.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/printemps
+SileoDepiction: https://havoc.app/package/printemps/depiction.json
+Icon: https://media.havoc.app/633ff3aee765cfee3e56927e
+
+Package: com.xsxs18.lumenboard
+Name: LumenBoard
+Description: Icon theme engine for iOS 17 - 26. Works with SnowBoard, Anemone and WinterBoard themes.
+Maintainer: xsxs18 <xsxs16@proton.me>
+Author: xsxs18 <xsxs16@proton.me>
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 17.0)
+Provides: com.spark.snowboard, com.anemonetheming.anemone, winterboard
+Conflicts: com.spark.snowboard, com.anemonetheming.anemone, winterboard, com.artikus.neonboard, com.xsxs18.neonboard, com.xsxs18.avalanche, com.xsxs18.lumen
+Replaces: com.xsxs18.avalanche, com.xsxs18.lumen
+Architecture: iphoneos-arm64
+Version: 1.0.3
+Installed-Size: 748
+Icon: https://media.havoc.app/6ab93a1ef180aae76820689b
+Size: 91782
+MD5sum: 402c2086f99ab9dfb703860c38133d60
+SHA256: fae67fbc062b443be01246a46e32eca9e30ac5856c9289a805a89a3862ea8df3
+Filename: https://havoc.app/api/download/package/6ad748c084eafe5d7d17904f/com.xsxs18.lumenboard_1.0.3_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/lumenboard
+SileoDepiction: https://havoc.app/package/lumenboard/depiction.json
+
+Package: com.xsxs18.tweakpilot
+Name: TweakPilot
+Description: Floating control panel for your tweaks, device stats and quick actions.
+Maintainer: xsxs18 <xsxs16@proton.me>
+Author: xsxs18 <xsxs16@proton.me>
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000)
+Homepage: https://github.com/xsxs18-dev/Tweakpilot
+Architecture: iphoneos-arm64
+Version: 1.2.2
+Installed-Size: 416
+Size: 39246
+MD5sum: ce89716b6114a64014fba196bf94304c
+SHA256: 87c392e2cf14ad75f64ee801dda527208f9bcfb2f2341618c754f211de9aeeb2
+Filename: https://havoc.app/api/download/package/6ab778910d4754aea94edb24/TweakPilot_1.2.2-build22_rootless.deb
+Depiction: https://havoc.app/depiction/tweakpilot
+SileoDepiction: https://havoc.app/package/tweakpilot/depiction.json
+Icon: https://media.havoc.app/6ab77c970d4754aea94ef6f5
+
+Package: com.yves.crescendo
+Name: Crescendo
+Description: Brings back the Lock Screen volume slider Adds the volume slider back to the Lock Screen and the Dynamic Island.
+Maintainer: Yves
+Author: Yves
+Homepage: https://github.com/Yves000/Crescendo
+Section: Tweaks
+Depends: ellekit | mobilesubstrate (>= 0.9.5000), firmware (>= 16.0), preferenceloader
+Architecture: iphoneos-arm64
+Version: 1.1.1
+Installed-Size: 672
+Size: 118412
+MD5sum: 188c406dcb29b854903fb66f16b3112f
+SHA256: 8a632f3266b6cb7215ed023ce2be19dfcdde81edd17e1c382029d291703792a4
+Filename: https://havoc.app/api/download/package/6a84c058f3b9ae8e535924f0/com.yves.crescendo_1.1.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/crescendo
+SileoDepiction: https://havoc.app/package/crescendo/depiction.json
+Icon: https://media.havoc.app/6a7d5a010dc6f01051aa6dd6
+
+Package: com.yves.nextup3
+Name: NextUp 3
+Description: See and skip the upcoming track right from the now-playing UI Works with Apple Music, Apple Podcasts, YouTube, YouTube Music, Spotify and SoundCloud on iOS 14.2 - 26, in the Lock Screen, Control Center and Dynamic Island.
+Maintainer: Yves
+Author: Yves
+Homepage: https://github.com/Yves000/NextUp3
+Section: Tweaks
+Depends: ellekit | mobilesubstrate (>= 0.9.5000), firmware (>= 14.2), com.opa334.libsandy, preferenceloader
+Architecture: iphoneos-arm64
+Version: 1.2
+Installed-Size: 1260
+Size: 251056
+MD5sum: 993d00b0ac6a62a1c51b45b034778895
+SHA256: f06e89b1f6dc292a707a37d4f45be229fd3cab996629415b2b246f9c6d367163
+Filename: https://havoc.app/api/download/package/6aa650cbd0c440dd42b79136/com.yves.nextup3_1.2_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/nextup3
+SileoDepiction: https://havoc.app/package/nextup3/depiction.json
+Icon: https://media.havoc.app/6a7c6e94c1748523df958859
+
+Package: cum.0xilis.badger
+Name: Badger
+Version: 1.2.1-1
+Architecture: iphoneos-arm64
+Description: Notification badges. Reimagined.
+Maintainer: 0xilis <QuickUpdateShortcutSupport@protonmail.com>
+Author: 0xilis <QuickUpdateShortcutSupport@protonmail.com>
+Section: Tweaks
+Depends: firmware (>= 15.0)
+Conflicts: com.mtac.quasar
+Size: 5378096
+MD5sum: 75b6c1bd423a14b0174d816c44612d70
+SHA256: de3a90855d5cf6e5aaf39e4c6cc5a534eeea5d5f7a367d6f330362c88073a0ac
+Filename: https://havoc.app/api/download/package/642463679763c1ea0af5920e/Badger-1.2.1-1-Fugu15Max.deb
+Depiction: https://havoc.app/depiction/badger
+SileoDepiction: https://havoc.app/package/badger/depiction.json
+Icon: https://media.havoc.app/636183718847ad6b333eb95f
+
+Package: cum.0xilis.unsigncuts
+Name: Unsigncuts
+Author: 0xilis <QuickUpdateShortcutSupport@protonmail.com>
+Description: Import unsigned shortcut files
+Maintainer: 0xilis <QuickUpdateShortcutSupport@protonmail.com>
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 2.0
+Installed-Size: 1148
+Size: 818456
+MD5sum: 74fa5cf81ee256c481f2b3a594195dbf
+SHA256: 43f0030a17f319264f8b8fc736690c63a196a4f67ba02a19a2abc733ed7e669a
+Filename: https://havoc.app/api/download/package/643da18bf57bb7602abe2f60/cum.0xilis.unsigncuts_2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/unsigncuts
+SileoDepiction: https://havoc.app/package/unsigncuts/depiction.json
+Icon: https://media.havoc.app/63727c4423bb3d5d96d48cfd
+
+Package: dev.winterglass.badge-gloss
+Name: Badge Gloss
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Световой блик в верхней части счётчика.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.badge-gloss_1.0.0_iphoneos-arm64.deb
+Size: 1248
+SHA256: 520ca2965bfbfea0869791141ceb365b0f7c2d837f215dacdc0a7f5973b7850c
+MD5sum: 3783ce818fe1608172c42bc8f4fd3a9b
+
+Package: dev.winterglass.badge-orbit
+Name: Badge Orbit
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Светлая обводка счётчика уведомлений.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.badge-orbit_1.0.0_iphoneos-arm64.deb
+Size: 1252
+SHA256: a824f11eca3508c22fa7351894e960981d20da74da3b0095342d6240a94926bb
+MD5sum: cee56744d9eead1499e3ca14eb82d99a
+
+Package: dev.winterglass.badge-pearl
+Name: Badge Pearl
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Маленькая жемчужная точка у правого края счётчика.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.badge-pearl_1.0.0_iphoneos-arm64.deb
+Size: 1276
+SHA256: cd44ece4705a1c622fafb00f60e315475b7a192946166dc6b36d73c0d32b692f
+MD5sum: 236a7c953d3b5aae6f4fd568fcfae608
+
+Package: dev.winterglass.control-bezel
+Name: Control Bezel
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Двухслойная окантовка плиток.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.control-bezel_1.0.0_iphoneos-arm64.deb
+Size: 1240
+SHA256: 4f41c5a0599630352df9a6e257bff74e4ad28ff0cae98ac63ba83d64b00d5d8e
+MD5sum: e0983c37dbed6fc6aa5f7e7ff098692e
+
+Package: dev.winterglass.control-cut
+Name: Control Cut
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Открытые уголки вокруг плиток Пункта управления.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.control-cut_1.0.0_iphoneos-arm64.deb
+Size: 1280
+SHA256: 6ad179d1104d74718853a63103967a4f7df8f6376db7c0b930db387ddfdcda85
+MD5sum: 9ca5d35f01f30f0310c7e9a35d7b64db
+
+Package: dev.winterglass.control-glow
+Name: Control Glow
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Голубая подсветка верхней кромки плиток.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.control-glow_1.0.0_iphoneos-arm64.deb
+Size: 1260
+SHA256: c738a9519dcc177fbbe1cc6a480f40172ad70d65877f1916c2828d7b9a1124f1
+MD5sum: 5db5eddd325238c344880f00bf8442d2
+
+Package: dev.winterglass.control-pin
+Name: Control Pin
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Тёплый штрих в верхнем левом углу плитки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.control-pin_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: aeb0e6dfab135833bd45e6146a31dc43c1e60a1575f4507be11770479f1fbf13
+MD5sum: 8d629fdcc726e69621bb3a6c60c44c47
+
+Package: dev.winterglass.core
+Name: Winter Glass Core
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: System
+Depends: firmware (>= 16.0), firmware (<< 17.0), mobilesubstrate | ellekit
+Description: Рендерер визуальных модулей Winter Glass для SpringBoard на iOS 16.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.core_1.0.0_iphoneos-arm64.deb
+Size: 11932
+SHA256: 182fc296f0f0fd8e3cfe68150c312221c7b50c009af6e5b1e7932a0371b3d01e
+MD5sum: a163e327a1af69028c29658160455f59
+
+Package: dev.winterglass.dock-glint
+Name: Dock Glint
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Мягкий световой блик в верхней части дока.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.dock-glint_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: 6f89871a1ba2e201d3764728711e992a3455db5ccd808cc35874cf11876d7c36
+MD5sum: 91b9fdb3230dffb07d1f9a98b2386479
+
+Package: dev.winterglass.dock-mist
+Name: Dock Mist
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Холодная полупрозрачная дымка на подложке дока.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.dock-mist_1.0.0_iphoneos-arm64.deb
+Size: 1260
+SHA256: 15e293bc5f2892596067df41c1a4880edb04eda9ecb530642e5b837b76e0e3c8
+MD5sum: a3579a2425c63b3ec314710edc98b0f6
+
+Package: dev.winterglass.dock-prism
+Name: Dock Prism
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Перелив от голубого к розовому вдоль нижней кромки дока.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.dock-prism_1.0.0_iphoneos-arm64.deb
+Size: 1300
+SHA256: 1d83435ca378b0b1348fdcfb0bb922b25041ed8b11ce1349a869e31c6a22f9af
+MD5sum: da24f11186966c23b52c0a05d74abf33
+
+Package: dev.winterglass.dock-rails
+Name: Dock Rails
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Парные мятные штрихи по бокам дока.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.dock-rails_1.0.0_iphoneos-arm64.deb
+Size: 1244
+SHA256: 798923b1d8ee10f3a5101a71220be32d2194383295f1a6f2185894201485a41f
+MD5sum: 5eb18c1133172f4271c835a61e9e7776
+
+Package: dev.winterglass.dock-rim
+Name: Dock Rim
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Тонкий светлый контур по периметру дока.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.dock-rim_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: acfd2b6d7ac760033e9bdf2608c0edb403ae0bcb23e826db1fe333ae72da3baa
+MD5sum: fa403ab03b3d3c05ea1117ec2fd66eaa
+
+Package: dev.winterglass.folder-caption
+Name: Folder Caption
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Короткое подчёркивание имени открытой папки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.folder-caption_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: 2eae8aef50ccdddf0e741d731717496ad04e9ea68686d2a4dd51b551b1027815
+MD5sum: c29751b909566ef11b66da4f0d89172b
+
+Package: dev.winterglass.folder-constellation
+Name: Folder Constellation
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Три сиреневые точки вдоль нижнего края значка папки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.folder-constellation_1.0.0_iphoneos-arm64.deb
+Size: 1300
+SHA256: 36d1d8f32511e5596fa46408e0e5057e1c640a7aaa51b4214bba37754d6a4311
+MD5sum: 2a8c49cdf81f9a06a770e284601ecb4f
+
+Package: dev.winterglass.folder-orbit
+Name: Folder Orbit
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Двойная тонкая рамка на значке папки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.folder-orbit_1.0.0_iphoneos-arm64.deb
+Size: 1244
+SHA256: 415c1a290eaf60050a78bd614b6acf420ca2d59d391d8543e1e11d509310cfbd
+MD5sum: ed8f5437e002a98102880fca52ad56d5
+
+Package: dev.winterglass.folder-tab
+Name: Folder Tab
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Янтарный язычок на верхней кромке значка папки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.folder-tab_1.0.0_iphoneos-arm64.deb
+Size: 1272
+SHA256: a2992c37202369f6f22b587ada762e700b8de1d057cb678a90e28da81f4dced4
+MD5sum: 21184c7718683663db22949073c7c25d
+
+Package: dev.winterglass.folder-wash
+Name: Folder Wash
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Мягкий градиент на фоне открытой папки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.folder-wash_1.0.0_iphoneos-arm64.deb
+Size: 1256
+SHA256: 788ce85d5ea6b56b0651d71b969643f8d628a032b1dfb66cd2a25a9d2d73065c
+MD5sum: 4c32ea1c832bb2c20d83f9ee19f435ea
+
+Package: dev.winterglass.label-film
+Name: Label Film
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Полупрозрачная тёмная подложка для подписей приложений.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.label-film_1.0.0_iphoneos-arm64.deb
+Size: 1292
+SHA256: 32317f809789c25add15432775373f0490591171b002fbcfc7a80ace39bdef9d
+MD5sum: 567ed9cd093cb391c49823413ad42faa
+
+Package: dev.winterglass.label-line
+Name: Label Line
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Короткая линия под названием приложения.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.label-line_1.0.0_iphoneos-arm64.deb
+Size: 1264
+SHA256: c40733ee06e409f28a2fa5373631ea3d9d23b8adf24790a0c97f835b7bc8ce7e
+MD5sum: f1ddcdd526d83d46386a707f0c048a30
+
+Package: dev.winterglass.lock-crescent
+Name: Lock Crescent
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Синяя дуга на нижней половине быстрой кнопки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.lock-crescent_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: dd4d184f04bf4fd7b698dfb6dadd525460b1950f3f5233e2f11c00a36346ef4e
+MD5sum: 2ec1051a5345e15f3a7836d5bf6117c0
+
+Package: dev.winterglass.lock-halo
+Name: Lock Halo
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Светлое кольцо вокруг быстрых кнопок экрана блокировки.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.lock-halo_1.0.0_iphoneos-arm64.deb
+Size: 1292
+SHA256: 71df6f33ea25b1d58e5209adedeed3724d6f3d4104dbc4b3b95c8ba5c93c216d
+MD5sum: 78b5ae3a9e77b3701a277111d62d8c6b
+
+Package: dev.winterglass.magisk
+Name: Magisk
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Utilities
+Depends: firmware (>= 16.0), apt, uikittools
+Description: Независимый клиент APT для iOS. Каталог, источники, установленные пакеты и планы операций.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.magisk_1.0.0_iphoneos-arm64.deb
+Size: 83884
+SHA256: c00c67c72bc0b911766315911ec00031269ba6855506241736333474e039b924
+MD5sum: d1551af8152c2e19fb1538563e825e68
+
+Package: dev.winterglass.notice-corners
+Name: Notice Corners
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Четыре коротких угловых штриха у баннера.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.notice-corners_1.0.0_iphoneos-arm64.deb
+Size: 1276
+SHA256: df1c5323eba0204151e07390d6b4916ea74615cfa4d647af0c77eed947f273fc
+MD5sum: 3f4d6e2a39e68b10cb7e74f6508b471e
+
+Package: dev.winterglass.notice-frost
+Name: Notice Frost
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Лёгкая холодная дымка на карточке уведомления.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.notice-frost_1.0.0_iphoneos-arm64.deb
+Size: 1280
+SHA256: 5350dc43aebd6d0b31827597bcba39dd3276b8f173a698295a4a6f219cb81b86
+MD5sum: aa65c5a361ecbbef2dd364ca4ac91fcb
+
+Package: dev.winterglass.notice-rail
+Name: Notice Rail
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Бирюзовая вертикальная метка сбоку уведомления.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.notice-rail_1.0.0_iphoneos-arm64.deb
+Size: 1280
+SHA256: 54b5bfcf22f121b46607f022ce6ea5dfd24ab40231f50f515d4fffcf2d46de3e
+MD5sum: 8b88a2be1b2eb317ef967f81602e367d
+
+Package: dev.winterglass.notice-seam
+Name: Notice Seam
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Тонкая сиреневая линия снизу карточки уведомления.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.notice-seam_1.0.0_iphoneos-arm64.deb
+Size: 1284
+SHA256: 8552afdf7b06ad7ec71804cc981d0f8520d44f095dac0d6ebc79b68d56fc3cfe
+MD5sum: 3c493ce3d04773cd94a543a461e269ca
+
+Package: dev.winterglass.page-track
+Name: Page Track
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Тёмная капсула под индикатором страниц.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.page-track_1.0.0_iphoneos-arm64.deb
+Size: 1268
+SHA256: 7e922fc7c7a366ff6f1da5e6a7e55b4e62a7b288b18ae9535a059764916f9856
+MD5sum: 1f76890f533b93f6c823c5a3c330b0f1
+
+Package: dev.winterglass.page-wings
+Name: Page Wings
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Две короткие светлые линии у краёв индикатора страниц.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.page-wings_1.0.0_iphoneos-arm64.deb
+Size: 1276
+SHA256: 3ec86d2653a8d6a938e92b8ab94d58e4b57d3bab38170cef39b0b93ae2f28644
+MD5sum: c18ff545129a7e9c27cf429baf4ead25
+
+Package: dev.winterglass.switcher-caption
+Name: Switcher Caption
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Мятная метка рядом с заголовком в переключателе.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.switcher-caption_1.0.0_iphoneos-arm64.deb
+Size: 1304
+SHA256: d18a48eaaa49b82772c0b510ce74f398b4816daaa19ce3f2df0eac8328342bab
+MD5sum: f3c54db8dd572186bd91cc6a8deca74a
+
+Package: dev.winterglass.switcher-frame
+Name: Switcher Frame
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Лёгкий контур на карточке в переключателе приложений.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.switcher-frame_1.0.0_iphoneos-arm64.deb
+Size: 1300
+SHA256: 40fb1313f0e09a28b304e1c8d5b8d157a9e000d60d00fe4b66a4985fa1922d2c
+MD5sum: cc0546583f3fb892cc4276bccd3f1aa9
+
+Package: dev.winterglass.switcher-grip
+Name: Switcher Grip
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Winter Glass
+Author: Winter Glass
+Section: Tweaks
+Depends: dev.winterglass.core (= 1.0.0)
+Description: Короткая ручка сверху карточки приложения.
+Homepage: https://github.com/ermolajkinv-creator/WinterInstaller/tree/winter-glass
+Filename: pool/dev.winterglass.switcher-grip_1.0.0_iphoneos-arm64.deb
+Size: 1264
+SHA256: 5fe139a4f1594fe97b9b36c2fabdc596bd601f353cdca8816b037681641e3446
+MD5sum: ffa7b2a0ac095acd6eb5d38a2ef8a163
+
+Package: dr.erast.witcher
+Name: Witcher
+Description: Magical iOS App Switcher 
+Maintainer: Matoi
+Author: Matoi
+Section: Tweaks
+Dev: Erast
+Depends: mobilesubstrate, firmware (>= 14.0), firmware (<= 15.6.1)
+Icon: https://media.havoc.app/667d7040e174bfa929814bfe
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 4456
+Size: 1505736
+MD5sum: 823d1fca96a1b444abd593a0dbc2c22f
+SHA256: 24a108ddfc98eeaa66ef97322ce97c6a500cea7f3770d30aa088cd76e59cbce6
+Filename: https://havoc.app/api/download/package/668803f2b31c69deb5ee0727/dr.erast.witcher_1.0.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/witcher
+SileoDepiction: https://havoc.app/package/witcher/depiction.json
+
+Package: eg.anubistweaks.neatmenu
+Name: Neatmenu
+Description: Hide some buttons from text selection menu
+Maintainer: AnubisTweaks <pixellark@gmail.com>
+Author: AnubisTweaks <pixellark@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0)
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Installed-Size: 404
+Size: 32720
+MD5sum: b24f6394ee6339537f3e06d113baafe0
+SHA256: c0f754a0dc17c1d3c900f2614ff5c80a6578bddc48988516033c53f39d204736
+Filename: https://havoc.app/api/download/package/6921f13302369146f93bdb2b/eg.anubistweaks.neatmenu_1.0.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/neatmenu
+SileoDepiction: https://havoc.app/package/neatmenu/depiction.json
+Icon: https://media.havoc.app/69220d4602369146f93c612c
+
+Name: ActivityAction
+Package: jp.r-plus.activityaction2
+Depends: firmware (>= 11.0), com.opa334.altlist, jp.r-plus.menusupport
+Conflicts: jp.r-plus.activityaction
+Section: Tweaks
+Description: Text instruction to URL or JavaScript.
+Dev: rplus
+Author: r_plus <anasthasia.r@gmail.com>
+Maintainer: r_plus <anasthasia.r@gmail.com>
+Icon: https://media.havoc.app/635e3f91646ca26a5636803e
+Architecture: iphoneos-arm64
+Version: 2.2.0
+Installed-Size: 440
+Size: 43270
+MD5sum: f3376a4913fd5949c239b7dbe8d1c0a3
+SHA256: 9b03148aa3425ecddf356737878ed929254e9a384cc7ab2f5a75caef784c6995
+Filename: https://havoc.app/api/download/package/65d8a949cb2061eb86acdd96/jp.r-plus.activityaction2_2.2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/activityaction
+SileoDepiction: https://havoc.app/package/activityaction/depiction.json
+
+Package: jp.r-plus.menusupport
+Name: MenuSupport
+Depends: mobilesubstrate, firmware (>= 11.0)
+Description: Simply plugin loader for iOS system menu.
+Maintainer: r_plus <anasthasia.r@gmail.com>
+Author: r_plus <anasthasia.r@gmail.com>
+Section: Tweaks
+Icon: https://media.havoc.app/627c51e0bdf59554b0b5d9e0
+Architecture: iphoneos-arm64
+Version: 1.3.0
+Installed-Size: 504
+Size: 36338
+MD5sum: 7ddaea61f52efe352c4363e0c0ba3ccd
+SHA256: e1ee47a1d7e93f3bd4dfcab9a0cd46838d01cb755c4620b951271582eed0d7fc
+Filename: https://havoc.app/api/download/package/65d612de876f60bf7282a6e3/jp.r-plus.menusupport_1.3.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/menusupport
+SileoDepiction: https://havoc.app/package/menusupport/depiction.json
+
+Package: me.tomt000.copylog
+Name: CopyLog
+Depends: mobilesubstrate, preferenceloader
+Architecture: iphoneos-arm64
+Description: Clipboard history manager for iOS!
+Maintainer: tomt000
+Author: tomt000
+Section: Tweaks
+Conflicts: com.0xkuj.copylogfix16
+Version: 1.7.1
+Installed-Size: 2240
+Size: 1036486
+MD5sum: f2bf1fcf8a527899aa9eb5e26b01654a
+SHA256: e496acbeeed3ac5a98d2f7176652c232c67b08fccde996f24ebae815d4aaa392
+Filename: https://havoc.app/api/download/package/6881604977e579fdaad2a642/me.tomt000.copylog_1.7.1_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/copylog
+SileoDepiction: https://havoc.app/package/copylog/depiction.json
+Icon: https://media.havoc.app/687f79930675ceaf2b0a7dbd
+
+Package: net.sourceloc.pinanim
+Name: PinAnim
+Description: Animations for Pin dots
+Maintainer: sourcelocation <support@matthewsource.com>
+Author: sourcelocation <support@matthewsource.com>
+Section: Tweaks
+Depends: dev.theos.orion (>= 1.0.0), firmware (>= 14.0), com.ginsu.comet
+Architecture: iphoneos-arm64
+Version: 2.0
+Installed-Size: 604
+Size: 77214
+MD5sum: 755dd01dd0dde32ac06fde4b2de2e68d
+SHA256: 1f5e8da87fbb6144c431ce3b77d56c574050962b8fd5d7796470130505d1e4b1
+Filename: https://havoc.app/api/download/package/64565e899de574a8c21e1b2f/net.sourceloc.pinanim_2.0_iphoneos-arm64.deb
+Depiction: https://havoc.app/depiction/pinanim
+SileoDepiction: https://havoc.app/package/pinanim/depiction.json
+Icon: https://media.havoc.app/630bf04942bb3f62e1a6e92d
+
+Package: org.hacx.volumeamplifier
+Architecture: iphoneos-arm64
+Version: 2.08-1
+Section: Tweaks
+Maintainer: Yaniv Danan (hacx)
+Depends: firmware (>= 13.0), mobilesubstrate
+Replaces: repo.so.volumeamplifier
+Filename: https://hacx.org/repo/deb/iphoneos-arm64/org.hacx.volumeamplifier_2.08-1_iphoneos-arm64.deb
+Size: 15767712
+MD5sum: 4606e5bde4f97a913d64ea3095b54423
+SHA1: d9e06a21e37703884eca994a69a745ba69e6e31a
+SHA256: c54ce36a905c3f98e9c4c4bd40077a9f4d7c956873a9f72418369ba773c96781
+SHA512: a0812ac10cdbc582577a4fb9f7db6c6b072a461ec2dfd8e11ccaaf5406d2f454afba1b47b98bf3a7ed345d006491585adf332c603ca43f79efcd528dd05369af
+Description: Amplify Volume by 200%
+Tag: purpose::extension, compatible_min::ios13, compatible_max::ios20
+Name: Volume Amplifier (rootless)
+Author: Yaniv Danan (hacx)
+
+Package: xyz.skitty.ersatz
+Name: Ersatz
+Depends: mobilesubstrate, preferenceloader
+Description: Replace any text, system-wide!
+Icon: https://skitty.xyz/repo/icons/xyz.skitty.ersatz.png
+Depiction: https://skitty.xyz/repo/depictions/xyz.skitty.ersatz/
+SileoDepiction: https://skitty.xyz/repo/depictions/xyz.skitty.ersatz/sileo.json
+Maintainer: Skitty
+Author: Skitty
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 504
+Filename: https://skitty.xyz/repo/debs/xyz.skitty.ersatz_1.0.1_iphoneos-arm64.deb
+Size: 48998
+MD5sum: a548cfa559e1bb3e8b2e5302f42de761
+SHA1: 3cb5d518df674ca62de15ed31f47b768c7b83bd5
+SHA256: ee2f1e4dd5afa99458fc5f7063bef437987906b48750a34162442fa05fcb3837
+
+Package: xyz.skitty.lightsout
+Name: LightsOut
+Depends: mobilesubstrate, firmware (>= 11.0)
+Description: Toggle dark mode/night shift with the light sensor!
+Depiction: https://skitty.xyz/repo/depictions/xyz.skitty.lightsout/
+SileoDepiction: https://skitty.xyz/repo/depictions/xyz.skitty.lightsout/sileo.json
+Icon: https://skitty.xyz/repo/icons/xyz.skitty.lightsout.png
+Maintainer: Skitty
+Author: Skitty
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.1
+Installed-Size: 424
+Filename: https://skitty.xyz/repo/debs/xyz.skitty.lightsout_1.1_iphoneos-arm64.deb
+Size: 56084
+MD5sum: 1af7fb94b7e6c8b3699bf1443e5fcd48
+SHA1: 63df6562ef4590d08c057424a39bd5b8720bd5ba
+SHA256: 7ebed1d1ee7632233fd0b2e29b2ec760040d41ca4538719e2ba453579a3c1fb4
+
+Package: xyz.skitty.morecomplications
+Name: MoreComplications
+Description: Add more complications to your Lock Screen.
+Maintainer: Skitty
+Author: Skitty
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 16.0), preferenceloader
+Icon: https://skitty.xyz/repo/icons/xyz.skitty.morecomplications.png
+Depiction: https://skitty.xyz/repo/depictions/xyz.skitty.morecomplications/
+SileoDepiction: https://skitty.xyz/repo/depictions/xyz.skitty.morecomplications/sileo.json
+Architecture: iphoneos-arm64
+Version: 1.0
+Installed-Size: 416
+Filename: https://skitty.xyz/repo/debs/xyz.skitty.morecomplications_1.0_iphoneos-arm64.deb
+Size: 38920
+MD5sum: a836a7a817cf21df407518f743b9dea7
+SHA1: 0723c0908243712812ae779ac08c8666d5e94a30
+SHA256: 830d2a0d61d52321313ccb2f396e21a2134a2bc1720c09c4f7809446ead29eda
+
+Package: xyz.skitty.quietdown
+Name: QuietDown
+Depends: mobilesubstrate, firmware (>= 11.0)
+Description: Mute Notifications for Time Periods
+Icon: https://skitty.xyz/repo/icons/xyz.skitty.quietdown.png
+Depiction: https://skitty.xyz/repo/depictions/xyz.skitty.quietdown/
+SileoDepiction: https://skitty.xyz/repo/depictions/xyz.skitty.quietdown/sileo.json
+Maintainer: Skitty
+Author: Skitty
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.1.2
+Installed-Size: 432
+Filename: https://skitty.xyz/repo/debs/xyz.skitty.quietdown_1.1.2_iphoneos-arm64.deb
+Size: 44068
+MD5sum: 1672b9f649378e68076e88b8df0cb273
+SHA1: 25f67fa1e00c1202056d735a2ad6dd093e296552
+SHA256: daaf0c47efebe15e73649e33935673c2a119ac14afcb9ca02d1ad8818afd68af
+
+Package: xyz.skitty.sushi
+Name: Sushi
+Description: Now playing banner with integrated media controls!
+Maintainer: Skitty
+Author: Skitty
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 13.0)
+Icon: https://skitty.xyz/repo/icons/xyz.skitty.sushi.png
+Depiction: https://skitty.xyz/repo/depictions/xyz.skitty.sushi/
+SileoDepiction: https://skitty.xyz/repo/depictions/xyz.skitty.sushi/sileo.json
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Installed-Size: 704
+Filename: https://skitty.xyz/repo/debs/xyz.skitty.sushi_1.0.1_iphoneos-arm64.deb
+Size: 119406
+MD5sum: c028e8038d8af0abdb9ce2e86a7fcfef
+SHA1: 7f6265b7bb185028d2cb142cdae65017383b7ad7
+SHA256: 9b6b1be3c11ef3083a0350e0ebf180fc92513f85ff3187fbb01f9852bc1bfe14

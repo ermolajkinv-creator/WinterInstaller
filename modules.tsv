@@ -1,0 +1,31 @@
+# id | display name | target classes | drawing | hue (RGB) | description
+dock-mist|Dock Mist|SBDockView,SBFloatingDockPlatterView|mist|A8CEFF|Холодная полупрозрачная дымка на подложке дока.
+dock-rim|Dock Rim|SBDockView,SBFloatingDockPlatterView|outline|DBF8FF|Тонкий светлый контур по периметру дока.
+dock-prism|Dock Prism|SBDockView,SBFloatingDockPlatterView|spectrum|7CD3FF|Перелив от голубого к розовому вдоль нижней кромки дока.
+dock-rails|Dock Rails|SBDockView,SBFloatingDockPlatterView|rails|B8FFE5|Парные мятные штрихи по бокам дока.
+dock-glint|Dock Glint|SBDockView,SBFloatingDockPlatterView|glint|FFFFFF|Мягкий световой блик в верхней части дока.
+folder-orbit|Folder Orbit|SBFolderIconImageView|doubleRing|ADDDFF|Двойная тонкая рамка на значке папки.
+folder-tab|Folder Tab|SBFolderIconImageView|tab|FFCE86|Янтарный язычок на верхней кромке значка папки.
+folder-constellation|Folder Constellation|SBFolderIconImageView|dots|C9C0FF|Три сиреневые точки вдоль нижнего края значка папки.
+folder-wash|Folder Wash|SBFolderBackgroundView|wash|B7C7FF|Мягкий градиент на фоне открытой папки.
+folder-caption|Folder Caption|SBFolderTitleTextField|underline|9EDBFF|Короткое подчёркивание имени открытой папки.
+badge-orbit|Badge Orbit|SBIconBadgeView|outline|FFE5EB|Светлая обводка счётчика уведомлений.
+badge-gloss|Badge Gloss|SBIconBadgeView|glint|FFFFFF|Световой блик в верхней части счётчика.
+badge-pearl|Badge Pearl|SBIconBadgeView|pearl|FFF5A6|Маленькая жемчужная точка у правого края счётчика.
+label-film|Label Film|SBIconLegibilityLabelView,SBIconSimpleLabelView|underlay|131A2D|Полупрозрачная тёмная подложка для подписей приложений.
+label-line|Label Line|SBIconLegibilityLabelView,SBIconSimpleLabelView|underline|D1EAFF|Короткая линия под названием приложения.
+page-track|Page Track|SBIconListPageControl|underlay|223247|Тёмная капсула под индикатором страниц.
+page-wings|Page Wings|SBIconListPageControl|wings|C2FAFF|Две короткие светлые линии у краёв индикатора страниц.
+control-cut|Control Cut|CCUIContentModuleContainerView|brackets|92F2EB|Открытые уголки вокруг плиток Пункта управления.
+control-glow|Control Glow|CCUIContentModuleContainerView|wash|91B9FF|Голубая подсветка верхней кромки плиток.
+control-pin|Control Pin|CCUIContentModuleContainerView|tab|FFD2A0|Тёплый штрих в верхнем левом углу плитки.
+control-bezel|Control Bezel|CCUIContentModuleContainerView|doubleRing|D5F4FF|Двухслойная окантовка плиток.
+notice-rail|Notice Rail|NCNotificationShortLookView|leading|62DBD7|Бирюзовая вертикальная метка сбоку уведомления.
+notice-frost|Notice Frost|NCNotificationShortLookView|mist|B3C9FC|Лёгкая холодная дымка на карточке уведомления.
+notice-seam|Notice Seam|NCNotificationShortLookView|baseline|CBC8FF|Тонкая сиреневая линия снизу карточки уведомления.
+notice-corners|Notice Corners|NCNotificationShortLookView|brackets|B8ECFF|Четыре коротких угловых штриха у баннера.
+lock-halo|Lock Halo|CSQuickActionsButton|circle|D3F9FF|Светлое кольцо вокруг быстрых кнопок экрана блокировки.
+lock-crescent|Lock Crescent|CSQuickActionsButton|arc|99BBFF|Синяя дуга на нижней половине быстрой кнопки.
+switcher-frame|Switcher Frame|SBAppSwitcherPageView|outline|D5EDFF|Лёгкий контур на карточке в переключателе приложений.
+switcher-grip|Switcher Grip|SBAppSwitcherPageView|grip|D3D7FE|Короткая ручка сверху карточки приложения.
+switcher-caption|Switcher Caption|SBFluidSwitcherItemContainerHeaderView|leading|93DBD1|Мятная метка рядом с заголовком в переключателе.
