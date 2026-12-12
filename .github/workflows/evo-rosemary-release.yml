@@ -1,0 +1,97 @@
+name: Upload Redmi Note 10S release files
+
+on:
+  push:
+    branches:
+      - evo-rosemary-release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evo-rosemary-release-upload
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -eu -o pipefail {0}
+
+jobs:
+  upload:
+    if: github.repository == 'ermolajkinv-creator/WinterInstaller'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      TAG: evo-11.7-rosemary-20260503
+      ROM: EvolutionX-16.0-20260503-rosemary-11.7-Unofficial.zip
+      ROM_SHA: c4c7305239a302b83ee9b1cbed5393645ca5c26183d9678516f3264c7ced0684
+      PART1_SHA: 8dcd626238f8a3f2e3b8cde2cbea03594ca2e63fc06624df81daa3ea7ae0d286
+      PART2_SHA: 9d38e8e859e44c0ec268a3b8e5895369867e3c2af9a903578645dafc2ee533ff
+      MAGISK_SHA: 89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Confirm the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,tagName |
+            jq -e --arg tag "$TAG" '.isDraft and .tagName == $tag'
+          bash -n install-evolution-rosemary.sh
+
+      - name: Download and verify the release binaries
+        run: |
+          mkdir -p "$RUNNER_TEMP/rosemary-assets"
+          cd "$RUNNER_TEMP/rosemary-assets"
+          options=(--fail --location --silent --show-error --proto '=https' --proto-redir '=https'
+                   --retry 1 --connect-timeout 15 --speed-limit 32768 --speed-time 45)
+          path="project/mnzzprjkt/rosemary/Evolution-X/16/$ROM"
+          verified=no
+          for url in "https://master.dl.sourceforge.net/$path" "https://downloads.sourceforge.net/$path" \
+                     "https://sourceforge.net/projects/mnzzprjkt/files/rosemary/Evolution-X/16/$ROM/download"; do
+            if curl "${options[@]}" --max-time 700 --output "$ROM" "$url" &&
+               printf '%s  %s\n' "$ROM_SHA" "$ROM" | sha256sum --check --status; then
+              verified=yes
+              break
+            fi
+          done
+          test "$verified" = yes
+          test "$(stat -c %s "$ROM")" = 2674990426
+          split --bytes=1610612736 --numeric-suffixes=1 --suffix-length=1 -- "$ROM" "$ROM.part"
+          curl "${options[@]}" --max-time 180 --output Magisk-v31.1.apk \
+            https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk
+          printf '%s  %s\n' "$PART1_SHA" "$ROM.part1" "$PART2_SHA" "$ROM.part2" \
+            "$MAGISK_SHA" Magisk-v31.1.apk | sha256sum --check
+          cp "$GITHUB_WORKSPACE/install-evolution-rosemary.sh" .
+
+      - name: Upload verified files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/rosemary-assets"
+          release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json apiUrl,isDraft,tagName)
+          jq -e --arg tag "$TAG" '.isDraft and .tagName == $tag' <<< "$release"
+          id=$(jq -er '.apiUrl | capture("/releases/(?<id>[0-9]+)$").id' <<< "$release")
+          for file in "$ROM.part1" "$ROM.part2" Magisk-v31.1.apk install-evolution-rosemary.sh; do
+            bytes=$(stat -c %s "$file")
+            sum=$(sha256sum "$file" | cut -d' ' -f1)
+            for attempt in 1 2 3 4; do
+              assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100")
+              existing=$(jq -c --arg file "$file" '.[] | select(.name == $file)' <<< "$assets")
+              if [[ -n $existing ]]; then
+                if jq -e --arg digest "sha256:$sum" --argjson bytes "$bytes" \
+                     '.state == "uploaded" and .digest == $digest and .size == $bytes' <<< "$existing" >/dev/null; then
+                  echo "Verified release asset $file"
+                  break
+                fi
+                echo "An unverified asset already exists: $file" >&2
+                exit 1
+              fi
+              if (( attempt == 4 )); then echo "Missing asset after three attempts: $file" >&2; exit 1; fi
+              if ! gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"; then
+                sleep "$((attempt * 3))"
+              fi
+            done
+          done
